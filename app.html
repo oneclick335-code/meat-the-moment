@@ -1,0 +1,1510 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Meat the Moment</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>[hidden]{display:none!important}
+  :root{
+    --bg:#f2ece4; --card:#f8f4ee; --ink:#3a2a21; --muted:#7d6a5c; --line:#e2d6c7;
+    --orange:#ea7139; --red:#b63f2f; --amber:#ef9c38; --sand:#c9b8a6; --brown:#9c8573;
+    --radius:20px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+  :root{color-scheme:light}
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:30;background:#f2ece4}
+  .display{font-family:"Fraunces",Georgia,serif;font-weight:900;letter-spacing:-.02em}
+  /* ---------- header ---------- */
+  header{padding:56px 0 36px;position:relative;overflow:hidden}
+  .badge{display:inline-block;background:var(--red);color:var(--bg);font-weight:900;padding:6px 18px;border-radius:999px;font-size:15px;letter-spacing:.02em}
+  h1{margin:14px 0 6px;font-size:clamp(44px,7vw,84px);line-height:1;color:var(--orange)}
+  h1 span{color:var(--red)}
+  .sub{font-size:clamp(17px,2.2vw,22px);font-weight:700;color:var(--red);margin:0 0 18px}
+  .keymsg{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:2px solid var(--amber);border-radius:var(--radius);padding:18px 22px;max-width:820px}
+  .keymsg b{color:var(--red)}
+  .keymsg .q{font-family:"Fraunces",serif;font-size:44px;line-height:.8;color:var(--orange)}
+  .meta{margin-top:18px;font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 18px}
+  .turkey{position:absolute;right:-10px;top:24px;width:230px;opacity:.95}
+  @media (max-width:1180px){.turkey{display:none}}
+  /* ---------- toolbar ---------- */
+  .toolbar{position:sticky;top:env(safe-area-inset-top, 0px);z-index:20;background:rgba(242,236,228,.93);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .toolbar .wrap{display:flex;gap:10px;align-items:center;justify-content:space-between;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+  .nav{display:flex;gap:4px;flex-wrap:wrap}
+  .nav a{font-size:13px;color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:999px}
+  .nav a:hover{background:var(--card);color:var(--ink)}
+  .seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px}
+  .seg button{border:0;background:transparent;font:inherit;font-size:13px;font-weight:700;color:var(--muted);padding:6px 14px;border-radius:999px;cursor:pointer}
+  .seg button.on{background:var(--orange);color:#fff}
+  .printbtn{border:1px solid var(--line);background:var(--card);font:inherit;font-size:13px;font-weight:700;color:var(--ink);padding:7px 14px;border-radius:999px;cursor:pointer}
+  /* ---------- sections ---------- */
+  section{padding:44px 0 8px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+  .sec-no{font-family:"Fraunces",serif;font-weight:900;color:var(--amber);font-size:20px}
+  h2{margin:0;font-size:clamp(26px,3.4vw,36px);color:var(--orange);font-weight:900;letter-spacing:-.02em}
+  .sec-sub{color:var(--red);font-weight:700;font-size:16px}
+  .grid{display:grid;gap:18px}
+  .grid>*{min-width:0}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g6{grid-template-columns:repeat(6,minmax(0,1fr))}
+  @media (max-width:980px){.g6{grid-template-columns:repeat(3,1fr)}}
+  @media (max-width:760px){.g2,.g3{grid-template-columns:1fr}.g6{grid-template-columns:repeat(2,1fr)}}
+  .card{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);padding:22px;break-inside:avoid}
+  .card.accent{border-color:var(--amber)}
+  .card h3{margin:0 0 4px;font-size:17px;font-weight:900}
+  .card .hint{font-size:13px;color:var(--muted);margin:0 0 12px}
+  .src{font-size:11.5px;color:var(--brown);margin-top:10px}
+  /* KPI */
+  .kpi{padding:18px 18px 16px;display:flex;flex-direction:column;gap:4px;position:relative}
+  .kpi .label{font-size:13px;font-weight:700;color:var(--muted)}
+  .kpi .val{font-size:clamp(30px,3.2vw,42px);font-weight:900;line-height:1.05;letter-spacing:-.03em;white-space:nowrap}
+  .g6 .kpi .val{font-size:clamp(28px,2.7vw,38px)}
+  .kpi .desc{font-size:13px;color:var(--ink)}
+  .kpi.o .val{color:var(--orange)} .kpi.r .val{color:var(--red)} .kpi.b .val{color:var(--brown)}
+  .kpi .bar{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:6px}
+  .kpi .bar i{display:block;height:100%;width:0;border-radius:6px;transition:width 1.2s ease}
+  /* bars made in HTML */
+  .hbar{margin:10px 0}
+  .hbar .row{display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-bottom:4px}
+  .hbar .track{height:14px;background:var(--line);border-radius:8px;overflow:hidden}
+  .hbar .fill{height:100%;border-radius:8px;width:0;transition:width 1.2s ease}
+  /* timeline */
+  .timeline{position:relative;margin:26px 4px 6px;height:120px}
+  .timeline .rail{position:absolute;left:0;right:0;top:54px;height:14px;background:#e6dccf;border-radius:8px}
+  .timeline .bridge{position:absolute;top:54px;height:14px;font-size:11px;color:var(--brown);text-align:center;line-height:14px}
+  .timeline .wk{position:absolute;top:50px;width:18px;height:22px;margin-left:-9px;background:var(--orange);border-radius:5px;cursor:default}
+  .timeline .lab{position:absolute;width:120px;margin-left:-60px;text-align:center;font-size:12.5px;font-weight:700;line-height:1.3}
+  .timeline .lab small{display:block;color:var(--red);font-weight:700}
+  .timeline .up{top:0}.timeline .dn{top:78px}
+  @media (max-width:760px){.timeline .lab{font-size:11px;width:84px;margin-left:-42px}}
+  /* defs */
+  .defs .card h3{color:var(--orange)}
+  .defs .card:nth-child(2) h3{color:var(--red)}
+  .defs .card:nth-child(3) h3{color:var(--brown)}
+  /* forest plot */
+  .forest{position:relative;padding:4px 0 28px}
+  .frow{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:10px;height:46px}
+  .frow .n{font-size:13.5px;font-weight:700}
+  .frow .n small{display:block;font-weight:500;color:var(--muted);font-size:11.5px}
+  .frow .v{font-size:14px;font-weight:900;text-align:right}
+  .fplot{position:relative;height:100%}
+  .fplot .ci{position:absolute;top:50%;height:4px;margin-top:-2px;background:var(--amber);border-radius:2px}
+  .fplot .pt{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%}
+  .fzero{position:absolute;top:0;bottom:22px;width:2px;background:var(--brown);opacity:.7}
+  .faxis{position:absolute;bottom:0;font-size:11px;color:var(--muted);transform:translateX(-50%)}
+  .fgrid{position:absolute;left:160px;right:80px;top:0;bottom:0}
+  @media (max-width:560px){.frow{grid-template-columns:110px 1fr 56px}.fgrid{left:120px;right:66px}}
+  /* stamp calendar */
+  .stamps{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:8px 0 4px}
+  @media (max-width:760px){.stamps{grid-template-columns:repeat(3,1fr)}}
+  .stamp{text-align:center}
+  .stamp .c{width:72px;height:72px;margin:0 auto 8px;border-radius:50%;border:3px solid var(--red);display:grid;place-items:center;position:relative;background:#fbf7f1}
+  .stamp .c::after{content:"";position:absolute;inset:5px;border-radius:50%;border:1.5px dashed var(--red);opacity:.6}
+  .stamp .c b{font-size:13px;color:var(--red);font-weight:900;z-index:1}
+  .stamp.start .c{background:var(--orange);border-color:var(--orange)}
+  .stamp.start .c::after{border-color:#fff}
+  .stamp.start .c b{color:#fff}
+  .stamp .h{display:inline-block;background:var(--red);color:#fff;font-size:12.5px;font-weight:700;border-radius:8px;padding:2px 8px;line-height:1.4}
+  .stamp .m{font-size:12px;color:var(--red);font-weight:700;margin-top:4px}
+  .stamp .t{font-size:11.5px;color:var(--muted)}
+  .rules{margin:0;padding:0;list-style:none}
+  .rules li{padding:9px 0 9px 30px;border-bottom:1px dashed var(--line);position:relative;font-size:15px}
+  .rules li:last-child{border:0}
+  .rules li::before{content:attr(data-n);position:absolute;left:0;top:9px;width:22px;height:22px;border-radius:50%;background:var(--orange);color:#fff;font-size:12px;font-weight:900;display:grid;place-items:center}
+  /* flow */
+  .flow{display:grid;grid-template-columns:110px 1fr 24px 1fr 24px 1fr;gap:10px;align-items:stretch;margin:10px 0}
+  .flow .tag{align-self:center;text-align:center;border-radius:999px;color:#fff;font-weight:900;padding:8px 0;font-size:15px}
+  .flow .box{border:2px solid var(--amber);border-radius:16px;padding:12px;text-align:center;background:var(--card)}
+  .flow .box b{display:block;font-size:15px;color:var(--ink)}
+  .flow .box span{font-size:13px;color:var(--muted)}
+  .flow .arr{align-self:center;color:var(--amber);font-size:20px;text-align:center}
+  .flow .goal{border:0;background:var(--orange);color:#fff;display:grid;place-items:center;font-weight:900;font-size:17px}
+  .flow.sub .box{border-color:var(--sand)} .flow.sub .arr{color:var(--sand)}
+  .flow.sub .goal{background:#e4d9cb;color:var(--ink)}
+  @media (max-width:760px){.flow{grid-template-columns:1fr}.flow .arr{transform:rotate(90deg)}}
+  /* goals */
+  .goal-row{padding:12px 0;border-bottom:1px dashed var(--line)}
+  .goal-row:last-child{border:0}
+  .goal-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .goal-top b{font-size:15px}
+  .goal-top .nums{font-size:14px;font-weight:700}
+  .goal-top .nums .to{color:var(--orange)}
+  .gtrack{position:relative;height:16px;background:var(--line);border-radius:9px;margin-top:8px;overflow:hidden}
+  .gtrack .now,.gtrack .tgt{position:absolute;left:0;top:0;bottom:0;border-radius:9px;width:0;transition:width 1.2s ease}
+  .gtrack .tgt{background:repeating-linear-gradient(45deg,rgba(234,113,57,.35) 0 6px,rgba(234,113,57,.18) 6px 12px)}
+  .gtrack .now{background:var(--orange)}
+  /* insights */
+  .insight{display:flex;gap:14px;align-items:flex-start}
+  .insight .num{flex:0 0 38px;height:38px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:900}
+  .insight p{margin:2px 0 0;font-size:15px}
+  .quote{text-align:center;padding:34px 10px;margin:24px 0 0}
+  .quote .l1{font-size:clamp(28px,4vw,46px);color:var(--orange)}
+  .quote .l2{font-size:clamp(24px,3.4vw,40px);color:var(--red)}
+  .list{margin:0;padding-left:18px}
+  .list li{margin:5px 0;font-size:14.5px}
+  .refs{font-size:13px;color:var(--muted)}
+  .refs p{margin:6px 0}
+  footer{padding:30px 0 50px;font-size:12.5px;color:var(--muted)}
+  .chip{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px;background:#efe3d4;color:var(--brown);margin-left:6px;vertical-align:middle}
+  .canvas-box{position:relative;height:290px}
+  .canvas-box.tall{height:330px}
+  .mini-seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px;margin-bottom:8px;background:#fff8}
+  .mini-seg button{border:0;background:transparent;font:inherit;font-size:12px;font-weight:700;color:var(--muted);padding:4px 11px;border-radius:999px;cursor:pointer}
+  .mini-seg button.on{background:var(--ink);color:#fff}
+  body.core .detail{display:none}
+  .note{font-size:13px;background:#fbf2e6;border-left:4px solid var(--amber);padding:10px 14px;border-radius:8px;margin-top:12px}
+  /* print */
+  @media print{
+    @page{size:A4 landscape;margin:12mm}
+    body{background:#fff}
+    .toolbar,.turkey,.mini-seg{display:none!important}
+    body.core .detail{display:block}
+    section{padding:18px 0 0;break-inside:auto}
+    .card{box-shadow:none;background:#fff}
+    .keymsg{background:#fff}
+    .canvas-box{height:240px}
+    .kpi .bar i,.hbar .fill,.gtrack .now,.gtrack .tgt{transition:none}
+    a{color:inherit;text-decoration:none}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+  /* ---------- app demo ---------- */
+  /* layout: simulator column (left) + realistic phone (right); app UI follows Korean commerce-app conventions */
+  #demo{
+    --a-bg:#F2F4F6; --a-card:#FFFFFF; --a-ink:#191F28; --a-sub:#4E5968; --a-mute:#8B95A1; --a-line:#E5E8EB;
+    --a-red:#E8492B; --a-red-soft:#FDEEEA; --a-gold:#F2B33D; --a-dark:#2A1B14; --a-green:#1E9E6A;
+  }
+  .cta{display:inline-flex;align-items:center;gap:8px;margin:18px 8px 0 0;background:var(--red);color:var(--bg);font-weight:900;text-decoration:none;padding:12px 22px;border-radius:999px;font-size:16px}
+  .cta:hover{filter:brightness(1.08)}
+  #demo button:focus-visible,#demo summary:focus-visible,#demo label:focus-within,.cta:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+  #ph,#demo{scroll-margin-top:80px}
+  @media (max-width:900px){#ph,#demo{scroll-margin-top:130px}}
+  .demo-grid{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:32px;align-items:start}
+  @media (max-width:900px){.demo-grid{grid-template-columns:1fr}}
+
+  /* simulator */
+  .dm{display:flex;flex-direction:column;gap:14px;min-width:0}
+  .dm-card{background:#fff;border-radius:22px;padding:20px 22px;box-shadow:0 1px 0 var(--line)}
+  .dm-h{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:16px}
+  .dm-step{font-size:11px;font-weight:900;letter-spacing:.08em;color:var(--orange);background:#fdeee3;padding:3px 8px;border-radius:6px}
+  .tl{list-style:none;margin:0 0 14px;padding:0;display:flex;align-items:center;gap:0;overflow-x:auto;padding-bottom:4px}
+  .tl li{display:flex;align-items:center;gap:6px;flex:none;color:var(--muted);font-size:12.5px;white-space:nowrap}
+  .tl li i{width:10px;height:10px;border-radius:50%;background:var(--line);flex:none}
+  .tl li.br i{width:22px;height:3px;border-radius:2px;margin:0 6px}
+  .tl li.occ{padding-right:2px}
+  .tl li.done i{background:var(--sand)}
+  .tl li.done{color:var(--ink)}
+  .tl li.now i{background:var(--orange);box-shadow:0 0 0 4px #fbd9c6}
+  .tl li.now{color:var(--orange);font-weight:900}
+  .tl li.br.now i{height:5px}
+  .now-box .k{font-size:12.5px;color:var(--muted)}
+  .now-box .t{font-size:24px;font-weight:900;letter-spacing:-.02em;margin:2px 0 4px}
+  .now-box p{margin:0;color:var(--muted);font-size:14px}
+  .acts{display:flex;flex-direction:column;gap:8px}
+  #demo button{font:inherit;cursor:pointer}
+  .act{display:flex;align-items:center;gap:12px;text-align:left;border:0;background:#f7f4f0;border-radius:16px;padding:12px 14px;color:var(--ink);transition:background .15s,transform .1s}
+  .act:hover:not(:disabled){background:#f1ebe4}
+  .act:active:not(:disabled){transform:scale(.99)}
+  .act.primary{background:#fff3ec;box-shadow:inset 0 0 0 1.5px #f6c3a6}
+  .act:disabled{opacity:.4;cursor:default}
+  .a-ic{flex:none;width:40px;height:40px;border-radius:12px;background:var(--orange);color:#fff;display:flex;align-items:center;justify-content:center}
+  .a-ic.g{background:#e9e1d8;color:var(--brown)}
+  .a-ic svg{width:22px;height:22px}
+  .a-tx{flex:1;min-width:0}
+  .a-tx b{display:block;font-size:15px;letter-spacing:-.01em}
+  .a-tx small{font-size:12.5px;color:var(--muted)}
+  .act em{font-style:normal;font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;white-space:nowrap}
+  .act .st{background:var(--orange);color:#fff}
+  .act .no{background:#ebe4dc;color:var(--muted)}
+  .navbtns{display:flex;gap:8px;margin-top:14px}
+  .btn-next{flex:1;border:0;background:var(--ink);color:#fff;font-weight:700;border-radius:14px;padding:14px 16px;font-size:15px}
+  .btn-next:disabled{opacity:.35;cursor:default}
+  .btn-reset{border:0;background:#f1ebe4;color:var(--muted);border-radius:14px;padding:14px 16px;font-weight:700}
+  .dm-more summary{cursor:pointer;font-size:14.5px;list-style:none}
+  .dm-more summary::-webkit-details-marker{display:none}
+  .dm-more summary span{color:var(--muted);font-size:13px;margin-left:4px}
+  .log{margin:12px 0 0;padding:0;list-style:none;font-size:13.5px;color:var(--muted);display:flex;flex-direction:column;gap:5px;max-height:170px;overflow:auto}
+  .log li b{color:var(--ink)}
+  .why{margin:12px 0 0;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+
+  /* phone shell */
+  .ph-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 72px)}
+  @media (max-width:900px){.ph-wrap{position:static}}
+  .ph{width:375px;max-width:100%;height:780px;border-radius:56px;background:var(--a-bg);overflow:hidden;position:relative;display:flex;flex-direction:column;
+      box-shadow:0 0 0 11px #121212,0 0 0 13px #3b3b3b,0 30px 60px -20px rgba(42,27,20,.55);margin:13px 0;font-family:"Noto Sans KR",system-ui,sans-serif;letter-spacing:-.02em;color:var(--a-ink);line-height:1.45}
+  @media (max-width:900px){.ph{height:700px;width:360px}}
+  .ph-status{display:flex;align-items:center;justify-content:space-between;padding:14px 28px 4px 34px;font-size:15px;font-weight:700;background:var(--a-card);position:relative;height:48px}
+  .island{position:absolute;left:50%;top:11px;transform:translateX(-50%);width:112px;height:32px;background:#000;border-radius:20px}
+  .sb-r{display:flex;gap:6px;align-items:center}
+  .ph-head{display:flex;align-items:baseline;justify-content:space-between;padding:10px 22px 12px;background:var(--a-card)}
+  .ph-head h3{margin:0;font-size:24px;font-weight:900;letter-spacing:-.03em}
+  .ph-who{font-size:13px;color:var(--a-mute)}
+  .ph-body{flex:1;overflow:auto;padding:12px 16px 20px;display:flex;flex-direction:column;gap:12px;scrollbar-width:none}
+  .ph-body::-webkit-scrollbar{display:none}
+  .ph-tabs{display:grid;grid-template-columns:repeat(4,1fr);background:var(--a-card);border-top:1px solid var(--a-line);padding:6px 6px 22px}
+  .ph-tabs button{border:0;background:transparent;padding:4px 0;font-size:11px;color:#B0B8C1;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:500}
+  .ph-tabs button.on{color:var(--a-ink);font-weight:700}
+  .tb-ic{position:relative;width:24px;height:24px}
+  .tb-ic svg{width:24px;height:24px}
+  .ph-tabs .dot{position:absolute;top:-3px;left:16px;min-width:17px;height:17px;border-radius:9px;background:var(--a-red);color:#fff;font-size:10px;line-height:17px;padding:0 4px;font-weight:700;box-shadow:0 0 0 2px #fff;letter-spacing:0}
+
+  /* home */
+  .hero{padding:6px 6px 2px}
+  .hi{margin:0;font-size:14px;color:var(--a-sub)}
+  .big{margin:2px 0 0;font-size:24px;line-height:1.3;font-weight:900;letter-spacing:-.035em;text-wrap:balance}
+  .big em{font-style:normal;color:var(--a-red)}
+  .mcard{background:radial-gradient(120% 90% at 100% 0%,#5a2d1c 0%,var(--a-dark) 55%);color:#fff;border-radius:24px;padding:18px 18px 16px;position:relative;overflow:hidden}
+  .mcard::after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;border:22px solid rgba(255,255,255,.04)}
+  .mc-top{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.06em}
+  .mc-brand{font-family:"Fraunces",Georgia,serif;font-weight:900;font-size:14px;letter-spacing:.02em}
+  .mc-yr{opacity:.55}
+  .mc-slots{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:18px 0 14px}
+  .sl{display:flex;flex-direction:column;align-items:center;gap:5px;position:relative}
+  .sl-c{width:100%;max-width:44px;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:rgba(255,255,255,.35);font-family:"Fraunces",Georgia,serif}
+  .sl.on .sl-c{background:var(--a-red);color:#fff;box-shadow:0 4px 12px -4px rgba(232,73,43,.8)}
+  .sl.on .sl-c svg{width:58%;height:58%}
+  .sl-l{font-size:10px;opacity:.6;letter-spacing:0}
+  .sl .goal{position:absolute;top:-9px;font-size:9px;font-weight:900;background:var(--a-gold);color:var(--a-dark);padding:1px 5px;border-radius:5px;letter-spacing:0}
+  .sl.pop .sl-c{animation:pop .55s cubic-bezier(.2,1.6,.4,1)}
+  @keyframes pop{0%{transform:scale(1.8);opacity:0}100%{transform:scale(1);opacity:1}}
+  @media (prefers-reduced-motion:reduce){.sl.pop .sl-c{animation:none}}
+  .mc-bar{height:6px;background:rgba(255,255,255,.12);border-radius:3px;overflow:hidden}
+  .mc-bar i{display:block;height:100%;background:var(--a-gold);border-radius:3px;transition:width .5s}
+  .mc-foot{display:flex;justify-content:space-between;font-size:12px;margin-top:8px;opacity:.75}
+  .row-card{display:flex;align-items:center;gap:12px;background:var(--a-card);border-radius:20px;padding:16px}
+  .row-card.col{flex-direction:column;align-items:stretch}
+  .rc-head{display:flex;align-items:center;gap:12px}
+  .rc-ic{flex:none;width:44px;height:44px;border-radius:14px;background:var(--a-red);color:#fff;display:flex;align-items:center;justify-content:center}
+  .rc-ic.soft{background:var(--a-red-soft);color:var(--a-red)}
+  .rc-ic svg{width:24px;height:24px}
+  .rc-tx{flex:1;min-width:0;display:flex;flex-direction:column}
+  .rc-tx small{font-size:12px;color:var(--a-mute)}
+  .rc-tx b{font-size:16px;font-weight:700}
+  .rc-tx span{font-size:13px;color:var(--a-sub)}
+  .rc-chev{color:#B0B8C1;width:18px;height:18px}
+  .pre-btn{border:0;background:var(--a-red);color:#fff;font-weight:700;border-radius:14px;padding:13px;font-size:15px}
+  .pre-btn.done{background:var(--a-bg);color:var(--a-sub)}
+  .eco{display:flex;align-items:center;gap:6px;margin:0;font-size:12.5px;color:var(--a-green)}
+  .eco svg{width:15px;height:15px;flex:none}
+  .sec-t{margin:6px 4px -4px;font-size:13px;font-weight:700;color:var(--a-sub)}
+  .foot-note{margin:4px 4px 0;font-size:12px;color:var(--a-mute)}
+
+  /* tickets */
+  .tk{display:flex;align-items:stretch;width:100%;text-align:left;border:0;padding:0;background:transparent;color:var(--a-ink);filter:drop-shadow(0 1px 0 rgba(0,0,0,.04))}
+  .tk-l,.tk-r{background:var(--a-card)}
+  .tk-l{flex:none;width:86px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;border-radius:18px 0 0 18px;
+        -webkit-mask:radial-gradient(circle 8px at 100% 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 8px at 100% 100%,#0000 98%,#000) bottom/100% 51% no-repeat;
+        mask:radial-gradient(circle 8px at 100% 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 8px at 100% 100%,#0000 98%,#000) bottom/100% 51% no-repeat;
+        border-right:2px dashed var(--a-line);padding:14px 0}
+  .tk-r{flex:1;min-width:0;padding:14px 16px;border-radius:0 18px 18px 0;display:flex;flex-direction:column;gap:2px;position:relative;
+        -webkit-mask:radial-gradient(circle 8px at 0 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 8px at 0 100%,#0000 98%,#000) bottom/100% 51% no-repeat;
+        mask:radial-gradient(circle 8px at 0 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 8px at 0 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+  .tk-amt{font-family:"Fraunces",Georgia,serif;font-weight:900;font-size:26px;line-height:1;color:var(--a-red);letter-spacing:-.02em}
+  .tk-amt svg{width:28px;height:28px;color:var(--a-green)}
+  .tk-unit{font-size:11px;color:var(--a-mute);margin-top:4px}
+  .tk.big .tk-l{background:var(--a-dark)}
+  .tk.big .tk-amt{color:var(--a-gold)}
+  .tk.big .tk-unit{color:rgba(255,255,255,.6)}
+  .tk-r b{font-size:15px;font-weight:700}
+  .tk-r small{font-size:12.5px;color:var(--a-mute)}
+  .tk-tag{align-self:flex-start;margin-top:6px;font-size:11px;font-weight:700;color:var(--a-red);background:var(--a-red-soft);padding:2px 8px;border-radius:6px}
+  .tk-tag.off{color:var(--a-mute);background:var(--a-bg)}
+  button.tk{cursor:pointer}
+  button.tk:active .tk-l,button.tk:active .tk-r{background:#fafbfc}
+  .tk.off{opacity:.5}
+  .wsum{display:grid;grid-template-columns:1fr 1fr;background:var(--a-card);border-radius:20px;padding:16px 4px}
+  .wsum>div{padding:0 16px}
+  .wsum>div+div{border-left:1px solid var(--a-line)}
+  .wsum small{display:block;font-size:12px;color:var(--a-mute)}
+  .wsum b{font-size:24px;font-weight:900;letter-spacing:-.03em}
+  .wsum b span{font-size:15px;margin-left:1px}
+
+  /* lists */
+  .list{background:var(--a-card);border-radius:20px;padding:4px 16px}
+  .nt{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--a-bg)}
+  .nt:last-child{border-bottom:0}
+  .nt-ic{flex:none;width:36px;height:36px;border-radius:50%;background:var(--a-red-soft);color:var(--a-red);display:flex;align-items:center;justify-content:center}
+  .nt-ic.g{background:#E8F6EF;color:var(--a-green)}
+  .nt-ic svg{width:19px;height:19px}
+  .nt-tx{font-size:14px;line-height:1.45;display:flex;flex-direction:column;gap:2px;min-width:0}
+  .nt-tx small{font-size:12px;color:var(--a-mute)}
+  .tg{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--a-bg)}
+  .tg:last-child{border-bottom:0}
+  .tg b{display:block;font-size:15px;font-weight:500}
+  .tg small{font-size:12px;color:var(--a-mute)}
+  .sw{flex:none;width:50px;height:30px;border-radius:15px;border:0;background:#D1D6DB;position:relative;padding:0;transition:background .2s}
+  .sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+  .sw[aria-checked="true"]{background:var(--a-red)}
+  .sw[aria-checked="true"]::after{left:23px}
+  .info{background:var(--a-card);border-radius:20px;padding:16px;font-size:13.5px;color:var(--a-sub)}
+  .leave{border:0;background:transparent;color:var(--a-mute);font-size:13px;text-decoration:underline;padding:8px;align-self:center}
+  .empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:60px 20px}
+  .em-ic{width:56px;height:56px;border-radius:50%;background:var(--a-card);color:#B0B8C1;display:flex;align-items:center;justify-content:center;margin-bottom:6px}
+  .em-ic svg{width:28px;height:28px}
+  .empty b{font-size:17px}
+  .empty p{margin:0;font-size:13.5px;color:var(--a-mute)}
+  .pill{margin-top:10px;border:0;background:var(--a-card);color:var(--a-ink);font-weight:700;border-radius:999px;padding:10px 18px}
+
+  /* sheets, toast */
+  .sheet-bg{position:absolute;inset:0;background:rgba(0,0,0,.42);display:flex;align-items:flex-end;z-index:8;animation:fade .2s}
+  .sheet{background:var(--a-card);width:100%;border-radius:28px 28px 0 0;padding:10px 20px 30px;max-height:90%;overflow:auto;display:flex;flex-direction:column;gap:12px;animation:up .28s cubic-bezier(.2,.9,.3,1)}
+  @keyframes fade{from{opacity:0}}
+  @keyframes up{from{transform:translateY(40px);opacity:.4}}
+  @media (prefers-reduced-motion:reduce){.sheet,.sheet-bg{animation:none}}
+  .grab{width:40px;height:5px;border-radius:3px;background:var(--a-line);align-self:center;margin-bottom:6px}
+  .sheet h4{margin:0;font-size:22px;font-weight:900;letter-spacing:-.03em}
+  .sh-sub{margin:-6px 0 0;font-size:14px;color:var(--a-sub)}
+  .sh-ic{width:52px;height:52px;border-radius:16px;background:var(--a-red-soft);color:var(--a-red);display:flex;align-items:center;justify-content:center}
+  .sh-ic.gold{background:#FEF3DC;color:#C98A0E}
+  .sh-ic svg{width:30px;height:30px}
+  .sh-rules{display:flex;flex-direction:column;gap:10px;background:var(--a-bg);border-radius:16px;padding:14px 16px}
+  .sh-rules div{display:flex;flex-direction:column}
+  .sh-rules b{font-size:14px}
+  .sh-rules span{font-size:12.5px;color:var(--a-mute)}
+  .sh-consent{display:flex;flex-direction:column;gap:8px}
+  .sh-consent label{display:flex;gap:10px;align-items:center;font-size:14px;cursor:pointer}
+  .sh-consent label b{color:var(--a-mute);font-weight:500}
+  .sh-consent input{width:20px;height:20px;accent-color:var(--a-red);flex:none}
+  .sh-consent p{margin:0;font-size:12px;color:var(--a-mute)}
+  .cta-btn{border:0;background:var(--a-red);color:#fff;font-weight:700;font-size:16px;border-radius:16px;height:56px;flex:1}
+  .cta-btn.ghost{background:var(--a-bg);color:var(--a-sub)}
+  .cta-btn.danger{background:#F04452}
+  .sh-btns{display:flex;gap:8px;flex:none}
+  .sheet>*{flex:none}
+  .sh-foot{margin:0;font-size:12.5px;color:var(--a-mute)}
+  .picks{display:flex;flex-direction:column;gap:8px}
+  .pick{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--a-bg);cursor:pointer;position:relative}
+  .pick input{position:absolute;opacity:0;pointer-events:none}
+  .pk-ic{flex:none;width:40px;height:40px;border-radius:12px;background:var(--a-card);color:var(--a-red);display:flex;align-items:center;justify-content:center;font-family:"Fraunces",Georgia,serif;font-weight:900;font-size:15px}
+  .pk-ic svg{width:22px;height:22px}
+  .pk-ic.home{color:var(--a-green)}
+  .pk-ic.none{color:var(--a-mute)}
+  .pk-tx{flex:1;display:flex;flex-direction:column}
+  .pk-tx b{font-size:15px}
+  .pk-tx small{font-size:12.5px;color:var(--a-mute)}
+  .pk-dot{width:22px;height:22px;border-radius:50%;border:2px solid #D1D6DB;flex:none}
+  .pick:has(input:checked){background:var(--a-red-soft);box-shadow:inset 0 0 0 1.5px var(--a-red)}
+  .pick:has(input:checked) .pk-dot{border:7px solid var(--a-red)}
+  .bc{background:#fff;border-radius:16px;padding:14px 16px 10px;text-align:center;box-shadow:inset 0 0 0 1px var(--a-line)}
+  .bc.dim{opacity:.3}
+  .bc-t{font-size:13px;letter-spacing:.16em;margin-top:6px;font-variant-numeric:tabular-nums}
+  .bc-msg{margin:0;text-align:center;font-size:14px;font-weight:700}
+  .bc-msg.warn{color:var(--a-red)}
+  .terms{margin:0;padding:12px 14px 12px 30px;background:var(--a-bg);border-radius:14px;font-size:12.5px;color:var(--a-sub);display:flex;flex-direction:column;gap:3px}
+  .sheet .tk-l,.sheet .tk-r{background:var(--a-bg)}
+  .sheet .tk.big .tk-l{background:var(--a-dark)}
+  .toast{position:absolute;left:50%;bottom:96px;transform:translate(-50%,8px);background:rgba(25,31,40,.92);color:#fff;border-radius:999px;padding:10px 16px;font-size:13px;font-weight:500;z-index:7;opacity:0;transition:.25s;pointer-events:none;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .ph-cap{font-size:12.5px;color:var(--muted);text-align:center;max-width:360px;margin:0}
+  .ph-back{display:none;font-size:14px;font-weight:700;color:var(--red)}
+  @media (max-width:900px){.ph-back{display:inline-block}}
+  body.core #demo{display:block}
+</style>
+
+<header>
+  <div class="wrap">
+    <svg class="turkey" viewBox="0 0 200 200" aria-hidden="true">
+      <g transform="translate(100 110)">
+        <ellipse rx="78" ry="70" fill="#ef9c38"/>
+        <ellipse rx="64" ry="58" fill="#ea7139"/>
+        <ellipse rx="50" ry="46" fill="#ef9c38" opacity=".8"/>
+        <ellipse cy="20" rx="44" ry="46" fill="#b63f2f"/>
+        <ellipse cx="-30" cy="22" rx="16" ry="30" fill="#3a2a21" transform="rotate(18 -30 22)"/>
+        <ellipse cx="30" cy="22" rx="16" ry="30" fill="#3a2a21" transform="rotate(-18 30 22)"/>
+        <rect x="-11" y="-52" width="22" height="50" rx="11" fill="#ea7139"/>
+        <circle cy="-58" r="20" fill="#ea7139"/>
+        <circle cx="-7" cy="-62" r="5" fill="#fbe7a1"/><circle cx="-7" cy="-62" r="2.2" fill="#3a2a21"/>
+        <circle cx="7" cy="-62" r="5" fill="#fbe7a1"/><circle cx="7" cy="-62" r="2.2" fill="#3a2a21"/>
+        <path d="M-6 -53 L6 -53 L0 -44 Z" fill="#ef9c38"/>
+        <path d="M2 -47 q5 8 0 14" stroke="#b63f2f" stroke-width="5" fill="none" stroke-linecap="round"/>
+      </g>
+    </svg>
+    <span class="badge">TEAM 칠면조</span>
+    <h1 class="display">Meat the <span>Moment</span></h1>
+    <p class="sub">특별한 순간, 고기와 함께 · 6개 기념일을 잇는 정육 스탬프 캘린더</p>
+    <div class="keymsg">
+      <div class="q">“</div>
+      <div>고객은 1년 내내 우리 매장에서 장을 본다. 그런데 <b>기념일 고기만 다시 사지 않는다.</b><br>
+      떠난 건 고객이 아니라 <b>‘기념일 고기 구매’</b>이고, 이 틈을 스탬프 캘린더로 메운다.</div>
+    </div>
+    <div><a class="cta" href="#demo">앱 데모 직접 써 보기 ↓</a><a class="cta" href="#coupon" style="background:var(--orange)">쿠폰함 열어 보기 ↓</a></div>
+    <div class="meta">
+      <span>과목 | 고객관계마케팅</span><span>담당교수 | 윤호정</span>
+      <span>오유미 · 조은찬 · 최서연</span><span>데이터 | dunnhumby The Complete Journey (약 2,500가구 · 2년치 영수증)</span>
+    </div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="wrap">
+    <nav class="nav">
+      <a href="#kpi">핵심 지표</a><a href="#problem">문제</a><a href="#why">왜 기념일</a><a href="#evidence">근거</a><a href="#campaign">캠페인</a><a href="#demo">앱 데모</a><a href="#check">사전 점검</a><a href="#goals">목표</a><a href="#conclusion">결론</a>
+    </nav>
+    <div style="display:flex;gap:8px;align-items:center">
+      <div class="seg" role="group" aria-label="보기 전환">
+        <button class="on" data-view="full">전체 보기</button><button data-view="core">핵심만 보기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+<!-- KPI -->
+<section id="kpi">
+  <div class="sec-head"><span class="sec-no">00</span><h2>한눈에 보는 핵심 지표</h2></div>
+  <div class="grid g6">
+    <div class="card kpi r"><span class="label">다음 기념일 연결률</span><span class="val" data-count="9.2" data-dec="1" data-suf="%">0</span><span class="desc">테마 고기 구매 628가구 중 58가구만 다음 기념일에도 구매</span><div class="bar"><i style="background:var(--red)" data-w="9.2"></i></div></div>
+    <div class="card kpi r"><span class="label">이듬해 칠면조 미구매</span><span class="val" data-count="77" data-suf="%">0</span><span class="desc">칠면조 고객 204가구 중 157가구</span><div class="bar"><i style="background:var(--red)" data-w="77"></i></div></div>
+    <div class="card kpi o"><span class="label">그래도 매장엔 왔다</span><span class="val" data-count="100" data-suf="%">0</span><span class="desc">미구매 157가구 모두 이듬해에도 장을 봄</span><div class="bar"><i style="background:var(--orange)" data-w="100"></i></div></div>
+    <div class="card kpi o"><span class="label">기념일 판매 배수 (최대)</span><span class="val" data-count="10.2" data-dec="1" data-suf="배">0</span><span class="desc">부활절 햄 · 기념일 WEEK 기준</span></div>
+    <div class="card kpi o"><span class="label">테마 고기 구매 효과</span><span class="val" data-count="14.0" data-dec="1" data-pre="+" data-suf="%p">0</span><span class="desc">칠면조 재구매율 32.4% vs 18.4%</span></div>
+    <div class="card kpi b"><span class="label">목표 연결률</span><span class="val" data-count="13" data-suf="%">0</span><span class="desc">9.2% → 13% · 왔지만 안 산 426곳 중 6%면 달성</span><div class="bar"><i style="background:var(--brown)" data-w="13"></i></div></div>
+  </div>
+  <p class="note"><b>다음 기념일 연결률</b> = 한 기념일 WEEK에 테마 고기를 산 가구 중, 바로 다음 기념일 WEEK에도 테마 고기를 산 가구의 비율 (6개 구간 합산)</p>
+</section>
+
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="sec-head"><span class="sec-no">01</span><h2>우리가 주목한 구매 패턴</h2><span class="sec-sub">떠난 건 고객이 아니라 기념일 고기</span></div>
+  <div class="grid g2">
+    <div class="card accent">
+      <h3>2016 추수감사절 칠면조 고객 204가구, 1년 뒤</h3>
+      <p class="hint">막대에 마우스를 올리면 가구 수가 보여.</p>
+      <div class="canvas-box"><canvas id="cFunnel" aria-label="칠면조 고객 204가구의 이듬해 행동"></canvas></div>
+      <p class="src">출처: 발표자료 3–4쪽</p>
+    </div>
+    <div class="card">
+      <h3>핵심 용어</h3>
+      <div class="grid defs" style="grid-template-columns:1fr;gap:10px;margin-top:8px">
+        <div class="card" style="padding:14px 16px"><h3>기념일 WEEK</h3><span>기념일 직전 7일</span></div>
+        <div class="card" style="padding:14px 16px"><h3>테마 고기</h3><span>기념일마다 대표로 사는 고기 (칠면조 · 햄 · 윙 · 소고기 등)</span></div>
+        <div class="card" style="padding:14px 16px"><h3>다리 기간</h3><span>기념일 WEEK 사이의 나머지 평소 기간</span></div>
+      </div>
+      <p class="src">출처: 발표자료 6쪽</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <h3>1년 달력으로 보면</h3>
+    <div class="timeline" id="timeline">
+      <div class="rail"></div>
+    </div>
+    <p class="src">주황 칸 = 기념일 WEEK · 회색 = 다리 기간 · 출처: 발표자료 6쪽</p>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why">
+  <div class="sec-head"><span class="sec-no">02</span><h2>왜 정육, 왜 기념일인가</h2><span class="sec-sub">기념일 WEEK엔 테마 고기가 몇 배 팔리나</span></div>
+  <div class="grid g3" style="margin-bottom:18px">
+    <div class="card kpi o"><span class="label">01 정육 매출 비중</span><span class="val" data-count="11.93" data-dec="2" data-suf="%">0</span><span class="desc">매출 비중은 큰데 장보기 3번 중 2번은 고기를 안 산다</span></div>
+    <div class="card kpi o"><span class="label">02 기념일 판매 배수</span><span class="val" data-count="10.2" data-dec="1" data-suf="배">0</span><span class="desc">기념일 WEEK엔 테마 고기가 평소보다 최대 10배 더 팔린다</span></div>
+    <div class="card kpi r"><span class="label">03 목표</span><span class="val">재구매</span><span class="desc">한 번의 구매로 끝이 아닌, 기념일마다 다시 오게 만들기</span></div>
+  </div>
+  <div class="grid g2">
+    <div class="card accent">
+      <h3>기념일 판매 배수</h3>
+      <p class="hint">기념일 WEEK 매출 ÷ 앞뒤 3~5주 평균</p>
+      <div class="canvas-box"><canvas id="cMult" aria-label="기념일별 테마 고기 판매 배수"></canvas></div>
+      <p class="src">출처: 발표자료 13쪽</p>
+    </div>
+    <div class="card">
+      <h3>기념일은 두 종류다</h3>
+      <div class="hbar"><div class="row"><span>부활절 · 추수감사절 · 성탄절</span><span style="color:var(--orange)">4.3 ~ 10.2배</span></div></div>
+      <p style="margin:0 0 16px">원래 고기를 사러 오는 날. <b>이미 오는 손님을 다음 기념일로 이어 주면 된다.</b></p>
+      <div class="hbar"><div class="row"><span>슈퍼볼 · 밸런타인데이</span><span style="color:var(--brown)">1.1배</span></div></div>
+      <p style="margin:0">판매가 평소 수준. <b>세트 상품 · 레시피로 구매 이유를 만들어야 한다.</b></p>
+      <p class="note">독립기념일(립 · 소시지 · 핫도그)은 1.5배로 그 사이.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EVIDENCE -->
+<section id="evidence">
+  <div class="sec-head"><span class="sec-no">03</span><h2>근거: 테마 고기를 산 집이 칠면조를 더 샀다</h2></div>
+  <div class="grid g2">
+    <div class="card accent">
+      <h3>다음 해 칠면조 재구매율</h3>
+      <p class="hint">분석 기간 중 기념일 WEEK에 테마 고기를 한 번이라도 샀는지에 따라</p>
+      <div class="canvas-box"><canvas id="cRepurchase" aria-label="테마 고기 구매 여부별 칠면조 재구매율"></canvas></div>
+      <p class="src">출처: 발표자료 15쪽</p>
+    </div>
+    <div class="card">
+      <h3>네 가지 가설</h3>
+      <div class="grid g2" style="gap:10px;margin-top:8px">
+        <div class="card" style="padding:12px 14px"><b style="color:var(--red)">H1 구매 이탈</b><br><span style="font-size:13.5px">한 기념일에 산 고객 대부분은 다음 기념일에 사지 않는다</span></div>
+        <div class="card" style="padding:12px 14px"><b style="color:var(--red)">H2 구매 연결</b><br><span style="font-size:13.5px">테마 고기를 한 번 더 사게 하면 다음 기념일 구매와 다리 기간 매출도 오른다</span></div>
+        <div class="card" style="padding:12px 14px"><b style="color:var(--red)">H3 스탬프 효과</b><br><span style="font-size:13.5px">시작 칸을 채워 주고 남은 칸을 보여 주면 완성까지 구매가 이어진다</span></div>
+        <div class="card" style="padding:12px 14px"><b style="color:var(--red)">H4 할인 상한</b><br><span style="font-size:13.5px">할인을 더 하기보다 지난 기념일 고객을 다시 오게 하는 게 효과적이다</span></div>
+      </div>
+      <p class="src">출처: 발표자료 14쪽</p>
+    </div>
+  </div>
+
+  <div class="grid g2 detail" style="margin-top:18px">
+    <div class="card accent">
+      <h3>결과 검증: 원래 장을 많이 보던 고객이라서 그런 건 아닐까?</h3>
+      <p class="hint">점 = 효과 추정치(%p) · 주황 선 = 95% 구간 · 점에 마우스를 올려 봐</p>
+      <div class="forest" id="forest"></div>
+      <p class="src">출처: 발표자료 17쪽 (95% 구간 값은 보고서 4.3)</p>
+    </div>
+    <div class="card">
+      <h3>검증으로 알게 된 것</h3>
+      <ul class="list">
+        <li>원래 장을 많이 보던 효과를 빼도 <b>효과의 방향은 그대로(+)</b></li>
+        <li>반증: 테마가 아닌 <b>닭고기는 차이가 거의 없다</b> (+2.5%p)</li>
+        <li>성탄절 햄 고객에서도 같은 패턴 · 통제 후 <b>+11.5%p (p=0.03, 유의)</b></li>
+        <li>결론: <b>효과는 있다. 다만 크기는 단순 비교의 절반 이하</b></li>
+      </ul>
+      <p class="note">5가지 방법으로 같은 결론이 나오는지 확인했다: 단순 비교 · 과거 구매 통제 · 반증 · 햄 고객 반복 · 과거 캠페인</p>
+      <p class="src">출처: 발표자료 15–17쪽</p>
+    </div>
+  </div>
+</section>
+
+<!-- CAMPAIGN -->
+<section id="campaign">
+  <div class="sec-head"><span class="sec-no">04</span><h2>MEAT THE MOMENT 스탬프 캘린더</h2><span class="sec-sub">기념일과 일상 소비를 잇는 연결고리</span></div>
+  <div class="card accent">
+    <div class="stamps" id="stamps"></div>
+  </div>
+  <div class="grid g2" style="margin-top:18px">
+    <div class="card">
+      <h3>규칙</h3>
+      <ul class="rules">
+        <li data-n="1">기념일 WEEK에 테마 고기를 사면 <b>스탬프 1칸</b></li>
+        <li data-n="2">처음 산 기념일엔 <b>2칸을 채워서</b> 발급</li>
+        <li data-n="3">스탬프마다 → <b>3주 안에 쓰는 정육 5% 쿠폰</b></li>
+        <li data-n="4"><b>4칸</b> 모으면 → 테마 고기 <b>20% 할인</b></li>
+        <li data-n="5">건너뛰어도 이어서 찍기 가능</li>
+      </ul>
+      <p class="src">출처: 발표자료 9–10쪽</p>
+    </div>
+    <div class="card">
+      <h3>설계 원칙</h3>
+      <div class="insight" style="margin:10px 0"><div class="num">01</div><p>평소 구매엔 스탬프를 주지 않는다.<br><span style="color:var(--muted);font-size:13.5px">칠면조 고객 43%는 이미 다리 기간에 8주 이상 정육을 산다.</span></p></div>
+      <div class="insight" style="margin:10px 0"><div class="num">02</div><p>시작 2칸을 채워 주고 남은 칸을 보여 준다.<br><span style="color:var(--muted);font-size:13.5px">채워 준 카드 완성률 34% vs 빈 카드 19% (Nunes &amp; Drèze, 2006)</span></p></div>
+      <div class="insight" style="margin:10px 0"><div class="num">03</div><p>다리 기간엔 스탬프 대신 평일 집밥 쿠폰과 요리 제안을 보낸다.</p></div>
+      <p class="src">출처: 발표자료 18쪽</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h3>스탬프 캘린더로 목표 달성</h3>
+    <p class="hint">주목표와 보조목표를 함께</p>
+    <div class="flow"><div class="tag" style="background:var(--orange)">주목표</div>
+      <div class="box"><b>기념일에 구매</b><span>테마 고기 구매 시 스탬프 1칸</span></div><div class="arr">▶</div>
+      <div class="box"><b>스탬프 완성 4칸</b><span>기념일 테마 고기 20% 할인 쿠폰</span></div><div class="arr">▶</div>
+      <div class="box goal">테마 고기 재구매</div></div>
+    <div class="flow sub"><div class="tag" style="background:var(--brown)">보조목표</div>
+      <div class="box"><b>스탬프마다 쿠폰</b><span>정육 5% 쿠폰 (3주 안에 재구매 시)</span></div><div class="arr">▶</div>
+      <div class="box"><b>다리 기간 재방문</b><span>평일 집밥 쿠폰과 요리 레시피 제안</span></div><div class="arr">▶</div>
+      <div class="box goal">평소 정육 구매 증가</div></div>
+    <p class="src">출처: 발표자료 11쪽</p>
+  </div>
+
+  <div class="grid g2 detail" style="margin-top:18px">
+    <div class="card accent">
+      <h3>다리 기간 전략: 추수감사절 후 새로 산 비율</h3>
+      <div class="mini-seg" data-target="bridge"><button class="on" data-mode="pct">비율</button><button data-mode="gap">차이(%p)</button></div>
+      <div class="canvas-box"><canvas id="cBridge" aria-label="칠면조 고객과 비교군의 돼지·닭 신규 구매 비율"></canvas></div>
+      <p class="src">출처: 발표자료 19쪽</p>
+    </div>
+    <div class="card">
+      <h3>기념일이 없는 달에도 정육을</h3>
+      <ul class="list">
+        <li>기념일 없는 달(1·3·5·6·8·9·10월)엔 스탬프 대신 <b>평일 집밥 쿠폰</b></li>
+        <li>소 · 닭 · 돼지 <b>교차 쿠폰 + 요리 제안</b></li>
+        <li>다음 기념일 고기 <b>사전 예약 안내</b></li>
+        <li>근거: 칠면조 고객은 돼지 · 닭을 새로 사는 비율이 더 높다</li>
+      </ul>
+      <p class="src">출처: 발표자료 19쪽</p>
+    </div>
+  </div>
+</section>
+
+<!-- APP DEMO -->
+<section id="demo">
+  <div class="sec-head"><span class="sec-no">DEMO</span><h2>직접 써 보는 MEAT THE MOMENT 앱</h2><span class="sec-sub">고객이 되어 1년 동안 도장과 쿠폰을 모아 보세요</span></div>
+  <div class="demo-grid">
+    <div class="dm">
+      <div class="dm-card">
+        <div class="dm-h"><span class="dm-step">STEP 1</span><b>지금 시점</b></div>
+        <ol class="tl" id="dmTl" aria-label="1년 일정"></ol>
+        <div class="now-box" aria-live="polite">
+          <div class="k" id="dmK"></div>
+          <div class="t" id="dmT"></div>
+          <p id="dmP"></p>
+        </div>
+      </div>
+      <div class="dm-card">
+        <div class="dm-h"><span class="dm-step">STEP 2</span><b>고객 행동 고르기</b></div>
+        <div class="acts" id="dmActs"></div>
+        <div class="navbtns">
+          <button class="btn-next" id="dmNext" type="button">다음 기간으로</button>
+          <button class="btn-reset" id="dmReset" type="button">처음부터</button>
+        </div>
+      </div>
+      <details class="dm-card dm-more">
+        <summary><b>지금까지 한 일</b><span>· 데모에 넣은 계획서 규칙</span></summary>
+        <ul class="log" id="dmLog" aria-label="지금까지 한 일"></ul>
+        <p class="why">처음 테마 고기를 산 기념일에 2칸 · 이후 기념일마다 1칸(최대 6칸) · 4칸이면 완성, 다음 기념일 테마 고기 20% 할인(기념일은 고객이 선택) · 도장마다 3주 안에 쓰는 정육 5% 쿠폰 · 쿠폰은 한 번에 1장만 · 평소 장보기엔 도장 없음 · 카드는 다음 추수감사절 후 소멸. 구매 금액 $16은 기념일 WEEK 한 가구 평균 정육 구매액, 20% 할인 $3은 테마 고기 평균 구매액 $15 기준이에요(계획서 비용 항목).</p>
+      </details>
+    </div>
+    <div class="ph-wrap">
+      <div class="ph" id="ph">
+        <div class="ph-status"><span>9:41</span><span class="island"></span><span class="sb-r"><svg viewBox="0 0 18 12" width="17" height="11" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="currentColor"/><rect x="10" y="3" width="3" height="9" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg><svg viewBox="0 0 26 12" width="24" height="11" aria-hidden="true"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="17" height="8" rx="2" fill="currentColor"/><rect x="23.5" y="4" width="2" height="4" rx="1" fill="currentColor" opacity=".4"/></svg></span></div>
+        <div class="ph-head"><h3 id="phTitle">스탬프</h3><span class="ph-who">김미트 님</span></div>
+        <div class="ph-body" id="phBody"></div>
+        <nav class="ph-tabs" id="phTabs" aria-label="앱 메뉴">
+          <button type="button" data-tab="card" class="on">스탬프</button>
+          <button type="button" data-tab="wallet">쿠폰함</button>
+          <button type="button" data-tab="noti">알림</button>
+          <button type="button" data-tab="set">설정</button>
+        </nav>
+        <div class="toast" id="phToast" role="status"></div>
+        <div id="phSheet"></div>
+      </div>
+      <p class="ph-cap">예시 화면이에요. 실제 고객 정보는 쓰지 않았어요.</p>
+      <a class="ph-back" href="#dmK">↑ 다음 행동 고르기</a>
+    </div>
+  </div>
+</section>
+
+<!-- PRECHECK -->
+<section id="check">
+  <div class="sec-head"><span class="sec-no">05</span><h2>작년에 이 규칙이 있었다면?</h2><span class="sec-sub">작년 영수증에 스탬프 규칙을 적용해 본 사전 점검</span></div>
+  <div class="grid g2">
+    <div class="card accent">
+      <h3>채운 칸별 가구 수 (칠면조 고객 204가구)</h3>
+      <div class="mini-seg" data-target="stamps"><button class="on" data-mode="n">가구 수</button><button data-mode="pct">비율</button></div>
+      <div class="canvas-box"><canvas id="cStampDist" aria-label="스탬프 채운 칸별 가구 수"></canvas></div>
+      <p class="src">출처: 발표자료 20쪽</p>
+    </div>
+    <div class="card">
+      <h3>점검 결과</h3>
+      <div class="grid g2" style="gap:12px;margin:8px 0 12px">
+        <div class="card kpi o" style="padding:14px"><span class="label">작년 기준 카드 완성</span><span class="val" data-count="8" data-suf="%">0</span><span class="desc">→ 완성 조건을 4칸으로 낮췄다</span></div>
+        <div class="card kpi r" style="padding:14px"><span class="label">기념일에 왔지만 안 산 가구</span><span class="val" data-count="426" data-suf="곳">0</span><span class="desc">캠페인이 닿기 쉬운 공략 대상</span></div>
+      </div>
+      <div class="hbar"><div class="row"><span>426곳 중 잡아야 할 비율</span><span style="color:var(--orange)">6% (+24곳)</span></div><div class="track"><div class="fill" style="background:var(--orange)" data-w="6"></div></div></div>
+      <p style="margin:12px 0 0">그중 <b>6%(+24곳)만 잡으면</b> 연결률 <b>9.2% → 13%</b> 달성.</p>
+      <p class="src">출처: 발표자료 20쪽</p>
+    </div>
+  </div>
+</section>
+
+<!-- GOALS -->
+<section id="goals">
+  <div class="sec-head"><span class="sec-no">06</span><h2>목표</h2><span class="sec-sub">줄무늬 = 목표, 진한 막대 = 현재</span></div>
+  <div class="grid g2">
+    <div class="card accent">
+      <h3 style="color:var(--orange)">주목표</h3>
+      <div id="goalsMain"></div>
+    </div>
+    <div class="card" style="border-color:var(--red)">
+      <h3 style="color:var(--red)">보조목표</h3>
+      <div id="goalsSub"></div>
+    </div>
+  </div>
+  <p class="src">출처: 발표자료 12쪽 · 막대 길이는 각 목표값을 100%로 놓은 상대 길이</p>
+</section>
+
+<!-- CONCLUSION -->
+<section id="conclusion">
+  <div class="sec-head"><span class="sec-no">07</span><h2>결론과 제언</h2><span class="sec-sub">떠난 건 고객이 아니라 기념일 정육이다</span></div>
+  <div class="grid g2">
+    <div class="card accent">
+      <h3>결론</h3>
+      <div class="insight" style="margin:12px 0"><div class="num">!</div><p>고객이 아니라 <b>기념일 정육이 떠났다</b> (연결률 9.2%)</p></div>
+      <div class="insight" style="margin:12px 0"><div class="num">+</div><p>테마 고기를 산 고객은 <b>다음 기념일에도 더 산다</b></p></div>
+      <h3 style="margin-top:18px">제언</h3>
+      <div class="insight" style="margin:10px 0"><div class="num">①</div><p>MEAT THE MOMENT 스탬프 캘린더 도입</p></div>
+      <div class="insight" style="margin:10px 0"><div class="num">②</div><p>왔지만 안 산 426가구를 공략</p></div>
+      <div class="insight" style="margin:10px 0"><div class="num">③</div><p>2월은 세트 · 레시피로 구매 이유 만들기</p></div>
+      <div class="insight" style="margin:10px 0"><div class="num">④</div><p>목표: 연결률 13%, 구매 +15%</p></div>
+      <p class="src">출처: 발표자료 21쪽</p>
+    </div>
+    <div class="card detail">
+      <h3>한계와 다음 과제</h3>
+      <p class="hint">이번 분석이 아직 말해 주지 못하는 것</p>
+      <ul class="list">
+        <li>인과를 증명하지는 못한다 (관측 안 된 차이는 남음)</li>
+        <li>표본이 작다 (칠면조 고객 204가구)</li>
+        <li>추수감사절 주기를 한 번만 관측했다</li>
+        <li>이탈 원인(다른 곳 구매 vs 기념일 안 챙김)을 가를 수 없다</li>
+        <li>다음 과제: 인구통계까지 넣은 매칭</li>
+      </ul>
+      <p class="src">출처: 발표자료 22쪽</p>
+      <h3 style="margin-top:20px">데이터와 분석 방법</h3>
+      <ul class="list">
+        <li>dunnhumby The Complete Journey (약 2,500가구 · 2년치 영수증)</li>
+        <li>분석 기간: 2016.11.25 ~ 2017.11.15</li>
+      </ul>
+      <p class="src">출처: 발표자료 16쪽</p>
+    </div>
+  </div>
+  <div class="quote display">
+    <div class="l1">“They didn’t leave,</div>
+    <div class="l2">the holiday meat did.”</div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="refs detail">
+      <b style="color:var(--ink)">참고문헌</b>
+      <p>Arkes, H. R., &amp; Blumer, C. (1985). The psychology of sunk cost. <i>Organizational Behavior and Human Decision Processes, 35</i>(1), 124–140.</p>
+      <p>Kivetz, R., Urminsky, O., &amp; Zheng, Y. (2006). The goal-gradient hypothesis resurrected. <i>Journal of Marketing Research, 43</i>(1), 39–58.</p>
+      <p>Nunes, J. C., &amp; Drèze, X. (2006). The endowed progress effect. <i>Journal of Consumer Research, 32</i>(4), 504–512.</p>
+      <p>dunnhumby. The Complete Journey (데이터셋 및 사용자 가이드).</p>
+      <p>칠면조 조 내부 자료: 과제수행계획서 ②, Plan A 칠면조 미끼상품, 기념일 연결 마케팅, 명절 5개 공략과 여름 캠핑 시즌.</p>
+    </div>
+    <p style="margin-top:18px">TEAM 칠면조 · 오유미 23010023 · 조은찬 23010139 · 최서연 22010003 · 고객관계마케팅 팀 프로젝트</p>
+  </div>
+</footer>
+
+<script>
+/* ================= DATA (발표자료 숫자만 사용) ================= */
+const DATA = {
+  funnel: [ // 3–4쪽
+    {label:"이듬해 칠면조 재구매", n:47, of:204, color:"#ea7139", note:"204가구 중 47가구 (23%)"},
+    {label:"이듬해 칠면조 미구매", n:157, of:204, color:"#b63f2f", note:"204가구 중 157가구 (77%)"},
+    {label:"└ 그래도 매장에서 장을 봄", n:157, of:157, color:"#c9b8a6", note:"미구매 157가구 중 100%"},
+    {label:"└ 추수감사절 WEEK에도 방문", pct:78, color:"#c9b8a6", note:"미구매 157가구 중 78%"}
+  ],
+  multiples: [ // 13쪽
+    {label:"부활절 햄", v:10.2, high:true},
+    {label:"추수감사절 칠면조", v:7.7, high:true},
+    {label:"성탄절 햄", v:4.3, high:true},
+    {label:"독립기념일 립·소시지·핫도그", v:1.5},
+    {label:"슈퍼볼 윙·립, 밸런타인 소고기", v:1.1}
+  ],
+  repurchase: [ // 15쪽
+    {label:"한 번이라도 산", hh:68, v:32.4, color:"#ea7139"},
+    {label:"한 번도 안 산", hh:136, v:18.4, color:"#c9b8a6"}
+  ],
+  forest: [ // 17쪽 (95% 구간: 보고서 4.3)
+    {label:"단순 비교", sub:"구매 1번당", v:8.0, lo:null, hi:null, color:"#ea7139", note:"통제 없음"},
+    {label:"과거 구매 통제 회귀", sub:"구매 1번당", v:3.9, lo:-4.3, hi:12.1, color:"#b63f2f", note:"방향은 같지만 확정 불가"},
+    {label:"성향점수 매칭", sub:"산 가구 vs 안 산 가구", v:10.3, lo:-7.4, hi:26.5, color:"#b63f2f", note:"방향은 같지만 확정 불가"},
+    {label:"반증: 닭고기", sub:"테마 아닌 고기", v:2.5, lo:null, hi:null, color:"#9c8573", note:"통제 후, 유의하지 않음"}
+  ],
+  holidays: [ // 6·8–10쪽
+    {name:"추수감사절", meat:"칠면조", month:"11월", cell:"1–2칸", start:true, pos:0},
+    {name:"성탄절", meat:"햄", month:"12월", cell:"3칸", pos:8.5},
+    {name:"슈퍼볼·밸런타인", meat:"윙·립·소고기", month:"2월", cell:"4칸", pos:22.5},
+    {name:"부활절", meat:"햄", month:"4월", cell:"5칸", pos:39.5},
+    {name:"독립기념일", meat:"립·소시지·핫도그", month:"7월", cell:"6칸", pos:61},
+    {name:"내년 추수감사절", meat:"칠면조", month:"11월", cell:"새 카드", pos:100, next:true}
+  ],
+  bridge: [ // 19쪽
+    {label:"돼지", turkey:27.5, comp:12.6},
+    {label:"닭", turkey:26.1, comp:18.3}
+  ],
+  stampDist: [ // 20쪽
+    {label:"0칸", n:136, color:"#c9b8a6"},
+    {label:"1칸", n:52, color:"#ef9c38"},
+    {label:"2칸", n:12, color:"#ea7139"},
+    {label:"3칸", n:4, color:"#b63f2f"},
+    {label:"4칸", n:0, color:"#b63f2f"}
+  ],
+  goalsMain: [ // 12쪽
+    {label:"다음 기념일 연결률", now:9.2, tgt:13, fmt:v=>v+"%"},
+    {label:"테마 고기 구매 가구", now:628, tgt:720, fmt:v=>v.toLocaleString()+"가구", tag:"+15%"},
+    {label:"테마 고기 구매액", now:9308, tgt:10700, fmt:v=>"$"+v.toLocaleString(), tag:"+15%"}
+  ],
+  goalsSub: [
+    {label:"다리 기간 정육 매출 (1가구당)", now:190, tgt:209, fmt:v=>"$"+v, tag:"+10%"},
+    {label:"소·닭·돼지 2가지 이상 구매 가구", now:70, tgt:75, fmt:v=>v+"%"}
+  ]
+};
+
+/* ================= helpers ================= */
+const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const C = {ink:"#3a2a21", muted:"#7d6a5c", line:"#e2d6c7", orange:"#ea7139", red:"#b63f2f", sand:"#c9b8a6", brown:"#9c8573"};
+if (window.Chart){
+  Chart.defaults.font.family = '"Noto Sans KR", system-ui, sans-serif';
+  Chart.defaults.color = C.muted;
+  Chart.defaults.plugins.legend.display = false;
+  Chart.defaults.plugins.tooltip.backgroundColor = "#3a2a21";
+  Chart.defaults.plugins.tooltip.padding = 10;
+  Chart.defaults.plugins.tooltip.titleFont = {weight:"700", size:13};
+  Chart.defaults.plugins.tooltip.bodyFont = {size:12.5};
+  Chart.defaults.maintainAspectRatio = false;
+}
+/* value labels drawn on bars */
+const valueLabels = {
+  id:"valueLabels",
+  afterDatasetsDraw(chart, args, opts){
+    const {ctx} = chart;
+    chart.data.datasets.forEach((ds, di) => {
+      const meta = chart.getDatasetMeta(di);
+      if (meta.hidden) return;
+      meta.data.forEach((el, i) => {
+        const raw = ds.data[i];
+        const txt = (opts.format || (v=>v))(raw, i, di);
+        ctx.save();
+        ctx.font = "700 13px 'Noto Sans KR', sans-serif";
+        ctx.fillStyle = (opts.colors && opts.colors[di]) || C.ink;
+        if (chart.options.indexAxis === "y"){
+          ctx.textAlign = "left"; ctx.textBaseline = "middle";
+          ctx.fillText(txt, el.x + 8, el.y);
+        } else {
+          ctx.textAlign = "center"; ctx.textBaseline = "bottom";
+          ctx.fillText(txt, el.x, el.y - 6);
+        }
+        ctx.restore();
+      });
+    });
+  }
+};
+const charts = {};
+
+/* ================= charts ================= */
+function buildCharts(){
+  if (!window.Chart) { document.querySelectorAll("canvas").forEach(c=>{c.parentElement.innerHTML='<p class="hint">차트를 불러오지 못했어 (인터넷 연결 확인)</p>';}); return; }
+  const anim = reduce ? false : {duration:1100, easing:"easeOutQuart"};
+
+  // 1. funnel (horizontal % bars)
+  const f = DATA.funnel;
+  charts.funnel = new Chart(document.getElementById("cFunnel"), {
+    type:"bar",
+    data:{labels:f.map(d=>d.label), datasets:[{data:f.map(d=>d.pct ?? Math.round(d.n/d.of*100)), backgroundColor:f.map(d=>d.color), borderRadius:8, barThickness:26}]},
+    options:{indexAxis:"y", animation:anim, layout:{padding:{right:48}},
+      scales:{x:{max:100, grid:{color:C.line}, ticks:{callback:v=>v+"%"}}, y:{grid:{display:false}, ticks:{color:C.ink, font:{weight:"700"}}}},
+      plugins:{tooltip:{callbacks:{label:(c)=>" "+f[c.dataIndex].note}}, valueLabels:{format:v=>v+"%"}}},
+    plugins:[valueLabels]
+  });
+
+  // 2. multiples
+  const m = DATA.multiples;
+  charts.mult = new Chart(document.getElementById("cMult"), {
+    type:"bar",
+    data:{labels:m.map(d=>d.label), datasets:[{data:m.map(d=>d.v), backgroundColor:m.map(d=>d.high?C.orange:C.sand), borderRadius:8, barThickness:24}]},
+    options:{indexAxis:"y", animation:anim, layout:{padding:{right:50}},
+      scales:{x:{beginAtZero:true, max:12, grid:{color:C.line}, ticks:{callback:v=>v+"배"}}, y:{grid:{display:false}, ticks:{color:C.ink, font:{weight:"700", size:12}}}},
+      plugins:{tooltip:{callbacks:{label:(c)=>` 평소 대비 ${c.raw}배 판매`, afterLabel:(c)=> m[c.dataIndex].high ? " → 원래 고기를 사러 오는 날" : " → 평소 수준: 구매 이유를 만들어야 함"}}, valueLabels:{format:v=>v+"배"}}},
+    plugins:[valueLabels]
+  });
+
+  // 3. repurchase
+  const r = DATA.repurchase;
+  charts.rep = new Chart(document.getElementById("cRepurchase"), {
+    type:"bar",
+    data:{labels:r.map(d=>[d.label, d.hh+"가구"]), datasets:[{data:r.map(d=>d.v), backgroundColor:r.map(d=>d.color), borderRadius:10, barThickness:90}]},
+    options:{animation:anim, layout:{padding:{top:28}},
+      scales:{y:{beginAtZero:true, max:40, grid:{color:C.line}, ticks:{callback:v=>v+"%"}}, x:{grid:{display:false}, ticks:{color:C.ink, font:{weight:"700"}}}},
+      plugins:{tooltip:{callbacks:{title:(c)=>r[c[0].dataIndex].label+" 가구 ("+r[c[0].dataIndex].hh+"가구)", label:(c)=>` 다음 해 칠면조 재구매율 ${c.raw}%`, afterLabel:()=>" 차이 +14.0%p"}}, valueLabels:{format:v=>v+"%"}}},
+    plugins:[valueLabels]
+  });
+
+  // 4. bridge (toggle)
+  const b = DATA.bridge;
+  const bridgeSets = {
+    pct:{labels:b.map(d=>d.label), datasets:[
+      {label:"칠면조 고객", data:b.map(d=>d.turkey), backgroundColor:C.orange, borderRadius:8, barPercentage:.8, categoryPercentage:.6},
+      {label:"비교군", data:b.map(d=>d.comp), backgroundColor:C.sand, borderRadius:8, barPercentage:.8, categoryPercentage:.6}]},
+    gap:{labels:b.map(d=>d.label), datasets:[
+      {label:"차이", data:b.map(d=>+(d.turkey-d.comp).toFixed(1)), backgroundColor:C.red, borderRadius:8, barThickness:70}]}
+  };
+  charts.bridge = new Chart(document.getElementById("cBridge"), {
+    type:"bar", data:structuredClone(bridgeSets.pct),
+    options:{animation:anim, layout:{padding:{top:26}},
+      scales:{y:{beginAtZero:true, max:32, grid:{color:C.line}, ticks:{callback:v=>v+"%"}}, x:{grid:{display:false}, ticks:{color:C.ink, font:{weight:"700"}}}},
+      plugins:{legend:{display:true, position:"top", align:"start", labels:{boxWidth:12, boxHeight:12, useBorderRadius:true, borderRadius:3, color:C.ink}},
+        tooltip:{callbacks:{label:(c)=> c.dataset.label==="차이" ? ` 칠면조 고객이 ${c.raw}%p 더 높음` : ` ${c.dataset.label}: 추수감사절 후 새로 산 비율 ${c.raw}%`}},
+        valueLabels:{format:(v,i,di)=> charts.bridge && charts.bridge.$mode==="gap" ? "+"+v+"%p" : v+"%", colors:[C.orange, C.brown]}}},
+    plugins:[valueLabels]
+  });
+  charts.bridge.$mode = "pct"; charts.bridge.$sets = bridgeSets;
+
+  // 5. stamp distribution (toggle)
+  const s = DATA.stampDist, total = 204;
+  charts.stamps = new Chart(document.getElementById("cStampDist"), {
+    type:"bar",
+    data:{labels:s.map(d=>d.label), datasets:[{data:s.map(d=>d.n), backgroundColor:s.map(d=>d.color), borderRadius:8, barThickness:46}]},
+    options:{animation:anim, layout:{padding:{top:26}},
+      scales:{y:{beginAtZero:true, grid:{color:C.line}}, x:{grid:{display:false}, ticks:{color:C.ink, font:{weight:"700"}}}},
+      plugins:{tooltip:{callbacks:{label:(c)=>` ${s[c.dataIndex].n}가구 (204가구 중 ${(s[c.dataIndex].n/total*100).toFixed(1)}%)`}},
+        valueLabels:{format:(v)=> charts.stamps && charts.stamps.$mode==="pct" ? v+"%" : v}}},
+    plugins:[valueLabels]
+  });
+  charts.stamps.$mode = "n";
+}
+
+/* toggles inside cards */
+document.querySelectorAll(".mini-seg").forEach(seg=>{
+  seg.addEventListener("click", e=>{
+    const btn = e.target.closest("button"); if(!btn) return;
+    seg.querySelectorAll("button").forEach(b=>b.classList.toggle("on", b===btn));
+    const mode = btn.dataset.mode, t = seg.dataset.target;
+    if (t==="bridge" && charts.bridge){
+      const ch = charts.bridge; ch.$mode = mode;
+      ch.data = structuredClone(ch.$sets[mode]);
+      ch.options.scales.y.max = mode==="pct" ? 32 : 18;
+      ch.options.scales.y.ticks.callback = mode==="pct" ? (v=>v+"%") : (v=>v+"%p");
+      ch.options.plugins.legend.display = mode==="pct";
+      ch.update();
+    }
+    if (t==="stamps" && charts.stamps){
+      const ch = charts.stamps; ch.$mode = mode;
+      ch.data.datasets[0].data = DATA.stampDist.map(d=> mode==="pct" ? +(d.n/204*100).toFixed(1) : d.n);
+      ch.options.scales.y.ticks.callback = mode==="pct" ? (v=>v+"%") : (v=>v);
+      ch.update();
+    }
+  });
+});
+
+/* ================= HTML-built visuals ================= */
+// timeline
+(function(){
+  const tl = document.getElementById("timeline");
+  const H = DATA.holidays;
+  H.forEach((h,i)=>{
+    const wk = document.createElement("div");
+    wk.className = "wk"; wk.style.left = `calc(${h.pos}% ${h.pos===0?'+ 9px':h.pos===100?'- 9px':''})`;
+    wk.title = `${h.name} WEEK · 테마 고기: ${h.meat}`;
+    tl.appendChild(wk);
+    const lab = document.createElement("div");
+    lab.className = "lab " + (i%2===0 ? "up" : "dn");
+    lab.style.left = `clamp(60px, ${h.pos}%, calc(100% - 60px))`;
+    lab.innerHTML = `${h.name}<small>${h.meat}</small>`;
+    tl.appendChild(lab);
+    if (i < H.length-1){
+      const br = document.createElement("div");
+      const a = H[i].pos, z = H[i+1].pos;
+      br.className = "bridge"; br.style.left = `calc(${a}% + 14px)`; br.style.width = `calc(${z-a}% - 28px)`;
+      br.textContent = (z-a) > 12 ? "다리 기간" : "";
+      tl.appendChild(br);
+    }
+  });
+})();
+
+// stamps
+(function(){
+  const box = document.getElementById("stamps");
+  DATA.holidays.forEach(h=>{
+    const d = document.createElement("div");
+    d.className = "stamp" + (h.start ? " start" : "");
+    d.innerHTML = `<div class="c"><b>${h.cell}</b></div><span class="h">${h.name}</span><div class="m">${h.month}</div><div class="t">${h.meat}</div>`;
+    box.appendChild(d);
+  });
+})();
+
+// forest plot
+(function(){
+  const el = document.getElementById("forest");
+  const MIN = -10, MAX = 30, P = v => ((v-MIN)/(MAX-MIN)*100);
+  const grid = document.createElement("div"); grid.className = "fgrid";
+  const zero = document.createElement("div"); zero.className = "fzero"; zero.style.left = P(0)+"%"; grid.appendChild(zero);
+  [-10,0,10,20,30].forEach(t=>{ const a = document.createElement("div"); a.className="faxis"; a.style.left=P(t)+"%"; a.textContent = (t>0?"+":"")+t; grid.appendChild(a); });
+  el.appendChild(grid);
+  DATA.forest.forEach(d=>{
+    const row = document.createElement("div"); row.className = "frow";
+    const ci = d.lo!=null ? `<div class="ci" style="left:${P(d.lo)}%;width:${P(d.hi)-P(d.lo)}%"></div>` : "";
+    const tip = `${d.label}: +${d.v}%p` + (d.lo!=null ? ` (95% 구간 ${d.lo} ~ +${d.hi})` : "") + ` · ${d.note}`;
+    row.innerHTML = `<div class="n">${d.label}<small>${d.sub}</small></div>
+      <div class="fplot">${ci}<div class="pt" title="${tip}" style="left:${P(d.v)}%;background:${d.color}"></div></div>
+      <div class="v" style="color:${d.color}">+${d.v.toFixed(1)}%p</div>`;
+    el.appendChild(row);
+  });
+})();
+
+// goals
+function goalRows(id, list){
+  const box = document.getElementById(id);
+  list.forEach(g=>{
+    const pct = g.now/g.tgt*100;
+    const d = document.createElement("div"); d.className = "goal-row";
+    d.innerHTML = `<div class="goal-top"><b>${g.label}${g.tag?`<span class="chip">${g.tag}</span>`:""}</b>
+      <span class="nums">${g.fmt(g.now)} → <span class="to">${g.fmt(g.tgt)}</span></span></div>
+      <div class="gtrack" title="현재 ${g.fmt(g.now)} / 목표 ${g.fmt(g.tgt)}"><div class="tgt" data-w="100"></div><div class="now" data-w="${pct.toFixed(1)}"></div></div>`;
+    box.appendChild(d);
+  });
+}
+goalRows("goalsMain", DATA.goalsMain);
+goalRows("goalsSub", DATA.goalsSub);
+
+/* ================= count-up & bar fill on scroll ================= */
+function fmtNum(v, dec){ return dec ? v.toFixed(dec) : Math.round(v).toLocaleString(); }
+function runCount(el){
+  const end = parseFloat(el.dataset.count), dec = +(el.dataset.dec||0), pre = el.dataset.pre||"", suf = el.dataset.suf||"";
+  if (reduce){ el.textContent = pre+fmtNum(end,dec)+suf; return; }
+  const t0 = performance.now(), dur = 1200;
+  (function step(t){
+    const p = Math.min(1,(t-t0)/dur), e = 1-Math.pow(1-p,3);
+    el.textContent = pre+fmtNum(end*e,dec)+suf;
+    if (p<1) requestAnimationFrame(step);
+  })(t0);
+}
+function fillAll(root){
+  root.querySelectorAll("[data-w]").forEach(b=>{ b.style.width = b.dataset.w+"%"; });
+}
+function finishAll(){
+  document.querySelectorAll("[data-count]").forEach(el=>{
+    const dec = +(el.dataset.dec||0);
+    el.textContent = (el.dataset.pre||"")+fmtNum(parseFloat(el.dataset.count),dec)+(el.dataset.suf||"");
+  });
+  fillAll(document);
+}
+finishAll();
+if (!reduce) document.querySelectorAll("[data-count]").forEach(runCount);
+
+/* ================= view toggle ================= */
+document.querySelector(".seg").addEventListener("click", e=>{
+  const btn = e.target.closest("button"); if(!btn) return;
+  document.querySelectorAll(".seg button").forEach(b=>b.classList.toggle("on", b===btn));
+  document.body.classList.toggle("core", btn.dataset.view==="core");
+  try{ localStorage.setItem("mtm-view", btn.dataset.view); }catch(_){}
+  Object.values(charts).forEach(c=>c && c.resize());
+});
+try{
+  if (localStorage.getItem("mtm-view")==="core") document.querySelector('.seg button[data-view="core"]').click();
+}catch(_){}
+
+/* ================= print ================= */
+window.addEventListener("beforeprint", ()=>{
+  finishAll();
+  Object.values(charts).forEach(c=>{ if(!c) return; c.options.animation=false; c.resize(); c.update("none"); });
+});
+
+buildCharts();
+</script>
+
+<script>/* ================= app demo ================= */
+(function(){
+  const $ = id => document.getElementById(id);
+  const OCC = {
+    tg:{name:"추수감사절", short:"추수감사", mon:"11월", meat:"칠면조", cond:"추수감사절 WEEK에 칠면조 구매"},
+    xm:{name:"성탄절", short:"성탄절", mon:"12월", meat:"햄", cond:"성탄절 WEEK에 햄 구매"},
+    fb:{name:"슈퍼볼·밸런타인데이", short:"2월", mon:"2월", meat:"윙·립 또는 소고기", cond:"슈퍼볼 WEEK 윙·립, 또는 밸런타인데이 WEEK 소고기 $10 초과"},
+    es:{name:"부활절", short:"부활절", mon:"4월", meat:"햄", cond:"부활절 WEEK에 햄 구매"},
+    j4:{name:"독립기념일", short:"독립기념", mon:"7월", meat:"립·디너 소시지·핫도그", cond:"독립기념일 WEEK에 립·디너 소시지·핫도그 $10 초과"}
+  };
+  const STEPS = [
+    {type:"occ", k:"tg"},
+    {type:"bridge", label:"11–12월 다리 기간", next:"xm", home:"닭·돼지"},
+    {type:"occ", k:"xm"},
+    {type:"bridge", label:"1월 다리 기간", next:"fb", home:"닭·돼지"},
+    {type:"occ", k:"fb"},
+    {type:"bridge", label:"3월 다리 기간", next:"es", home:"돼지·소고기"},
+    {type:"occ", k:"es"},
+    {type:"bridge", label:"5–6월 다리 기간", next:"j4", home:"닭·돼지"},
+    {type:"occ", k:"j4"},
+    {type:"bridge", label:"8–10월 다리 기간", next:"tg2", home:"닭·소고기"},
+    {type:"end"}
+  ];
+  const occName = k => k==="tg2" ? "다음 추수감사절" : OCC[k].name;
+  const occMeat = k => k==="tg2" ? "칠면조" : OCC[k].meat;
+  const fmt = v => "$"+v.toFixed(2);
+  const jo = (w,a,b) => { const c=w.charCodeAt(w.length-1); if(c<0xAC00||c>0xD7A3) return w+b; const f=(c-0xAC00)%28; return w+(f===0||(a==="으로"&&f===8)?b:a); };
+  const narrow = () => window.matchMedia("(max-width:900px)").matches;
+  function showPhone(){ if(narrow()){ const r=$("ph").getBoundingClientRect(); if(r.top>window.innerHeight*0.5||r.bottom<0) $("ph").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth", block:"start"}); } }
+
+  let S;
+  function init(){
+    S = {i:0, stamps:[], coupons:[], notis:[], noti:true, personal:true, joined:false, done:false,
+         acted:false, saved:0, preorders:{}, tab:"card", log:[], reward:null, rewardPicked:false, left:false, seq:0, popIdx:-1};
+  }
+  const step = () => STEPS[S.i];
+  const nextOccAfter = i => { for(let j=i+1;j<STEPS.length;j++){ if(STEPS[j].type==="occ") return STEPS[j].k; } return "tg2"; };
+
+  function addNoti(text, kind){
+    if(!S.noti) return;
+    S.notis.unshift({text, kind:kind||"", at:labelOf(S.i), seen:S.tab==="noti"});
+  }
+  function labelOf(i){ const s=STEPS[i]; return s.type==="occ" ? OCC[s.k].mon+" "+OCC[s.k].name+" WEEK" : s.type==="bridge" ? s.label : "다음 추수감사절"; }
+  function log(t){ S.log.unshift(t); }
+  let toastT;
+  function toast(t){ const el=$("phToast"); el.textContent=t; el.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove("show"),2600); }
+
+  function validCoupons(forTheme, occKey){
+    return S.coupons.filter(c=>!c.used && !c.expired && (c.type!=="big" || (forTheme && c.target===occKey)) && (c.type!=="home" || !forTheme));
+  }
+
+  /* ---------- actions ---------- */
+  function buyTheme(couponId){
+    const s=step(), o=OCC[s.k];
+    let add = S.joined ? 1 : 2;
+    const room = 6 - S.stamps.length;
+    add = Math.min(add, room);
+    const price = 16;
+    let disc = 0, used = null;
+    if(couponId){ used = S.coupons.find(c=>c.id===couponId); }
+    if(used){ used.used=true; disc = used.type==="big" ? 15*0.2 : price*0.05; S.saved+=disc; }
+    const firstJoin = !S.joined;
+    S.joined = true;
+    S.popIdx = S.stamps.length;
+    for(let n=0;n<add;n++) S.stamps.push({k:s.k, label:o.short});
+    if(add>0 || S.stamps.length>=6){
+      S.coupons.push({id:"c"+(++S.seq), type:"pct", from:s.k, issued:S.i, label:"정육 5% 할인", sub:o.name+" 도장 쿠폰 · 3주 안에 사용"});
+    }
+    S.acted = true;
+    const stampTxt = add>0 ? `도장 +${add}` : "도장 6칸이 모두 찼어요";
+    log(`<b>${o.name}</b> ${o.meat} 구매 ${fmt(price)}${disc?` (쿠폰 -${fmt(disc)})`:""} → ${stampTxt}, 5% 쿠폰`);
+    toast(`${o.meat} 결제 완료 · ${stampTxt} · 5% 쿠폰 지급`);
+    addNoti(`${o.name} 도장 ${add>0?add+"개가 찍혔어요":"(6칸 모두 참)"}. 정육 5% 쿠폰은 3주 안에 쓰세요.`);
+    if(S.stamps.length>=4 && !S.done){
+      S.done = true;
+      addNoti("카드 완성! 20% 할인을 쓸 기념일을 골라 주세요.");
+      log("<b>카드 완성</b> (4칸) → 20% 할인 기념일 고르기");
+      S.tab="card";
+      render();
+      openPick();
+      return;
+    }
+    S.tab="card";
+    render();
+    if(firstJoin) openJoin();
+  }
+  function skipOcc(){
+    const o=OCC[step().k]; S.acted=true;
+    log(`<b>${o.name}</b> 이번엔 안 챙김 → 도장 없음, 다음 기념일에 이어서 찍을 수 있어요`);
+    toast("이번 기념일은 건너뛰었어요. 다음 기념일에 이어서 찍을 수 있어요");
+    render();
+  }
+  function buyPlain(couponId){
+    const s=step();
+    let used = couponId ? S.coupons.find(c=>c.id===couponId) : null;
+    let disc = 0;
+    if(used){ used.used=true; disc = used.type==="pct" ? 16*0.05 : 0; S.saved+=disc; }
+    S.acted = true;
+    const where = s.type==="occ" ? OCC[s.k].name+" WEEK" : s.label;
+    const ctxt = used ? (used.type==="home" ? ` (${used.label} 사용)` : ` (5% 쿠폰 -${fmt(disc)})`) : "";
+    log(`<b>${where}</b> 평소 고기 구매${ctxt} → 도장 없음`);
+    toast(`결제 완료${ctxt} · 평소 장보기는 도장이 없어요`);
+    render();
+  }
+  function preorder(k){
+    S.preorders[k]=true;
+    log(`<b>${occName(k)}</b> ${occMeat(k)} 사전 예약`);
+    toast(`${occName(k)} ${occMeat(k)} 예약 완료. 수령일 전에 알려 드릴게요`);
+    addNoti(`${occName(k)} ${occMeat(k)} 예약이 접수됐어요. 수령 전날 다시 알려 드려요.`, "g");
+    render();
+  }
+  function next(){
+    if(S.i>=STEPS.length-1) return;
+    // coupons: 5% from an occasion last through the following bridge; home coupons last one bridge
+    S.coupons.forEach(c=>{
+      if(c.used||c.expired) return;
+      if(c.type==="pct" && S.i>=c.issued+1){ c.expired=true; }
+      if(c.type==="home" && S.i>=c.issued){ c.expired=true; }
+    });
+    S.i++; S.acted=false;
+    const s=step();
+    if(s.type==="occ"){
+      const o=OCC[s.k];
+      const left = Math.max(0,4-S.stamps.length);
+      const big = S.coupons.find(c=>c.type==="big"&&!c.used&&c.target===s.k);
+      addNoti(`${o.name} WEEK가 시작됐어요. ${jo(o.meat,"을","를")} 사면 도장 ${S.joined?1:2}개!` + (S.joined && !S.done ? ` 완성까지 ${left}칸 남음.` : "") + (big?" 20% 할인 쿠폰을 쓸 수 있어요.":""));
+      if(S.preorders[s.k]) addNoti(`예약하신 ${jo(o.meat,"을","를")} 매장에서 찾아가세요.`, "g");
+    } else if(s.type==="bridge"){
+      const prevOcc = STEPS[S.i-1].k;
+      const fresh = S.coupons.find(c=>c.type==="pct"&&!c.used&&!c.expired&&c.issued===S.i-1);
+      if(fresh) addNoti(`${OCC[prevOcc].name} 쿠폰(정육 5%)이 곧 끝나요. 평일 집밥 고기에 써 보세요.`);
+      if(S.joined && S.personal){
+        S.coupons.push({id:"c"+(++S.seq), type:"home", issued:S.i, label:`${s.home} 집밥 쿠폰`, sub:"다리 기간 평일 집밥용 · 다른 고기도 맛보세요"});
+        addNoti(`이번 주 집밥 제안: ${s.home==="닭·돼지"?"닭다리 간장조림, 돼지 목살 구이":s.home==="돼지·소고기"?"돼지 앞다리 수육, 소고기 무국":"닭가슴살 샐러드, 소고기 덮밥"}. ${s.home} 집밥 쿠폰을 넣어 드렸어요.`, "g");
+      }
+      addNoti(`${occName(s.next)} ${occMeat(s.next)} 사전 예약이 열렸어요.`, "g");
+    } else {
+      S.coupons.forEach(c=>{ if(!c.used && !(c.type==="big"&&c.target==="tg2")) c.expired=true; });
+      log(`<b>다음 추수감사절</b> 카드 기간 끝 · 도장 ${S.stamps.length}칸으로 마무리`);
+      addNoti("올해 카드가 끝났어요. 이번 추수감사절에 칠면조를 사면 새 카드가 2칸 채워져 발급돼요.");
+    }
+    render();
+  }
+
+  /* ---------- icons ---------- */
+  const IC = {
+    leg:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.2 2.5a6.3 6.3 0 0 0-5.6 9.3l-3.3 3.3a2 2 0 1 0-2.3 3.1 2 2 0 1 0 3.1-2.3l3.3-3.3a6.3 6.3 0 1 0 4.8-10.1z"/></svg>',
+    ham:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 3.5c4 0 7 2.6 7 6.6 0 5.2-5.3 10.4-10.2 10.4-3.6 0-6.3-2.4-6.3-5.6 0-5.6 4.6-11.4 9.5-11.4z"/><circle cx="15.3" cy="8.8" r="2.1" fill="#fff" opacity=".85"/></svg>',
+    sausage:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="8.5" width="19" height="7" rx="3.5" transform="rotate(-30 12 12)" fill="currentColor"/></svg>',
+    steak:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.5c3-1.4 7.6-.8 10.6 1.6 3.4 2.7 3.6 7.3.8 10.5-2.6 3-7.6 4.4-11.3 2.7C3.7 17.8 2.4 14.4 3.3 11c.6-2.4 1.6-5.3 3.7-6.5z"/><circle cx="9" cy="10" r="2.2" fill="#fff" opacity=".85"/></svg>',
+    stampT:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.3 12.3l2.5 2.5 4.9-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    ticket:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v2a2.5 2.5 0 0 0 0 5v2a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-2a2.5 2.5 0 0 0 0-5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14.5 6v12" stroke="currentColor" stroke-width="2" stroke-dasharray="2 2"/></svg>',
+    bell:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    gear:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+    chev:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    leaf:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 4C10 4 4 9 4 16c0 1.4.3 2.6.8 3.6C6 13 10 10 15 8.5 11 11 8 14.5 6.5 20.3 7.5 20.8 8.7 21 10 21c7 0 10-7 10-17z"/></svg>',
+    cal:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+  };
+  const OCC_IC = {tg:"leg", xm:"ham", fb:"leg", es:"ham", j4:"sausage", tg2:"leg"};
+  const ic = (k) => IC[k];
+
+  /* ---------- sheets ---------- */
+  function sheet(html){ $("phSheet").innerHTML = html ? `<div class="sheet-bg"><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>${html}</div></div>` : ""; }
+  function openJoin(){
+    sheet(`<div class="sh-ic">${ic("stampT")}</div>
+      <h4>스탬프 카드가 생겼어요</h4>
+      <p class="sh-sub">처음 산 기념일이라 도장 2개를 먼저 채워 드렸어요</p>
+      <div class="sh-rules">
+        <div><b>기념일마다 도장 1개</b><span>기념일 직전 7일에 테마 고기를 사면 찍혀요</span></div>
+        <div><b>4개면 완성, 20% 할인</b><span>쓸 기념일은 직접 골라요</span></div>
+        <div><b>도장마다 정육 5% 쿠폰</b><span>3주 안에, 한 번에 1장만 쓸 수 있어요</span></div>
+        <div><b>다음 추수감사절까지</b><span>평소 장보기에는 도장이 찍히지 않아요</span></div>
+      </div>
+      <div class="sh-consent">
+        <label><input type="checkbox" id="cNoti" checked><span><b>[선택]</b> 기념일·쿠폰 알림 받기</span></label>
+        <label><input type="checkbox" id="cPers" checked><span><b>[선택]</b> 구매 기록으로 맞춤 집밥 쿠폰 받기</span></label>
+        <p>동의하지 않아도 도장과 쿠폰은 똑같이 받아요. 설정에서 언제든 바꿀 수 있어요.</p>
+      </div>
+      <button class="cta-btn" type="button" id="cOk">확인했어요</button>`);
+    $("cOk").onclick = ()=>{
+      S.noti = $("cNoti").checked; S.personal = $("cPers").checked;
+      log(`알림 ${S.noti?"동의":"거절"} · 맞춤 쿠폰 ${S.personal?"동의":"거절"}`);
+      sheet(""); render();
+    };
+  }
+  function openPick(){
+    const after = [];
+    for(let j=S.i+1;j<STEPS.length;j++){ if(STEPS[j].type==="occ") after.push(STEPS[j].k); }
+    after.push("tg2");
+    sheet(`<div class="sh-ic gold">${ic("stampT")}</div>
+      <h4>카드를 완성했어요</h4>
+      <p class="sh-sub">테마 고기 20% 할인, 어느 기념일에 쓸까요?</p>
+      <div class="picks">${after.map((k,n)=>`<label class="pick"><input type="radio" name="pk" value="${k}" ${n===0?"checked":""}><span class="pk-ic">${ic(OCC_IC[k])}</span><span class="pk-tx"><b>${occName(k)}</b><small>${occMeat(k)}</small></span><span class="pk-dot"></span></label>`).join("")}</div>
+      <p class="sh-foot">완성 뒤에도 남은 기념일에는 도장과 5% 쿠폰을 계속 받아요.</p>
+      <button class="cta-btn" type="button" id="pkOk">이 기념일로 받기</button>`);
+    $("pkOk").onclick = ()=>{
+      const k = document.querySelector('input[name="pk"]:checked').value;
+      S.coupons.push({id:"c"+(++S.seq), type:"big", target:k, issued:S.i, label:"테마 고기 20% 할인", sub:`${occName(k)} WEEK · ${occMeat(k)}`});
+      log(`20% 할인 → <b>${occName(k)}</b> ${jo(occMeat(k),"으로","로")} 선택`);
+      toast(`${occName(k)} 20% 할인 쿠폰을 넣어 드렸어요`);
+      sheet(""); render();
+    };
+  }
+  function couponAmt(c, price){ return c.type==="pct" ? "-"+fmt(price*0.05) : c.type==="big" ? "-"+fmt(3) : "집밥 쿠폰"; }
+  function openPay(kind){
+    const s=step(); const theme = kind==="theme";
+    const list = validCoupons(theme, s.k);
+    if(!list.length){ theme ? buyTheme(null) : buyPlain(null); showPhone(); return; }
+    showPhone();
+    const price = 16;
+    sheet(`<h4>쿠폰을 쓸까요?</h4>
+      <p class="sh-sub">${theme?OCC[s.k].meat:"평일 집밥 고기"} ${fmt(price)} · 쿠폰은 한 번에 1장만 쓸 수 있어요</p>
+      <div class="picks">${list.map((c,n)=>`<label class="pick"><input type="radio" name="cp" value="${c.id}" ${n===0?"checked":""}><span class="pk-ic ${c.type}">${c.type==="pct"?"5%":c.type==="big"?"20%":ic("ticket")}</span><span class="pk-tx"><b>${kindOf(c).name}</b><small>${couponAmt(c,price)}</small></span><span class="pk-dot"></span></label>`).join("")}
+      <label class="pick"><input type="radio" name="cp" value=""><span class="pk-ic none">–</span><span class="pk-tx"><b>이번엔 안 쓸게요</b><small>쿠폰은 그대로 남아요</small></span><span class="pk-dot"></span></label></div>
+      <button class="cta-btn" type="button" id="payOk">결제하기</button>`);
+    $("payOk").onclick = ()=>{
+      const v = document.querySelector('input[name="cp"]:checked').value || null;
+      sheet(""); theme ? buyTheme(v) : buyPlain(v); setTimeout(showPhone,50);
+    };
+  }
+  function kindOf(c){ return c.type==="pct" ? {amt:"5%", name:"정육 5% 할인", cls:"pct"} : c.type==="big" ? {amt:"20%", name:"테마 고기 20% 할인", cls:"big"} : {amt:"집밥", name:c.label, cls:"home"}; }
+  function couponState(c){
+    if(c.used) return "사용 완료"; if(c.expired) return "기간 만료";
+    if(c.type==="pct") return S.i===c.issued ? "3주 남음" : "곧 만료";
+    if(c.type==="home") return "이번 달까지";
+    return occName(c.target);
+  }
+  function canUseNow(c){
+    if(c.used||c.expired) return {ok:false, why: c.used?"이미 쓴 쿠폰이에요":"사용 기간이 끝났어요"};
+    const s=step();
+    if(c.type==="big") return s.type==="occ"&&s.k===c.target&&!S.acted ? {ok:true, how:"theme"} : {ok:false, why:`${occName(c.target)} WEEK에 ${jo(occMeat(c.target),"을","를")} 살 때 쓸 수 있어요`};
+    if(S.acted) return {ok:false, why:"이번 기간엔 이미 장을 봤어요. 다음 기간으로 넘겨 보세요"};
+    return s.type==="bridge" || (s.type==="occ"&&c.type==="pct") ? {ok:true, how:"plain"} : {ok:false, why:"다리 기간 평일 장보기에 쓸 수 있어요"};
+  }
+  function barcode(seed){
+    let x=0; for(const ch of seed) x=(x*31+ch.charCodeAt(0))>>>0;
+    let bars="", pos=4;
+    for(let n=0;n<52;n++){ x=(x*1103515245+12345)>>>0; const w=1+(x>>>28)%3; if(n%2===0) bars+=`<rect x="${pos}" y="0" width="${w}" height="44" fill="#191F28"/>`; pos+=w+1; }
+    return `<svg viewBox="0 0 ${pos+4} 44" width="100%" height="56" role="img" aria-label="쿠폰 바코드(예시)" preserveAspectRatio="none">${bars}</svg>`;
+  }
+  function ticket(c, opts){
+    const k=kindOf(c), off=c.used||c.expired;
+    const tag = opts&&opts.tag!==false ? `<span class="tk-tag ${off?"off":""}">${couponState(c)}</span>` : "";
+    const inner = `<span class="tk-l"><span class="tk-amt">${c.type==="home"?ic("ticket"):k.amt}</span>${c.type==="home"?'<span class="tk-unit">집밥</span>':'<span class="tk-unit">할인</span>'}</span>
+      <span class="tk-r"><b>${k.name}</b><small>${c.sub}</small>${tag}</span>`;
+    return opts&&opts.button ? `<button type="button" class="tk ${k.cls} ${off?"off":""}" data-cp="${c.id}">${inner}</button>` : `<div class="tk ${k.cls}">${inner}</div>`;
+  }
+  function openCoupon(id){
+    const c=S.coupons.find(x=>x.id===id); if(!c) return;
+    const u=canUseNow(c);
+    const code = "MTM "+(c.type==="pct"?"05":c.type==="big"?"20":"HM")+" "+String(c.id.slice(1)).padStart(4,"0")+" "+String(1000+S.i*137%9000);
+    const terms = c.type==="pct" ? ["정육(신선육·포장육) 결제 금액의 5% 할인","받은 날부터 3주 안에 사용","할인 금액 상한 없음","다른 쿠폰과 함께 쓸 수 없음"]
+      : c.type==="big" ? [`${occName(c.target)} WEEK 테마 고기(${occMeat(c.target)}) 20% 할인`,"카드를 완성한 고객 전용","쓸 기념일은 완성할 때 직접 고름","다른 쿠폰과 함께 쓸 수 없음"]
+      : [`${c.label.replace(" 집밥 쿠폰","")} 정육 평일 구매에 사용`,"평소 잘 안 사던 고기를 골라 드려요","이번 다리 기간 안에 사용 · 도장 없음","다른 쿠폰과 함께 쓸 수 없음"];
+    sheet(`${ticket(c,{tag:false})}
+      <div class="bc ${u.ok?"":"dim"}">${barcode(code)}<div class="bc-t">${code}</div></div>
+      <p class="bc-msg ${u.ok?"":"warn"}">${u.ok?"계산대에서 바코드를 보여 주세요":u.why}</p>
+      <ul class="terms">${terms.map(t=>`<li>${t}</li>`).join("")}</ul>
+      <div class="sh-btns">${u.ok?`<button class="cta-btn ghost" type="button" id="cpClose">닫기</button><button class="cta-btn" type="button" id="cpUse">결제에 쓰기</button>`:`<button class="cta-btn ghost" type="button" id="cpClose">닫기</button>`}</div>`);
+    $("cpClose").onclick=()=>sheet("");
+    if(u.ok) $("cpUse").onclick=()=>{ sheet(""); u.how==="theme" ? buyTheme(c.id) : buyPlain(c.id); S.tab="wallet"; render(); };
+  }
+
+  /* ---------- render ---------- */
+  const TITLES = {card:"스탬프", wallet:"쿠폰함", noti:"알림", set:"설정"};
+  function render(){
+    const s=step();
+    // timeline (simulator)
+    $("dmTl").innerHTML = STEPS.map((t,j)=>{
+      const lab = t.type==="occ" ? OCC[t.k].name.replace("슈퍼볼·밸런타인데이","2월 기념일") : t.type==="bridge" ? "" : "다음 해";
+      const cls = (t.type==="occ"?"occ":t.type==="bridge"?"br":"end")+(j<S.i?" done":"")+(j===S.i?" now":"");
+      return `<li class="${cls}" ${j===S.i?'aria-current="step"':""} title="${labelOf(j)}"><i></i>${lab?`<span>${lab}</span>`:""}</li>`;
+    }).join("");
+    let acts = "";
+    if(s.type==="occ"){
+      const o=OCC[s.k];
+      $("dmK").textContent = `${o.mon} · 기념일 직전 7일`;
+      $("dmT").textContent = `${o.name} WEEK`;
+      $("dmP").textContent = `도장 조건: ${o.cond}`;
+      acts = `<button class="act primary" data-a="theme" ${S.acted?"disabled":""}><span class="a-ic">${ic(OCC_IC[s.k])}</span><span class="a-tx"><b>${jo(o.meat,"을","를")} 산다</b><small>테마 고기 · ${fmt(16)}</small></span><em class="st">도장 ${S.joined?"+1":"+2"}</em></button>
+        <button class="act" data-a="plain" ${S.acted?"disabled":""}><span class="a-ic g">${ic("steak")}</span><span class="a-tx"><b>평소 고기만 산다</b><small>테마 고기가 아닌 정육</small></span><em class="no">도장 없음</em></button>
+        <button class="act" data-a="skip" ${S.acted?"disabled":""}><span class="a-ic g">${ic("cal")}</span><span class="a-tx"><b>이번 기념일은 안 챙긴다</b><small>건너뛰어도 카드는 이어져요</small></span><em class="no">도장 없음</em></button>`;
+    } else if(s.type==="bridge"){
+      $("dmK").textContent = "기념일 사이 평소 기간";
+      $("dmT").textContent = s.label;
+      $("dmP").textContent = "도장 대신 쿠폰·집밥 제안·다음 기념일 사전 예약으로 평소 정육 구매를 이끌어요.";
+      acts = `<button class="act primary" data-a="plain" ${S.acted?"disabled":""}><span class="a-ic">${ic("steak")}</span><span class="a-tx"><b>평일 집밥 고기를 산다</b><small>쿠폰 1장 골라 쓰기</small></span><em class="no">도장 없음</em></button>
+        <button class="act" data-a="pre" ${S.preorders[s.next]?"disabled":""}><span class="a-ic g">${ic("cal")}</span><span class="a-tx"><b>${occName(s.next)} ${occMeat(s.next)} 사전 예약</b><small>앱에서 미리 주문하고 매장에서 받기</small></span><em class="st">${S.preorders[s.next]?"예약됨":"예약"}</em></button>`;
+    } else {
+      $("dmK").textContent = "1년이 지났어요";
+      $("dmT").textContent = "다음 추수감사절";
+      $("dmP").textContent = `이 고객은 도장 ${S.stamps.length}칸을 모았어요${S.done?" (카드 완성)":""}. 카드는 여기서 끝나고, 칠면조를 사면 새 카드가 2칸 채워져 다시 시작돼요.`;
+    }
+    $("dmActs").innerHTML = acts;
+    $("dmNext").disabled = S.i>=STEPS.length-1;
+    $("dmNext").textContent = S.i>=STEPS.length-1 ? "1년 끝" : `다음 · ${labelOf(S.i+1)}`;
+    $("dmLog").innerHTML = S.log.slice(0,12).map(t=>`<li>${t}</li>`).join("");
+
+    // phone
+    $("phTitle").textContent = TITLES[S.tab];
+    if(S.tab==="noti") S.notis.forEach(n=>n.seen=true);
+    const live = S.coupons.filter(c=>!c.used&&!c.expired).length;
+    const unseen = S.notis.filter(n=>!n.seen).length;
+    const tabIc = {card:"stampT", wallet:"ticket", noti:"bell", set:"gear"};
+    document.querySelectorAll("#phTabs button").forEach(b=>{
+      const t=b.dataset.tab, n = t==="wallet" ? live : t==="noti" ? unseen : 0;
+      b.classList.toggle("on", t===S.tab);
+      b.innerHTML = `<span class="tb-ic">${ic(tabIc[t])}${n?`<span class="dot">${n}</span>`:""}</span><span>${TITLES[t]}</span>`;
+    });
+    if(S.tab==="noti") S.notis.forEach(n=>n.seen=true);
+    $("phBody").innerHTML = ({card:viewCard, wallet:viewWallet, noti:viewNoti, set:viewSet})[S.tab]();
+    $("phBody").scrollTop = 0;
+    bindPhone();
+    S.popIdx = -1;
+  }
+  function memberCard(){
+    const n=S.stamps.length;
+    const slots=[0,1,2,3,4,5].map(j=>{
+      const st=S.stamps[j];
+      const goal = j===3 ? '<span class="goal">완성</span>' : "";
+      if(st) return `<div class="sl on${j>=S.popIdx&&S.popIdx>=0?" pop":""}"><span class="sl-c">${ic(OCC_IC[st.k])}</span><span class="sl-l">${OCC[st.k].mon}</span>${goal}</div>`;
+      return `<div class="sl"><span class="sl-c">${j+1}</span><span class="sl-l">&nbsp;</span>${goal}</div>`;
+    }).join("");
+    return `<div class="mcard">
+      <div class="mc-top"><span class="mc-brand">MEAT THE MOMENT</span><span class="mc-yr">2026–27 시즌</span></div>
+      <div class="mc-slots">${slots}</div>
+      <div class="mc-bar"><i style="width:${Math.min(100,n/4*100)}%"></i></div>
+      <div class="mc-foot"><span>${n}/6칸</span><span>${S.done?"완성 · 20% 할인 받음":"4칸 모으면 20% 할인"}</span></div>
+    </div>`;
+  }
+  function viewCard(){
+    if(S.left) return `<div class="empty"><div class="em-ic">${ic("stampT")}</div><b>카드에서 탈퇴했어요</b><p>모은 도장·쿠폰과 구매 기록 연결을 모두 지웠어요.</p><button class="pill" data-x="rejoin" type="button">데모 다시 시작</button></div>`;
+    const s=step(); const n=S.stamps.length;
+    let hero;
+    if(!S.joined) hero = `<p class="hi">김미트 님,</p><h3 class="big">기념일 고기를 사면<br>도장 <em>2개</em>로 시작해요</h3>`;
+    else if(S.done) hero = `<p class="hi">김미트 님,</p><h3 class="big">카드를 <em>완성</em>했어요</h3>`;
+    else hero = `<p class="hi">김미트 님,</p><h3 class="big">완성까지 <em>${4-n}칸</em> 남았어요</h3>`;
+    let h = `<div class="hero">${hero}</div>${memberCard()}`;
+    if(s.type==="occ"){
+      const o=OCC[s.k];
+      h += `<div class="row-card"><span class="rc-ic">${ic(OCC_IC[s.k])}</span><span class="rc-tx"><small>지금 · ${o.mon}</small><b>${o.name} WEEK</b><span>${jo(o.meat,"을","를")} 사면 도장 ${S.joined?1:2}개</span></span><span class="rc-chev">${ic("chev")}</span></div>`;
+    } else if(s.type==="bridge"){
+      const k=s.next, done=S.preorders[k];
+      h += `<div class="row-card col"><div class="rc-head"><span class="rc-ic soft">${ic(OCC_IC[k])}</span><span class="rc-tx"><small>다음 기념일</small><b>${occName(k)} ${occMeat(k)} 미리 예약</b><span>원하는 날 매장에서 받아 가세요</span></span></div>
+        <button class="pre-btn${done?" done":""}" data-x="pre" type="button" ${done?"disabled":""}>${done?"예약 완료 · 수령 전날 알려 드려요":"사전 예약하기"}</button>
+        <p class="eco">${ic("leaf")}<span>예약한 만큼 준비해서 팔다 남는 고기를 줄여요</span></p></div>`;
+    } else {
+      h += `<div class="row-card"><span class="rc-ic">${ic("leg")}</span><span class="rc-tx"><small>새 시즌</small><b>다음 추수감사절</b><span>칠면조를 사면 새 카드가 2칸으로 시작해요</span></span></div>`;
+    }
+    const big = S.coupons.find(c=>c.type==="big"&&!c.used&&!c.expired);
+    if(big) h += `<p class="sec-t">완성 보상</p>${ticket(big,{button:true})}`;
+    h += `<p class="foot-note">도장은 기념일 직전 7일에 테마 고기를 살 때만 찍혀요. 기념일을 건너뛰어도 다음 기념일에 이어서 찍을 수 있어요.</p>`;
+    return h;
+  }
+  function viewWallet(){
+    const live = S.coupons.filter(c=>!c.used&&!c.expired);
+    let h = `<div class="wsum"><div><small>쓸 수 있는 쿠폰</small><b>${live.length}<span>장</span></b></div><div><small>쿠폰으로 아낀 금액</small><b>${fmt(S.saved)}</b></div></div>`;
+    if(!S.coupons.length){
+      return h + `<p class="sec-t">받을 수 있는 쿠폰</p>
+        ${ticket({id:"x1",type:"pct",sub:"도장 1개마다 1장 · 3주 안에 사용"},{tag:false})}
+        ${ticket({id:"x2",type:"big",sub:"카드 4칸 완성 보상 · 기념일은 직접 선택"},{tag:false})}
+        ${ticket({id:"x3",type:"home",label:"평일 집밥 쿠폰",sub:"기념일 사이 기간 · 평소 안 사던 고기 추천"},{tag:false})}`;
+    }
+    const order = c => (c.used||c.expired) ? 1 : 0;
+    const list = [...S.coupons].sort((a,b)=>order(a)-order(b) || (+b.id.slice(1))-(+a.id.slice(1)));
+    const on = list.filter(c=>!order(c)), off = list.filter(c=>order(c));
+    return h + (on.length?`<p class="sec-t">사용 가능 ${on.length}</p>`+on.map(c=>ticket(c,{button:true})).join(""):"")
+      + (off.length?`<p class="sec-t">지난 쿠폰</p>`+off.map(c=>ticket(c,{button:true})).join(""):"")
+      + `<p class="foot-note">쿠폰을 누르면 계산대용 바코드가 나와요. 쿠폰은 한 번에 1장만, 다른 쿠폰과 함께 쓸 수 없어요.</p>`;
+  }
+  function viewNoti(){
+    if(!S.noti) return `<div class="empty"><div class="em-ic">${ic("bell")}</div><b>알림을 꺼 두셨어요</b><p>도장과 쿠폰은 앱에서 그대로 볼 수 있어요.</p><button class="pill" data-x="notiOn" type="button">알림 켜기</button></div>`;
+    if(!S.notis.length) return `<div class="empty"><div class="em-ic">${ic("bell")}</div><b>아직 알림이 없어요</b><p>기념일 WEEK가 시작되면 알려 드려요.</p></div>`;
+    return `<div class="list">` + S.notis.slice(0,20).map(n=>`<div class="nt"><span class="nt-ic ${n.kind}">${n.kind==="g"?ic("cal"):ic("stampT")}</span><span class="nt-tx"><span>${n.text}</span><small>${n.at}</small></span></div>`).join("") + `</div>`;
+  }
+  function viewSet(){
+    return `<p class="sec-t">알림·개인정보</p><div class="list">
+      <div class="tg"><span><b>기념일·쿠폰 알림</b><small>기념일 시작, 쿠폰 마감, 예약 수령</small></span><button class="sw" type="button" role="switch" aria-checked="${S.noti}" aria-label="기념일·쿠폰 알림" data-x="tNoti"></button></div>
+      <div class="tg"><span><b>맞춤 집밥 쿠폰</b><small>내 구매 기록으로 다른 고기 추천</small></span><button class="sw" type="button" role="switch" aria-checked="${S.personal}" aria-label="맞춤 집밥 쿠폰" data-x="tPers"></button></div>
+      <div class="tg"><span><b>광고성 문자</b><small>기본으로 꺼져 있어요</small></span><button class="sw" type="button" role="switch" aria-checked="false" aria-label="광고성 문자" data-x="tAd"></button></div></div>
+      <p class="sec-t">우리가 쓰는 정보</p>
+      <div class="info">기념일 직전 7일의 정육 구매 여부와 금액만 써요. 알림과 맞춤 쿠폰을 꺼도 도장과 5% 쿠폰은 똑같이 받아요.</div>
+      <button class="leave" type="button" data-x="leave">스탬프 카드 탈퇴하기</button>`;
+  }
+  let adOn=false;
+  function bindPhone(){
+    $("phBody").querySelectorAll("[data-cp]").forEach(b=>b.onclick=()=>openCoupon(b.dataset.cp));
+    $("phBody").querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{
+      const x=b.dataset.x;
+      if(x==="pre") preorder(step().next);
+      if(x==="notiOn"){ S.noti=true; log("알림 다시 켬"); render(); }
+      if(x==="tNoti"){ S.noti=!S.noti; log(`알림 ${S.noti?"켬":"끔"}`); toast(S.noti?"알림을 켰어요":"알림을 껐어요. 도장과 쿠폰은 그대로예요"); render(); }
+      if(x==="tPers"){ S.personal=!S.personal; log(`맞춤 쿠폰 ${S.personal?"켬":"끔"}`); render(); }
+      if(x==="tAd"){ adOn=!adOn; b.setAttribute("aria-checked", adOn); }
+      if(x==="leave"){
+        sheet(`<h4>정말 탈퇴할까요?</h4><p class="sh-sub">모은 도장 ${S.stamps.length}칸과 쿠폰이 모두 사라져요</p>
+          <div class="sh-btns"><button class="cta-btn ghost" type="button" id="lvNo">계속 쓸게요</button><button class="cta-btn danger" type="button" id="lvOk">탈퇴하기</button></div>`);
+        $("lvOk").onclick=()=>{ S.left=true; S.stamps=[]; S.coupons=[]; S.notis=[]; S.joined=false; S.done=false; log("<b>카드 탈퇴</b> · 도장·쿠폰·기록 연결 삭제"); S.tab="card"; sheet(""); render(); };
+        $("lvNo").onclick=()=>sheet("");
+      }
+      if(x==="rejoin"){ init(); sheet(""); render(); }
+    });
+  }
+
+  $("dmActs").addEventListener("click", e=>{
+    const b=e.target.closest("button[data-a]"); if(!b||b.disabled||S.left) return;
+    const a=b.dataset.a;
+    if(a==="theme") openPay("theme");
+    if(a==="plain") openPay("plain");
+    if(a==="skip") skipOcc();
+    if(a==="pre") preorder(step().next);
+    if(a==="skip"||a==="pre") showPhone();
+  });
+  $("dmNext").onclick = ()=>{ sheet(""); next(); showPhone(); };
+  $("dmReset").onclick = ()=>{ init(); sheet(""); render(); };
+  $("phTabs").addEventListener("click", e=>{ const b=e.target.closest("button"); if(!b) return; S.tab=b.dataset.tab; render(); });
+
+  init(); render();
+  function presetCoupon(){
+    init(); S.noti=true;
+    buyTheme(null); sheet(""); next(); next(); buyTheme(null); next(); next(); buyTheme(null);
+    sheet(""); S.coupons.push({id:"c"+(++S.seq), type:"big", target:"es", issued:S.i, label:"테마 고기 20% 할인", sub:"부활절 WEEK · 햄"});
+    log(`20% 할인 → <b>부활절</b> 햄으로 선택`); next();
+    S.notis.forEach(n=>n.seen=true); S.tab="wallet"; render();
+    $("phToast").classList.remove("show");
+  }
+  window.addEventListener("hashchange",()=>{ if(location.hash==="#coupon"){ presetCoupon(); (narrow()?$("ph"):$("demo")).scrollIntoView({block:"start"}); } });
+  if(location.hash==="#coupon"){ presetCoupon(); setTimeout(()=>{ const d=narrow()?$("ph"):$("demo"); d && d.scrollIntoView({block:"start"}); }, 300); }
+  if(location.hash==="#demo"){ setTimeout(()=>{ const d=$("demo"); d && d.scrollIntoView({block:"start"}); }, 300); }
+})();
+</script>
+</body></html>
