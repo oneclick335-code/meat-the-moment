@@ -4,12 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1280">
 <title>MEAT THE MOMENT · 기념일 고기 리워드</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500;1,9..144,700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+
 <style>
+@font-face{font-family:"Pretendard";font-weight:400;font-display:swap;src:url(fonts/Pretendard-Regular.woff2) format("woff2")}
+@font-face{font-family:"Pretendard";font-weight:600;font-display:swap;src:url(fonts/Pretendard-SemiBold.woff2) format("woff2")}
+@font-face{font-family:"Pretendard";font-weight:700;font-display:swap;src:url(fonts/Pretendard-Bold.woff2) format("woff2")}
+@font-face{font-family:"Pretendard";font-weight:800;font-display:swap;src:url(fonts/Pretendard-ExtraBold.woff2) format("woff2")}
 :root{--ink:#17110D;--ink2:#3B2F27;--mute:#8A7B6E;--line:#E9E1D7;--cream:#F6F1EA;--sand:#F1EBE3;--accent:#E2632B;--accent2:#B8401F;--w:1200px;
---serif:"Fraunces",Georgia,serif;--sans:"Pretendard","Noto Sans KR",-apple-system,system-ui,sans-serif}
+--sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;--serif:var(--sans)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;min-width:1280px;background:#fff;color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;word-break:keep-all}
@@ -190,6 +192,38 @@ p{margin:0}
 .rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
 .rv.on{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* ===== 타이포 정리: Pretendard 하나, 굵기 400/600/700/800 ===== */
+body{font-size:16.5px;line-height:1.6;letter-spacing:-.01em}
+.serif{font-style:normal!important;font-weight:inherit!important;color:inherit}
+h1,h2,h3{line-height:1.25;letter-spacing:-.03em}
+.eb{font-size:13px;font-weight:700;letter-spacing:.12em}
+.logo{font-weight:800;font-size:21px;letter-spacing:-.01em}
+.logo i{font-style:normal;font-weight:800}
+.nav{font-weight:600;font-size:16px}
+.hero h1{font-size:64px;font-weight:800;letter-spacing:-.035em;line-height:1.25;margin:20px 0 24px}
+.hero h1 .serif{color:#F3A57E!important}
+.hero p.lead{font-size:19px;line-height:1.65}
+.hero-ft b{font-size:26px;font-weight:800;letter-spacing:-.02em}
+.sh h2,.app h2{font-size:40px;font-weight:800;letter-spacing:-.03em}
+.feat h2{font-size:40px}
+.sh p,.app .lead,.feat p{font-size:17px}
+.pd .mo{font-style:normal;font-weight:800;font-size:15px;letter-spacing:.12em;text-transform:uppercase;background:rgba(0,0,0,.35);backdrop-filter:blur(6px);padding:6px 12px;border-radius:999px;text-shadow:none;right:16px;bottom:16px}
+.pd h3{font-size:20px;font-weight:700}
+.pd.big h3{font-size:24px}
+.feat .row b{font-size:40px;font-weight:800;letter-spacing:-.03em}
+.card-t b{font-weight:800;font-size:20px;letter-spacing:.02em}
+.stamps i{font-weight:700;font-size:17px}
+.step .n{font-style:normal;font-weight:800;font-size:15px;letter-spacing:.06em;color:var(--accent);padding-top:6px}
+.step{grid-template-columns:56px 1fr}
+.step h3{font-size:21px}
+.tier .v{font-weight:800;font-size:52px;letter-spacing:-.04em}
+.tier .v small{font-weight:700}
+.ev h3{font-size:28px}
+.share h2{font-size:56px;letter-spacing:-.035em}
+.share h2 .serif{color:#F3A57E!important}
+.cta-b h2{font-size:40px}
+.btn{font-weight:700}
 </style>
 </head>
 <body>
@@ -228,15 +262,15 @@ p{margin:0}
 <section class="sec" id="collection"><div class="in">
   <div class="sh rv"><div><span class="eb">Holiday Collection</span><h2>기념일엔, 그날의 고기</h2><p>1년 여섯 번의 기념일마다 꼭 맞는 테마 고기를 준비했어요.</p></div><a class="more" href="#reward">스탬프 적립 방법 →</a></div>
   <div class="col">
-    <a class="pd big rv" href="#reward"><div class="ph"><img src="img/hero.jpg" alt="로스트 칠면조" style="object-position:72% 50%"><span class="badge hot">첫 구매 스탬프 2칸</span><span class="mo">Nov.</span></div>
+    <a class="pd big rv" href="#reward"><div class="ph"><img src="img/hero.jpg" alt="로스트 칠면조" style="object-position:72% 50%"><span class="badge hot">첫 구매 스탬프 2칸</span><span class="mo">Nov</span></div>
       <div class="meta"><div><span class="k">추수감사절 · 11월</span><h3>홀 로스트 칠면조</h3><p class="d">1년 스탬프 카드가 시작되는 날. 사전 예약으로 미리 준비하세요.</p></div><span class="st">스탬프 +2</span></div></a>
-    <a class="pd rv" href="#reward"><div class="ph"><img src="img/ham.jpg" alt="크리스마스 햄"><span class="mo">Dec.</span></div>
+    <a class="pd rv" href="#reward"><div class="ph"><img src="img/ham.jpg" alt="크리스마스 햄"><span class="mo">Dec</span></div>
       <div class="meta"><div><span class="k">성탄절 · 12월</span><h3>허니 글레이즈드 햄</h3></div><span class="st">스탬프 +1</span></div></a>
-    <a class="pd rv" href="#reward"><div class="ph"><img src="img/wings.jpg" alt="윙과 립"><span class="mo">Feb.</span></div>
+    <a class="pd rv" href="#reward"><div class="ph"><img src="img/wings.jpg" alt="윙과 립"><span class="mo">Feb</span></div>
       <div class="meta"><div><span class="k">슈퍼볼 · 2월</span><h3>버팔로 윙 &amp; 바비큐 립</h3></div><span class="st">스탬프 +1</span></div></a>
-    <a class="pd rv" href="#reward"><div class="ph"><img src="img/easter.jpg" alt="부활절 햄"><span class="mo">Apr.</span></div>
+    <a class="pd rv" href="#reward"><div class="ph"><img src="img/easter.jpg" alt="부활절 햄"><span class="mo">Apr</span></div>
       <div class="meta"><div><span class="k">부활절 · 4월</span><h3>파인애플 이스터 햄</h3></div><span class="st">스탬프 +1</span></div></a>
-    <a class="pd rv" href="#reward"><div class="ph"><img src="img/bbq.jpg" alt="바비큐 립과 소시지"><span class="mo">Jul.</span></div>
+    <a class="pd rv" href="#reward"><div class="ph"><img src="img/bbq.jpg" alt="바비큐 립과 소시지"><span class="mo">Jul</span></div>
       <div class="meta"><div><span class="k">독립기념일 · 7월</span><h3>립 · 소시지 · 핫도그</h3></div><span class="st">스탬프 +1</span></div></a>
   </div>
 </div></section>
