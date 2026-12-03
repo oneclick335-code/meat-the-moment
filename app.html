@@ -402,6 +402,33 @@
   .ph-back{display:none;font-size:14px;font-weight:700;color:var(--red)}
   @media (max-width:900px){.ph-back{display:inline-block}}
   body.core #demo{display:block}
+
+/* ===== app mode: phone app only (add #full to URL for the old page) ===== */
+html.appmode,html.appmode body{background:#1b1411;margin:0;height:100%;overflow:hidden}
+html.appmode body>*:not(main):not(#demo):not(.am-fab):not(.am-dim){display:none!important}
+html.appmode main>*:not(#demo){display:none!important}
+html.appmode header,html.appmode nav:not(.ph-tabs),html.appmode footer,html.appmode #demo .sec-head,html.appmode .ph-cap,html.appmode .ph-back{display:none!important}
+html.appmode #demo{display:block!important;position:fixed;inset:0;margin:0;padding:0;max-width:none;background:radial-gradient(circle at 50% 30%,#3a2a20,#120c09 70%);display:flex!important;align-items:center;justify-content:center}
+html.appmode .demo-grid{display:block;width:auto}
+html.appmode .ph-wrap{position:static}
+html.appmode .ph{height:min(812px,calc(100dvh - 60px));width:375px}
+html.appmode .dm{position:fixed;left:50%;bottom:0;transform:translate(-50%,105%);width:min(440px,100%);max-height:78dvh;overflow:auto;z-index:50;background:#F2F4F6;border-radius:24px 24px 0 0;padding:14px 14px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -20px 50px rgba(0,0,0,.35);transition:transform .3s cubic-bezier(.2,.9,.3,1)}
+html.appmode .dm.open{transform:translate(-50%,0)}
+html.appmode .dm::before{content:"";display:block;width:40px;height:5px;border-radius:3px;background:#C9CED4;margin:0 auto 10px}
+.am-fab,.am-dim{display:none}
+html.appmode .am-dim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
+html.appmode .am-dim.on{opacity:1;pointer-events:auto}
+html.appmode .am-fab{display:flex;align-items:center;gap:8px;position:fixed;z-index:45;left:50%;transform:translateX(-50%);bottom:calc(max(30px,(100dvh - min(812px,calc(100dvh - 60px)))/2) + 74px);border:0;border-radius:999px;background:#191F28;color:#fff;font:700 13px/1 "Noto Sans KR",system-ui,sans-serif;padding:11px 16px;box-shadow:0 8px 24px rgba(0,0,0,.35);cursor:pointer;white-space:nowrap}
+html.appmode .am-fab.hide{opacity:0;pointer-events:none}
+html.appmode .am-fab i{font-style:normal;background:#E8492B;border-radius:999px;padding:3px 7px;font-size:11px}
+@media (max-width:600px){
+  html.appmode #demo{background:#F2F4F6}
+  html.appmode .ph{width:100vw;height:100dvh;border-radius:0;box-shadow:none;margin:0}
+  html.appmode .ph-status{padding-top:calc(14px + env(safe-area-inset-top))}
+  html.appmode .island{display:none}
+  html.appmode .ph-tabs{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+  html.appmode .am-fab{bottom:calc(76px + env(safe-area-inset-bottom))}
+}
 </style>
 
 <header>
@@ -1505,6 +1532,22 @@ buildCharts();
   window.addEventListener("hashchange",()=>{ if(location.hash==="#coupon"){ presetCoupon(); (narrow()?$("ph"):$("demo")).scrollIntoView({block:"start"}); } });
   if(location.hash==="#coupon"){ presetCoupon(); setTimeout(()=>{ const d=narrow()?$("ph"):$("demo"); d && d.scrollIntoView({block:"start"}); }, 300); }
   if(location.hash==="#demo"){ setTimeout(()=>{ const d=$("demo"); d && d.scrollIntoView({block:"start"}); }, 300); }
+})();
+</script>
+
+<div class="am-dim" id="amDim"></div>
+<button class="am-fab" id="amFab" type="button"><i>체험</i><span id="amFabT">다음 행동 고르기</span></button>
+<script>
+(function(){
+  if(location.hash==="#full") return;
+  var R=document.documentElement; R.classList.add("appmode");
+  var dm=document.querySelector(".dm"),dim=document.getElementById("amDim"),fab=document.getElementById("amFab"),ft=document.getElementById("amFabT");var D=document.getElementById("demo");D.appendChild(dim);D.appendChild(fab);
+  function upd(){var t=document.getElementById("dmT");ft.textContent=(t&&t.textContent?t.textContent+" · ":"")+"행동 고르기";}
+  function open(o){dm.classList.toggle("open",o);dim.classList.toggle("on",o);if(!o)upd();}
+  fab.onclick=function(){open(true)}; dim.onclick=function(){open(false)};
+  dm.addEventListener("click",function(e){ if(e.target.closest("button.act:not([disabled]),#dmNext,#dmReset")) setTimeout(function(){open(false)},180); });
+  window.scrollTo(0,0); setTimeout(upd,400);var sh=document.getElementById("phSheet");if(sh)new MutationObserver(function(){fab.classList.toggle("hide",!!sh.children.length)}).observe(sh,{childList:true});
+  var d=document.querySelector(".dm-more"); if(d) d.style.display="none";
 })();
 </script>
 </body></html>
