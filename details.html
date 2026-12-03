@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MEAT THE MOMENT · 캠페인 제안서</title>
 <style>
+@font-face{font-family:'Gloock';font-weight:400;font-display:swap;src:url(fonts/gloock-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212}
+@font-face{font-family:'Jost';font-weight:400;font-display:swap;src:url(fonts/jost-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212}
+@font-face{font-family:'Jost';font-weight:500;font-display:swap;src:url(fonts/jost-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212}
+@font-face{font-family:'Jost';font-weight:600 900;font-display:swap;src:url(fonts/jost-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212}
+
 @font-face{font-family:"Pretendard";font-weight:400;font-display:swap;src:url(fonts/Pretendard-Regular.woff2) format("woff2")}
 @font-face{font-family:"Pretendard";font-weight:600;font-display:swap;src:url(fonts/Pretendard-SemiBold.woff2) format("woff2")}
 @font-face{font-family:"Pretendard";font-weight:700;font-display:swap;src:url(fonts/Pretendard-Bold.woff2) format("woff2")}
@@ -492,13 +497,22 @@ p{margin:0}
 .rq .op{font-size:34px;color:var(--mute)}
 .rq3{margin-top:22px;text-align:center;color:#CDBEB0;font-size:15.5px}.rq3 b{color:#fff;margin-right:6px}
 @media (max-width:860px){.rq{grid-template-columns:1fr;gap:8px}.rq .op{text-align:center;line-height:1}.rq b{font-size:36px}.rq3{text-align:left}}
+/* v12 brand + motion */
+:root{--sans:"Jost","Pretendard",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--cond:"Gloock","Pretendard",serif;--brush:"Gloock","Pretendard",serif}
+body{animation:mtmIn .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes mtmIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.rv{transform:translateY(46px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.logo b.mk{font-family:'Gloock',serif;font-weight:400;color:#E01B1F;letter-spacing:-.01em;font-size:34px}
+.logo small.mk{font-family:'Jost',sans-serif;font-weight:600;letter-spacing:.34em;color:#E01B1F}
+.hero .script{letter-spacing:-.005em}
+@media (prefers-reduced-motion:reduce){body{animation:none}.rv{transform:none}}
 </style>
 </head>
 <body>
 <header class="hd" id="hd"><div class="in">
   <button class="burger" id="burger" aria-label="전체 메뉴 열기"><span></span><span></span><span></span></button>
-  <a class="logo" href="#top" aria-label="MEAT THE MOMENT 처음으로"><b>MEAT THE MOMENT</b><small>CAMPAIGN PROPOSAL</small></a>
-  <div class="hd-r"><a class="l" href="preview.html">← 제안서 처음으로</a><a class="l" href="#summary">핵심 요약</a><a class="l" href="#roi">비용과 수익</a><a class="l" href="#dashboard">대시보드</a><a class="pill" href="#proposal">제안 보기</a></div>
+  <a class="logo" href="#top" aria-label="MEAT THE MOMENT 처음으로"><b class="mk">MEAT</b><small class="mk">THE MOMENT</small></a>
+  <div class="hd-r"><a class="l" href="preview.html">← 제안서 처음으로</a><a class="l" href="#roi">비용과 수익</a><a class="l" href="#dashboard">대시보드</a><a class="pill" href="#proposal">제안 보기</a></div>
 </div></header>
 
 <nav class="menu" id="menu" aria-label="전체 메뉴">
@@ -719,7 +733,7 @@ p{margin:0}
 </div></section>
 
 <footer class="ft"><div class="in">
-  <a class="logo" href="#top"><b>MEAT THE MOMENT</b><small>CAMPAIGN PROPOSAL</small></a>
+  <a class="logo" href="#top"><b class="mk">MEAT</b><small class="mk">THE MOMENT</small></a>
   <nav><a href="#summary">핵심 요약</a><a href="#opportunity">기회</a><a href="#solution">왜 기념일인가</a><a href="#design">캠페인 설계</a><a href="#revenue">매출 구조</a><a href="#roi">비용과 수익</a><a href="#simulation">시뮬레이션</a><a href="#dashboard">대시보드</a><a href="#proposal">제안</a><a href="#app">앱 데모</a></nav>
   <p>TEAM 칠면조 · 조은찬 · 최서연 | 고객관계마케팅 (담당교수 윤호정)<br>데이터: dunnhumby The Complete Journey (약 2,500가구 · 2년치 영수증) · 사진은 AI로 만든 예시입니다</p>
 </div></footer>
