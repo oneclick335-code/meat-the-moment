@@ -481,6 +481,17 @@ p{margin:0}
   .db-legend{justify-content:flex-start;padding:12px 16px 0}.db-rep{padding:14px 16px}
   .dk .nums b{font-size:32px}
 }
+
+/* v9 */
+.rq{display:grid;grid-template-columns:1fr auto 1fr auto 1.15fr;align-items:center;gap:16px}
+.rq .rb{border:1px solid var(--line);border-radius:8px;padding:26px 26px 22px;background:rgba(255,255,255,.03)}
+.rq .tg{display:block;font-size:14px;font-weight:700;color:var(--gold)}
+.rq b{display:block;font-weight:800;font-size:44px;letter-spacing:-.035em;line-height:1.1;margin:10px 0 6px}
+.rq small{font-size:14px;color:#CDBEB0}
+.rq .tot{background:var(--red);border-color:var(--red)}.rq .tot .tg,.rq .tot small{color:#FFE0D6}
+.rq .op{font-size:34px;color:var(--mute)}
+.rq3{margin-top:22px;text-align:center;color:#CDBEB0;font-size:15.5px}.rq3 b{color:#fff;margin-right:6px}
+@media (max-width:860px){.rq{grid-template-columns:1fr;gap:8px}.rq .op{text-align:center;line-height:1}.rq b{font-size:36px}.rq3{text-align:left}}
 </style>
 </head>
 <body>
@@ -493,7 +504,7 @@ p{margin:0}
 <nav class="menu" id="menu" aria-label="전체 메뉴">
   <button class="x" id="menuX" aria-label="메뉴 닫기">×</button>
   <ul>
-    <li><a href="#summary">SUMMARY<small>핵심 요약</small></a></li>
+    <li><a href="#summary">SUMMARY<small>달성 가능한 성과</small></a></li>
     <li><a href="#opportunity">OPPORTUNITY<small>기회 · 놓치고 있는 매출</small></a></li>
     <li><a href="#solution">SOLUTION<small>왜 기념일인가 · 캠페인 설계</small></a></li>
     <li><a href="#revenue">REVENUE<small>매출 구조 · 비용과 수익 · 시뮬레이션</small></a></li>
@@ -506,57 +517,57 @@ p{margin:0}
 <section class="hero" id="top" aria-roledescription="carousel" aria-label="제안 하이라이트">
   <div class="slide on"><img class="bg" src="img/hero.jpg" alt="">
     <div class="cap"><span class="badge-top">미국 중대형 슈퍼마켓 정육 담당 부서 대상</span><br><span class="script">Meat the Moment</span><br><span class="ruled">CAMPAIGN PROPOSAL</span>
-      <p>광고비 없이 기념일 고기 매출 +15%, 평소 고기 매출 +10%.<br>기념일 6번을 한 장의 스탬프 카드로 묶는 캠페인을 제안합니다.</p>
+      <p>광고비 없이 기념일 고기 매출을 15%, 평소 고기 매출을 10% 늘립니다.<br>기념일 6번을 스탬프 카드 한 장으로 묶는 캠페인을 제안합니다.</p>
       <a class="go" href="#summary">핵심 요약 보기 →</a></div></div>
   <div class="slide"><img class="bg" src="img/h_ham.jpg" alt="">
     <div class="cap"><span class="script">The Missed Sale</span><br><span class="ruled">2/3 OF THEME MEAT SALES</span>
-      <p>기념일에 매장에 왔지만 테마 고기를 구매하지 않은 426가구.<br>놓치는 매출이 현재 테마 고기 매출의 약 2/3입니다.</p>
+      <p>기념일에 매장에 왔지만 테마 고기를 사지 않은 가구가 426가구입니다.<br>이 가구에서 놓치는 매출이 현재 테마 고기 매출의 약 2/3입니다.</p>
       <a class="go" href="#opportunity">기회 보기 →</a></div></div>
   <div class="slide"><img class="bg" src="img/h_steak.jpg" alt="">
     <div class="cap"><span class="script">Why Holidays</span><br><span class="ruled">UP TO 10X</span>
-      <p>기념일 WEEK엔 테마 고기가 평소보다 최대 10배 팔립니다.<br>한 번의 구매로 끝나지 않고 기념일마다 다시 오게 만듭니다.</p>
+      <p>기념일 WEEK에는 테마 고기가 평소보다 최대 10배 팔립니다.<br>이 구매가 한 번으로 끝나지 않고 다음 기념일로 이어지게 합니다.</p>
       <a class="go" href="#solution">캠페인 설계 보기 →</a></div></div>
   <div class="slide"><img class="bg" src="img/h_bbq.jpg" alt="">
     <div class="cap"><span class="script">Efficiency</span><br><span class="ruled">$2.3 PER $1 SPENT</span>
-      <p>비용을 가장 크게 잡아도 비용 $1당 매출 $2.3.<br>이미 매장 안에 있는 고객이 대상이라 광고비는 $0입니다.</p>
+      <p>비용을 가장 크게 잡아도 비용 $1당 매출이 $2.3 생깁니다.<br>이미 매장에 오는 고객이 대상이라 광고비가 들지 않습니다.</p>
       <a class="go" href="#roi">비용과 수익 보기 →</a></div></div>
   <div class="arrows"><button class="pv" aria-label="이전">‹</button><button class="nx" aria-label="다음">›</button></div>
   <div class="dots"></div>
 </section>
 
 <section class="sec" id="summary"><div class="in">
-  <div class="st rv"><span class="script">Summary</span><h2>핵심 숫자</h2><p>분석 데이터(약 2,500가구, 1년치 영수증) 기준</p></div>
+  <div class="st rv"><span class="script">Summary</span><h2>달성 가능한 성과</h2><p>약 2,500가구의 1년치 영수증으로 계산했습니다</p></div>
   <div class="kpi">
     <div class="k rv"><span class="l">기념일 테마 고기 매출</span><span class="v">+15%</span><span class="d">$9,308 → $10,700</span></div>
     <div class="k rv"><span class="l">평소 고기 매출 (가구당)</span><span class="v">+10%</span><span class="d">$190 → $209</span></div>
-    <div class="k hl rv"><span class="l">비용 $1당 매출</span><span class="v">$2.3</span><span class="d">비용을 가장 크게 잡아도</span></div>
-    <div class="k rv"><span class="l">추가 광고비</span><span class="v">$0</span><span class="d">이미 매장에 오는 고객이 대상</span></div>
+    <div class="k hl rv"><span class="l">비용 $1당 매출</span><span class="v">$2.3</span><span class="d">비용을 가장 크게 잡은 경우입니다</span></div>
+    <div class="k rv"><span class="l">추가 광고비</span><span class="v">$0</span><span class="d">이미 매장에 오는 고객이 대상입니다</span></div>
   </div>
-  <p class="one rv">기념일 6번을 한 장의 스탬프 카드로 묶어서, 한 번 테마 고기를 구매한 고객이<br><em>다음 기념일과 그 사이 평소 장보기에서도</em> 고기를 다시 구매하게 만듭니다.</p>
+  <p class="one rv">기념일 6번을 스탬프 카드 한 장으로 묶습니다. 테마 고기를 한 번 산 고객이<br><em>다음 기념일과 그 사이 평소 장보기에서도</em> 고기를 다시 사게 합니다.</p>
   <div class="cta2 rv" style="margin-top:36px"><a href="#roi">계산 근거 보기 →</a></div>
 </div></section>
 
 <section class="sec light" id="opportunity"><div class="in">
-  <div class="st rv"><span class="script">Opportunity</span><h2>지금 놓치고 있는 매출</h2><p>매장엔 계속 오는데, 기념일 테마 고기는 4가구 중 3가구나 구매하지 않았습니다</p></div>
+  <div class="st rv"><span class="script">Opportunity</span><h2>지금 놓치고 있는 매출</h2><p>매장에는 계속 오지만, 칠면조를 산 4가구 중 3가구는 이듬해에 다시 사지 않았습니다</p></div>
   <div class="stats rv">
-    <div class="stat"><span class="v">77%</span><p>추수감사절에 칠면조를 구매한 204가구 중 <b>이듬해엔 칠면조를 구매하지 않은</b> 가구</p></div>
-    <div class="stat"><span class="v">100%</span><p>그 가구 <b>모두 이듬해에도</b> 이 매장에서 장을 봤습니다</p></div>
-    <div class="stat"><span class="v">78%</span><p>그중 대부분은 <b>추수감사절 WEEK에도</b> 매장에 왔습니다</p></div>
+    <div class="stat"><span class="v">77%</span><p>추수감사절에 칠면조를 산 204가구 중 <b>이듬해에 칠면조를 사지 않은</b> 가구의 비율입니다.</p></div>
+    <div class="stat"><span class="v">100%</span><p>이 가구는 <b>모두 이듬해에도</b> 이 매장에서 장을 봤습니다.</p></div>
+    <div class="stat"><span class="v">78%</span><p>이 가구 중 <b>추수감사절 WEEK에도</b> 매장에 온 비율입니다.</p></div>
   </div>
   <div class="eq rv">
     <div class="bx"><span>기념일에 왔지만 테마 고기를<br>구매하지 않은 가구</span><b>426가구</b></div>
     <span class="op">×</span>
     <div class="bx"><span>1가구당 평균<br>테마 고기 구매액</span><b>$14.8</b></div>
     <span class="op">=</span>
-    <div class="bx res"><span>매년 놓치는 매출은<br>현재 테마 고기 매출의</span><b>약 2/3</b><small>연 약 $6,300</small></div>
+    <div class="bx res"><span>매년 놓치는 매출은<br>현재 테마 고기 매출의</span><b>약 2/3</b><small>1년에 약 $6,300</small></div>
   </div>
-  <p class="five rv">이 426가구 중 <b>5가구에 1가구</b>만 구매해도 기념일 테마 고기 매출 <b>+15%</b></p>
+  <p class="five rv">이 426가구 중 <b>5가구에 1가구</b>만 사도 기념일 테마 고기 매출이 <b>15%</b> 늘어납니다.</p>
   <p class="callout rv">이 고객들은 이미 매장 안에 있습니다. 데려오는 비용이 0입니다.</p>
-  <p class="note">* 1가구당 평균 = 테마 고기 구매액 $9,308 ÷ 구매 628가구. +15% = 구매 628 → 720가구(+92가구, 426가구의 약 22%). dunnhumby The Complete Journey 표본(2016.11.25~2017.11.15) 기준</p>
+  <p class="note">* 1가구당 평균은 테마 고기 구매액 $9,308을 구매 628가구로 나눈 값입니다. 15%는 구매가 628가구에서 720가구로 92가구(426가구의 약 22%) 늘어나는 경우입니다. 데이터는 dunnhumby The Complete Journey 표본(2016.11.25~2017.11.15)입니다.</p>
 </div></section>
 
 <section class="sec dark2" id="solution"><div class="in">
-  <div class="st rv"><span class="script">Why Holidays</span><h2>기념일엔 고기가 몇 배 더 팔립니다</h2><p>기념일 WEEK 테마 고기 판매 배수 (평소 = 1배)</p></div>
+  <div class="st rv"><span class="script">Why Holidays</span><h2>기념일 WEEK엔 테마 고기가 최대 10배 팔립니다</h2><p>평소 판매량을 1배로 놓고 기념일 WEEK 판매량을 비교했습니다</p></div>
   <div class="why-g">
     <div class="bars rv" role="img" aria-label="부활절 햄 10.2배, 추수감사절 칠면조 7.7배, 성탄절 햄 4.3배, 독립기념일 1.5배, 슈퍼볼·밸런타인 1.1배">
       <div class="br" style="--v:1"><span class="lb">부활절 햄</span><div class="tr"><i></i><b>10.2배</b></div></div>
@@ -565,13 +576,13 @@ p{margin:0}
       <div class="br w" style="--v:.1471"><span class="lb">독립기념일 립·소시지·핫도그</span><div class="tr"><i></i><b>1.5배</b></div></div>
       <div class="br w" style="--v:.1078"><span class="lb">슈퍼볼·밸런타인 윙·립·소고기</span><div class="tr"><i></i><b>1.1배</b></div></div>
     </div>
-    <div class="why-big rv"><span>기념일 WEEK 테마 고기 판매</span><b>최대 10배</b><p>부활절 햄은 평소의 10.2배가 팔립니다.<br>그런데 한 번 사고 끝나면 이 매출은 1년에 한 번뿐입니다.</p></div>
+    <div class="why-big rv"><span>부활절 햄, 평소 대비</span><b>10.2배</b><p>부활절·추수감사절·성탄절에는 테마 고기가 평소보다 4~10배 팔립니다.<br>하지만 한 번 사고 끝나면 이 매출은 1년에 한 번뿐입니다.</p></div>
   </div>
-  <p class="note">데이터: dunnhumby The Complete Journey (약 2,500가구·2년치 영수증) · 분석 기간 2016.11.25~2017.11.15 · 판매 배수 = 기념일 WEEK 판매량 ÷ 앞뒤 3~5주 평균 (매장 전체 기준)</p>
+  <p class="note">* 판매 배수는 기념일 WEEK 판매량을 앞뒤 3~5주 평균 판매량으로 나눈 값입니다(매장 전체 기준). 데이터는 dunnhumby The Complete Journey(약 2,500가구, 2016.11.25~2017.11.15)입니다.</p>
 </div></section>
 
 <section class="sec light" id="design"><div class="in">
-  <div class="st rv"><span class="script">Campaign Design</span><h2>기념일 스탬프 카드</h2><p>기념일과 일상 소비를 잇는 연결고리</p></div>
+  <div class="st rv"><span class="script">Campaign Design</span><h2>기념일 스탬프 카드</h2><p>기념일 구매가 다음 기념일과 평소 장보기로 이어지게 합니다</p></div>
   <div class="sp-g">
     <div class="card rv" aria-label="스탬프 카드 예시">
       <div class="card-t"><b>MEAT THE MOMENT</b><span>2026–27 SEASON</span></div>
@@ -581,23 +592,23 @@ p{margin:0}
       <div class="card-f"><span><b>2</b> / 4칸</span><span>2칸 더 모으면 <b>20% 할인</b></span></div>
     </div>
     <ol class="steps">
-      <li class="rv"><span class="n">01</span><div><h3>기념일 WEEK에 테마 고기 구매 → 스탬프</h3><p>기념일 직전 7일. 첫 구매엔 보너스 1칸을 더해 2칸.</p></div></li>
-      <li class="rv"><span class="n">02</span><div><h3>스탬프마다 고기 5% 쿠폰 (3주)</h3><p>다리 기간(기념일 WEEK를 뺀 평소 기간)의 고기 구매를 유도.</p></div></li>
-      <li class="rv"><span class="n">03</span><div><h3>4칸 완성 → 다음 기념일 테마 고기 20%</h3><p>또는 할인 대신 지역 소외 가구에 기념일 고기 기부. 카드는 다음 추수감사절이 지나면 소멸.</p></div></li>
+      <li class="rv"><span class="n">01</span><div><h3>기념일 WEEK에 테마 고기를 사면 스탬프를 찍습니다</h3><p>기념일 직전 7일 동안 찍습니다. 첫 구매에는 보너스 1칸을 더해 2칸을 찍습니다.</p></div></li>
+      <li class="rv"><span class="n">02</span><div><h3>스탬프마다 고기 5% 쿠폰을 드립니다</h3><p>쿠폰은 3주 동안 쓸 수 있어, 기념일 사이 평소 장보기에서도 고기를 사게 됩니다.</p></div></li>
+      <li class="rv"><span class="n">03</span><div><h3>4칸을 채우면 다음 기념일 테마 고기를 20% 할인합니다</h3><p>할인 대신 지역 소외 가구에 기념일 고기를 기부할 수도 있습니다. 카드는 다음 추수감사절이 지나면 끝납니다.</p></div></li>
     </ol>
   </div>
   <div class="ps">
     <div class="ps-h"><span>문제</span><span></span><span>해결 장치</span><span>기대 효과</span></div>
-    <div class="ps-r rv"><div>한 번 사고 다음 기념일엔 안 산다</div><div class="ar">→</div><div class="s">기념일 6번을 카드 한 장으로 연결</div><div class="e">다음 기념일 연결률 9.2% → 13%</div></div>
-    <div class="ps-r rv"><div>빈 카드는 완성이 멀게 느껴진다</div><div class="ar">→</div><div class="s">첫 구매에 2칸 미리 채움</div><div class="e">완성률 약 2배 (19% → 34%)</div></div>
-    <div class="ps-r rv"><div>평소 장보기 3번 중 2번은 고기가 없다</div><div class="ar">→</div><div class="s">스탬프마다 3주짜리 고기 5% 쿠폰</div><div class="e">평소 고기 구매 +10% ($190 → $209)</div></div>
-    <div class="ps-r rv"><div>할인을 키워도 재구매는 비례해 늘지 않는다</div><div class="ar">→</div><div class="s">20% 할인은 카드 완성 후에만</div><div class="e">비용 상한 고정 (최대 $2,250)</div></div>
+    <div class="ps-r rv"><div>한 번 사면 다음 기념일엔 사지 않습니다</div><div class="ar">→</div><div class="s">기념일 6번을 카드 한 장으로 잇습니다</div><div class="e">다음 기념일 연결률 9.2% → 13%</div></div>
+    <div class="ps-r rv"><div>빈 카드는 완성이 멀게 느껴집니다</div><div class="ar">→</div><div class="s">첫 구매에 2칸을 미리 채웁니다</div><div class="e">완성률 약 2배 (19% → 34%)</div></div>
+    <div class="ps-r rv"><div>평소 장보기 3번 중 2번은 고기를 사지 않습니다</div><div class="ar">→</div><div class="s">스탬프마다 3주 동안 쓰는 고기 5% 쿠폰을 드립니다</div><div class="e">평소 고기 구매 +10% ($190 → $209)</div></div>
+    <div class="ps-r rv"><div>할인을 키워도 재구매는 그만큼 늘지 않습니다</div><div class="ar">→</div><div class="s">20% 할인은 카드를 채운 고객에게만 드립니다</div><div class="e">비용 상한 고정 (최대 $2,250)</div></div>
   </div>
-  <p class="note">* 완성률: Nunes &amp; Drèze (2006), Journal of Consumer Research</p>
+  <p class="note">* 완성률 출처는 Nunes &amp; Drèze (2006), Journal of Consumer Research입니다.</p>
 </div></section>
 
 <section class="sec menuSec" id="holiday"><div class="in">
-  <div class="st rv"><span class="script">Theme Meat</span><h2>기념일별 테마 고기</h2><p>기념일마다 스탬프가 적립되는 테마 고기</p></div>
+  <div class="st rv"><span class="script">Theme Meat</span><h2>기념일별 테마 고기</h2><p>기념일마다 이 고기를 사면 스탬프를 찍습니다</p></div>
   <div class="feat rv">
     <div class="ph"><img id="fImg" src="img/hero.jpg" alt=""></div>
     <div class="tx"><span class="mo" id="fMo">NOVEMBER</span><span class="script" id="fSc">Thanksgiving</span><h3 id="fT">추수감사절 · 칠면조</h3><p id="fD"></p><div class="chips" id="fC"></div></div>
@@ -606,37 +617,38 @@ p{margin:0}
 </div></section>
 
 <section class="sec" id="revenue"><div class="in">
-  <div class="st rv"><span class="script">Revenue</span><h2>매출이 늘어나는 3가지 경로</h2><p>한 장의 스탬프 카드가 3가지 경로의 매출을 만듭니다</p></div>
-  <div class="lanes">
-    <div class="lane rv"><span class="tg">경로 ① 기념일</span><h3>테마 고기 판매</h3><div class="ft2">구매 가구 <b>628 → 720가구</b><br>구매액 <b>$9,308 → $10,700</b></div><div class="pl"><span>1년 증분</span><b>+$1,392</b></div></div>
-    <div class="lane rv"><span class="tg">경로 ② 다리 기간</span><h3>평소 고기 판매</h3><div class="ft2">1가구당 <b>$190 → $209</b><br>카드 가입 204가구 기준</div><div class="pl"><span>1년 증분</span><b>+$3,876</b></div></div>
-    <div class="lane nx rv"><span class="tg">경로 ③ 이듬해</span><h3>다음 해 칠면조 재구매</h3><div class="ft2">테마 고기를 산 가구는 이듬해 칠면조 재구매율이 <b>14%p 높습니다</b> (32.4% vs 18.4%)</div><div class="pl"><span>재구매율 차이</span><b>+14.0%p</b></div></div>
+  <div class="st rv"><span class="script">Revenue</span><h2>매출이 늘어나는 구조</h2><p>스탬프 카드 한 장으로 1년에 매출이 약 $5,268 늘어납니다</p></div>
+  <div class="rq rv">
+    <div class="rb"><span class="tg">① 기념일 테마 고기</span><b>+$1,392</b><small>구매 628 → 720가구</small></div>
+    <span class="op">+</span>
+    <div class="rb"><span class="tg">② 평소 고기</span><b>+$3,876</b><small>1가구당 $190 → $209</small></div>
+    <span class="op">=</span>
+    <div class="rb tot"><span class="tg">1년 동안 늘어나는 매출</span><b>$5,268</b><small>약 2,500가구 표본 기준</small></div>
   </div>
-  <div class="sum rv"><span>경로 ①+② 1년 증분 매출 <small>(약 2,500가구 표본 기준)</small></span><b>약 $5,268</b></div>
-  <p class="note">* 경로 ③은 이듬해 매출이라 1년 수익 계산에는 넣지 않았습니다. 경로 ②는 추수감사절 칠면조 고객 204가구가 카드에 가입한다고 가정했습니다.</p>
+  <p class="rq3 rv"><b>③ 이듬해</b> 테마 고기를 산 가구는 이듬해 칠면조 재구매율이 14%p 높습니다. 이 매출은 1년 계산에 넣지 않았습니다.</p>
 </div></section>
 
 <section class="sec light" id="roi"><div class="in">
   <div class="st rv"><span class="script">Cost &amp; Return</span><h2>비용과 수익</h2><p>비용을 가장 크게 잡아도 매출이 2배 이상 남습니다</p></div>
   <div class="ratio">
-    <div class="hl rv"><span class="l">비용 $1당 매출</span><span class="v">$2.3</span><span class="d">증분 매출 $5,268 ÷ 캠페인 비용 $2,250 (최대치)</span></div>
-    <div class="net rv"><span class="l">증분 매출 − 캠페인 비용</span><span class="v">+$3,018</span></div>
+    <div class="hl rv"><span class="l">비용 $1당 매출</span><span class="v">$2.3</span><span class="d">늘어난 매출 $5,268 ÷ 캠페인 비용 $2,250 (최대치)</span></div>
+    <div class="net rv"><span class="l">늘어난 매출 − 캠페인 비용</span><span class="v">+$3,018</span></div>
   </div>
   <div class="roi">
-    <div class="led rv"><h3>들어오는 돈 (증분 매출)</h3>
+    <div class="led rv"><h3>들어오는 돈 (늘어난 매출)</h3>
       <div class="li"><span>기념일 테마 고기</span><b>$1,392</b></div>
-      <div class="li"><span>다리 기간 고기</span><b>$3,876</b></div>
+      <div class="li"><span>평소 고기</span><b>$3,876</b></div>
       <div class="tot"><span>합계</span><b>$5,268</b></div></div>
     <div class="led rv"><h3>나가는 돈 (캠페인 비용, 최대치)</h3>
-      <div class="li"><span>고기 5% 쿠폰<small>204가구 × $209 × 5%. 다리 기간 고기를 전부 쿠폰으로 샀다고 가정</small></span><b>$2,132</b></div>
+      <div class="li"><span>고기 5% 쿠폰<small>204가구 × $209 × 5%. 평소 고기를 모두 쿠폰으로 산다고 가정했습니다.</small></span><b>$2,132</b></div>
       <div class="li"><span>카드 완성 20% 할인<small>40가구 × $14.8 × 20%</small></span><b>$118</b></div>
       <div class="tot"><span>합계</span><b>$2,250</b></div></div>
   </div>
-  <p class="note">* 5% 쿠폰은 스탬프 후 3주 안에만 쓸 수 있어 실제 비용은 이보다 작습니다. 카드 완성 40가구 = 작년 기준 완성 가능 16가구 + 목표 달성에 필요한 추가 24가구. 앱 개발·운영비는 제외한 수치입니다.</p>
+  <p class="note">* 5% 쿠폰은 스탬프를 받은 뒤 3주 안에만 쓸 수 있어 실제 비용은 이보다 작습니다. 카드 완성 40가구는 작년 기준으로 채울 수 있었던 16가구에 목표 달성에 필요한 24가구를 더한 값입니다. 앱 개발·운영비는 넣지 않았습니다.</p>
 </div></section>
 
 <section class="sec dark2" id="simulation"><div class="in">
-  <div class="st rv"><span class="script">Simulation</span><h2>작년 데이터로 해본 시뮬레이션</h2><p>작년에 스탬프 카드가 있었다면?</p></div>
+  <div class="st rv"><span class="script">Simulation</span><h2>작년 데이터로 해본 시뮬레이션</h2><p>작년에 스탬프 카드가 있었다면 어땠을지 계산했습니다</p></div>
   <div class="sim">
     <figure class="hist rv" style="margin:0" role="img" aria-label="칠면조 이후 기념일 구매 횟수별 가구: 0번 136, 1번 52, 2번 12, 3번 4, 4번 0">
       <h4>칠면조 이후 기념일 구매 횟수별 가구</h4>
@@ -644,31 +656,31 @@ p{margin:0}
       <div class="hx"><span>0번</span><span>1번</span><span>2번</span><span>3번</span><span>4번</span></div>
     </figure>
     <div class="facts">
-      <div class="fc rv"><b>4번 모두 구매한 가구 0곳</b><p>그래서 첫 구매에 2칸을 채워 줍니다. 이후 기념일 2번만 구매하면 스탬프 카드를 완성할 수 있습니다.</p></div>
-      <div class="fc rv"><b>16가구 (8%)</b><p>추수감사절 칠면조를 구매한 204가구 중 이후 기념일에 2번 이상 다시 온 가구. 카드가 있었다면 작년에 완성했을 가구입니다.</p></div>
-      <div class="fc rv"><b>+24가구</b><p>목표 달성에 더 필요한 가구. 기념일에 왔다 그냥 간 가구의 6%만 전환하면 됩니다.</p></div>
+      <div class="fc rv"><b>4번 모두 산 가구는 0곳입니다</b><p>그래서 첫 구매에 2칸을 채워 줍니다. 이후 기념일 2번만 구매하면 스탬프 카드를 완성할 수 있습니다.</p></div>
+      <div class="fc rv"><b>16가구 (8%)</b><p>칠면조를 산 204가구 중 이후 기념일에 2번 이상 다시 산 가구입니다. 카드가 있었다면 작년에 카드를 채웠을 가구입니다.</p></div>
+      <div class="fc rv"><b>+24가구</b><p>목표를 이루려면 24가구가 더 필요합니다. 기념일에 왔다가 테마 고기를 사지 않은 가구의 6%만 사면 됩니다.</p></div>
     </div>
   </div>
-  <p class="note">* dunnhumby The Complete Journey 데이터 중 칠면조 고객 204가구의 실제 영수증(2016.11.25~2017.11.15)에 스탬프 규칙을 적용해 계산한 시뮬레이션</p>
+  <p class="note">* 칠면조 고객 204가구의 실제 영수증(dunnhumby The Complete Journey, 2016.11.25~2017.11.15)에 스탬프 규칙을 적용해 계산했습니다.</p>
 </div></section>
 
 <section class="sec light" id="dashboard"><div class="in">
-  <div class="st rv"><span class="script">Dashboard</span><h2>성과 대시보드</h2><p>정육 부서가 기념일마다 확인하게 될 화면 (예시)</p></div>
+  <div class="st rv"><span class="script">Dashboard</span><h2>성과 대시보드</h2><p>정육 부서가 기념일마다 확인하는 화면의 예시입니다</p></div>
   <div class="db rv">
     <div class="db-top"><span class="db-dots"><i></i><i></i><i></i></span><b>MEAT THE MOMENT · 정육 부서 대시보드</b><span class="db-sel">2026–27 시즌 ▾</span></div>
     <div class="db-tabs" role="tablist"><span class="on">전체</span><span>추수감사절</span><span>성탄절</span><span>2월</span><span>부활절</span><span>독립기념일</span></div>
     <div class="db-legend"><span><i class="a"></i>작년 값 (기준선)</span><span><i class="b"></i>목표</span></div>
     <div class="db-g">
-      <div class="dk"><span class="l">기념일 테마 고기 구매</span><div class="nums"><b>628</b><em>→ 720가구</em></div><div class="pb"><i style="--p:.872"></i></div><span class="s">목표까지 +92가구</span></div>
-      <div class="dk"><span class="l">기념일 테마 고기 매출</span><div class="nums"><b>$9,308</b><em>→ $10,700</em></div><div class="pb"><i style="--p:.87"></i></div><span class="s">+15%</span></div>
-      <div class="dk"><span class="l">다음 기념일 연결률</span><div class="nums"><b>9.2%</b><em>→ 13%</em></div><div class="pb"><i style="--p:.708"></i></div><span class="s">한 기념일 구매 → 다음 기념일 구매</span></div>
-      <div class="dk"><span class="l">다리 기간 고기 구매 (1가구당)</span><div class="nums"><b>$190</b><em>→ $209</em></div><div class="pb"><i style="--p:.909"></i></div><span class="s">+10% · 카드 가입 204가구</span></div>
-      <div class="dk"><span class="l">카드 완성 가구</span><div class="nums"><b>16</b><em>→ 40가구</em></div><div class="pb"><i style="--p:.4"></i></div><span class="s">시뮬레이션 16가구 + 추가 24가구</span></div>
-      <div class="dk dark"><span class="l">캠페인 효율</span><div class="nums"><b>$2.3</b><em>/ 비용 $1</em></div><div class="pb"><i style="--p:1"></i></div><span class="s">비용 상한 $2,250 (5% 쿠폰 $2,132 + 20% 할인 $118)</span></div>
+      <div class="dk"><span class="l">기념일 테마 고기 구매</span><div class="nums"><b>628</b><em>→ 720가구</em></div><div class="pb"><i style="--p:.872"></i></div><span class="s">목표까지 92가구가 더 필요합니다</span></div>
+      <div class="dk"><span class="l">기념일 테마 고기 매출</span><div class="nums"><b>$9,308</b><em>→ $10,700</em></div><div class="pb"><i style="--p:.87"></i></div><span class="s">15% 늘리는 것이 목표입니다</span></div>
+      <div class="dk"><span class="l">다음 기념일 연결률</span><div class="nums"><b>9.2%</b><em>→ 13%</em></div><div class="pb"><i style="--p:.708"></i></div><span class="s">한 기념일에 산 고객이 다음 기념일에도 사는 비율입니다</span></div>
+      <div class="dk"><span class="l">평소 고기 구매 (1가구당)</span><div class="nums"><b>$190</b><em>→ $209</em></div><div class="pb"><i style="--p:.909"></i></div><span class="s">카드에 가입한 204가구 기준, 10% 늘리는 것이 목표입니다</span></div>
+      <div class="dk"><span class="l">카드 완성 가구</span><div class="nums"><b>16</b><em>→ 40가구</em></div><div class="pb"><i style="--p:.4"></i></div><span class="s">작년 기준 16가구에 24가구를 더한 목표입니다</span></div>
+      <div class="dk dark"><span class="l">캠페인 효율</span><div class="nums"><b>$2.3</b><em>/ 비용 $1</em></div><div class="pb"><i style="--p:1"></i></div><span class="s">비용은 최대 $2,250입니다 (5% 쿠폰 $2,132, 20% 할인 $118)</span></div>
     </div>
     <div class="db-rep"><b>기념일 직후 리포트</b><span>추수감사절</span><span>성탄절</span><span>2월</span><span>부활절</span><span>독립기념일</span><span class="end">1년 정산</span></div>
   </div>
-  <p class="note">* 작년 값과 목표는 이 제안서의 수치(dunnhumby The Complete Journey 표본, 2016.11.25~2017.11.15)입니다. 실제 운영 땐 기념일마다 매장 POS 데이터로 채워집니다.</p>
+  <p class="note">* 작년 값과 목표는 이 제안서의 수치(dunnhumby The Complete Journey 표본, 2016.11.25~2017.11.15)입니다. 실제로 운영할 때는 기념일마다 매장 POS 데이터로 채웁니다.</p>
 </div></section>
 
 <section class="sec app" id="app"><div class="in">
@@ -676,9 +688,9 @@ p{margin:0}
     <div class="rv">
       <span class="script">App Demo</span>
       <h2>고객에게는<br>이렇게 보입니다</h2>
-      <p class="lead">귀사 고객이 쓰게 될 MEAT THE MOMENT 앱과 매장 웹사이트. 스탬프 카드, 기념일 고기 사전 예약, 쿠폰함, 기념일 알림까지 한 화면에서 관리합니다.</p>
-      <div class="qrbox"><img src="img/qr_app.png" alt="앱 데모 QR 코드"><div><b>휴대폰으로 체험하기</b><span>QR을 찍으면 고객용 앱 화면을 직접 눌러 볼 수 있어요</span><br><a href="app.html">바로 열기 →</a></div></div>
-      <div class="qrbox"><img src="img/qr_web.png" alt="고객용 웹사이트 데모 QR 코드"><div><b>고객용 웹사이트 데모</b><span>매장 홈페이지에 캠페인을 이렇게 띄울 수 있어요 (입장 팝업 포함)</span><br><a href="customer.html">바로 열기 →</a></div></div>
+      <p class="lead">매장 고객이 쓰는 MEAT THE MOMENT 앱과 매장 웹사이트입니다. 고객은 스탬프 카드, 기념일 고기 사전 예약, 쿠폰함, 기념일 알림을 한곳에서 확인합니다.</p>
+      <div class="qrbox"><img src="img/qr_app.png" alt="앱 데모 QR 코드"><div><b>휴대폰으로 체험하기</b><span>QR을 찍으면 고객용 앱 화면을 직접 눌러 볼 수 있습니다.</span><br><a href="app.html">바로 열기 →</a></div></div>
+      <div class="qrbox"><img src="img/qr_web.png" alt="고객용 웹사이트 데모 QR 코드"><div><b>고객용 웹사이트 데모</b><span>매장 홈페이지에 캠페인을 이렇게 띄울 수 있습니다. 입장 팝업도 함께 보여 줍니다.</span><br><a href="customer.html">바로 열기 →</a></div></div>
     </div>
     <div class="phones rv" aria-hidden="true"><img class="p1" src="img/app1.png" alt=""><img class="p2" src="img/app2.png" alt=""><img class="p3" src="img/app3.png" alt=""></div>
   </div>
@@ -686,24 +698,24 @@ p{margin:0}
 
 <section class="share" id="value"><img class="bg" src="img/family.jpg" alt=""><div class="in rv">
   <span class="script">Share the Moment</span><br><span class="ruled ko">사회적 책임</span>
-  <p>나누고, 아끼고, 지키는 기념일 캠페인</p>
+  <p>나누고, 아끼고, 지키는 캠페인입니다</p>
   <div class="csr">
-    <div><span class="n">01</span><b>MEAT THE MOMENT, SHARE THE MOMENT</b><p>카드를 완성한 고객이 20% 할인 대신 지역 소외 가구에 기념일 고기 기부를 고를 수 있다.</p></div>
-    <div><span class="n">02</span><b>음식물 낭비 줄이기</b><p>기념일 고기를 사전 예약으로 받아 수요를 예측하고, 불필요한 음식물 낭비를 막는다.</p></div>
-    <div><span class="n">03</span><b>누구나 참여하는 가족 식사</b><p>기념일 사이엔 평일 집밥 레시피와 작은 포장 고기를 제안해 1~2인 가구도 쉽게 참여한다.</p></div>
-    <div><span class="n">04</span><b>개인정보 지키기</b><p>구매 기록은 가입 때 동의한 범위 안에서만 쓰고, 원하면 언제든지 가입 철회와 개인정보 삭제를 요구할 수 있다.</p></div>
+    <div><span class="n">01</span><b>MEAT THE MOMENT, SHARE THE MOMENT</b><p>카드를 채운 고객은 20% 할인 대신 지역 소외 가구에 기념일 고기를 기부할 수 있습니다.</p></div>
+    <div><span class="n">02</span><b>음식물 낭비 줄이기</b><p>기념일 고기를 미리 예약받아 필요한 양만 준비하고, 남아서 버리는 고기를 줄입니다.</p></div>
+    <div><span class="n">03</span><b>누구나 참여하는 가족 식사</b><p>기념일 사이에는 평일 집밥 레시피와 소포장 고기를 추천해, 1~2인 가구도 쉽게 참여할 수 있습니다.</p></div>
+    <div><span class="n">04</span><b>개인정보 지키기</b><p>구매 기록은 가입할 때 동의한 범위 안에서만 씁니다. 고객은 언제든 탈퇴하고 개인정보 삭제를 요청할 수 있습니다.</p></div>
   </div>
 </div></section>
 
 <section class="sec" id="proposal"><div class="in">
-  <div class="st rv"><span class="script">Proposal</span><h2>제안 내용</h2><p>다음 기념일부터 매장에서 캠페인을 시작해보세요!</p></div>
+  <div class="st rv"><span class="script">Proposal</span><h2>제안 내용</h2><p>다음 기념일부터 바로 시작할 수 있습니다</p></div>
   <div class="pkg">
-    <div class="rv"><span class="n">01</span><b>스탬프 규칙 설계</b><p>기념일별 테마 고기 품목, 적립 조건, 보상 운영안</p></div>
-    <div class="rv"><span class="n">02</span><b>고객용 앱</b><p>스탬프 · 사전 예약 · 쿠폰함 · 알림 화면 일체</p></div>
-    <div class="rv"><span class="n">03</span><b>2월 재구매 전략</b><p>슈퍼볼·밸런타인 세트 상품과 레시피 콘텐츠</p></div>
-    <div class="rv"><span class="n">04</span><b>성과 리포트</b><p>기념일마다 연결률·쿠폰 사용률 보고, 1년 정산</p></div>
+    <div class="rv"><span class="n">01</span><b>스탬프 규칙 설계</b><p>기념일별 테마 고기, 적립 조건, 보상 방식을 정합니다.</p></div>
+    <div class="rv"><span class="n">02</span><b>고객용 앱</b><p>스탬프, 사전 예약, 쿠폰함, 알림 화면을 모두 만들어 드립니다.</p></div>
+    <div class="rv"><span class="n">03</span><b>2월 재구매 전략</b><p>고기가 적게 팔리는 2월에 슈퍼볼·밸런타인 세트와 레시피를 준비합니다.</p></div>
+    <div class="rv"><span class="n">04</span><b>성과 리포트</b><p>기념일마다 연결률과 쿠폰 사용률을 보고하고, 1년 뒤 정산합니다.</p></div>
   </div>
-  <div class="cta2 rv"><a href="#summary">핵심 숫자 다시 보기 →</a><a class="g" href="app.html">고객 앱 데모</a><a class="g" href="customer.html">고객용 웹사이트 데모</a></div>
+  <div class="cta2 rv"><a href="#summary">달성 가능한 성과 다시 보기 →</a><a class="g" href="app.html">고객 앱 데모</a><a class="g" href="customer.html">고객용 웹사이트 데모</a></div>
 </div></section>
 
 <footer class="ft"><div class="in">
@@ -732,11 +744,11 @@ p{margin:0}
   go(0);
   /* 기념일 고기 */
   var M=[
-   {img:'img/hero.jpg',mo:'NOVEMBER',sc:'Thanksgiving',t:'추수감사절 · 칠면조',d:'1년 카드가 시작되는 기념일. 첫 구매 고객에게 스탬프 2칸을 한 번에 채워 발급합니다.',c:['판매 배수 7.7배','첫 구매 +2칸'],n:'추수감사절'},
-   {img:'img/h_ham.jpg',mo:'DECEMBER',sc:'Christmas',t:'성탄절 · 햄',d:'성탄절 WEEK에 햄을 구매하면 스탬프 1칸과 고기 5% 쿠폰(3주)이 발급됩니다.',c:['판매 배수 4.3배','스탬프 +1'],n:'성탄절'},
-   {img:'img/h_steak.jpg',mo:'FEBRUARY',sc:'Game & Love',t:'슈퍼볼·밸런타인 · 윙·립·소고기',d:'고기 구매가 적은 구간. 세트 상품과 레시피로 기념일에 고기를 사러 올 계기를 만듭니다.',c:['판매 배수 1.1배','2월 재구매 전략'],n:'슈퍼볼·밸런타인'},
-   {img:'img/easter.jpg',mo:'APRIL',sc:'Easter',t:'부활절 · 햄',d:'판매 배수가 가장 큰 기념일. 스탬프 1칸과 고기 5% 쿠폰이 발급됩니다.',c:['판매 배수 10.2배','스탬프 +1'],n:'부활절'},
-   {img:'img/h_bbq.jpg',mo:'JULY',sc:'Summer Grill',t:'독립기념일 · 립·소시지·핫도그',d:'여름 바비큐 시즌. 카드는 다음 추수감사절이 지나면 소멸됩니다.',c:['판매 배수 1.5배','스탬프 +1'],n:'독립기념일'}];
+   {img:'img/hero.jpg',mo:'NOVEMBER',sc:'Thanksgiving',t:'추수감사절 · 칠면조',d:'1년 카드가 시작되는 기념일입니다. 첫 구매 고객에게는 스탬프 2칸을 한 번에 찍어 드립니다.',c:['판매 배수 7.7배','첫 구매 +2칸'],n:'추수감사절'},
+   {img:'img/h_ham.jpg',mo:'DECEMBER',sc:'Christmas',t:'성탄절 · 햄',d:'성탄절 WEEK에 햄을 사면 스탬프 1칸과 3주 동안 쓰는 고기 5% 쿠폰을 드립니다.',c:['판매 배수 4.3배','스탬프 +1'],n:'성탄절'},
+   {img:'img/h_steak.jpg',mo:'FEBRUARY',sc:'Game & Love',t:'슈퍼볼·밸런타인 · 윙·립·소고기',d:'고기가 가장 적게 팔리는 기념일입니다. 세트 상품과 레시피로 고기를 사러 올 이유를 만듭니다.',c:['판매 배수 1.1배','2월 재구매 전략'],n:'슈퍼볼·밸런타인'},
+   {img:'img/easter.jpg',mo:'APRIL',sc:'Easter',t:'부활절 · 햄',d:'평소보다 가장 많이 팔리는 기념일입니다. 스탬프 1칸과 고기 5% 쿠폰을 드립니다.',c:['판매 배수 10.2배','스탬프 +1'],n:'부활절'},
+   {img:'img/h_bbq.jpg',mo:'JULY',sc:'Summer Grill',t:'독립기념일 · 립·소시지·핫도그',d:'여름 바비큐 철의 기념일입니다. 카드는 다음 추수감사절이 지나면 끝납니다.',c:['판매 배수 1.5배','스탬프 +1'],n:'독립기념일'}];
   var th=document.getElementById('thumbs');
   M.forEach(function(o,i){var b=document.createElement('button');b.innerHTML='<img src="'+o.img+'" alt=""><span>'+o.n+'</span>';b.onclick=function(){show(i)};th.appendChild(b)});
   function show(i){var o=M[i];document.getElementById('fImg').src=o.img;fMo.textContent=o.mo;fSc.textContent=o.sc;fT.textContent=o.t;fD.textContent=o.d;

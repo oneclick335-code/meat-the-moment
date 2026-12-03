@@ -429,6 +429,28 @@ html.appmode .am-fab i{font-style:normal;background:#E8492B;border-radius:999px;
   html.appmode .ph-tabs{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
   html.appmode .am-fab{bottom:calc(76px + env(safe-area-inset-bottom))}
 }
+
+/* app mode v2: hide 1-year timeline, guide next action */
+html.appmode .dm>.am-now+.dm-card{display:none}
+html.appmode .dm .dm-step{display:none}
+.am-now{display:none}
+html.appmode .am-now{display:block;padding:2px 6px 12px}
+html.appmode .am-now small{display:block;font-size:12.5px;color:#8B95A1}
+html.appmode .am-now b{font-size:20px;letter-spacing:-.02em;color:#191F28}
+@keyframes amPulse{0%{box-shadow:0 0 0 0 rgba(232,73,43,.55)}70%{box-shadow:0 0 0 12px rgba(232,73,43,0)}100%{box-shadow:0 0 0 0 rgba(232,73,43,0)}}
+@keyframes amNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+@keyframes amBob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-6px)}}
+html.appmode .am-fab{animation:amBob 1.6s ease-in-out infinite}
+html.appmode .am-fab::after{content:"";position:absolute;inset:0;border-radius:999px;animation:amPulse 1.8s infinite}
+html.appmode .am-fab.hide{animation:none}
+html.appmode .ph .row-card:not(.col){box-shadow:0 0 0 2px #E8492B;animation:amPulse 2s infinite}
+html.appmode .ph .rc-chev{animation:amNudge 1.1s ease-in-out infinite;color:#E8492B}
+html.appmode .ph .pre-btn:not(.done){animation:amPulse 1.6s infinite}
+html.appmode .ph [data-cp]{animation:amPulse 2.2s infinite;border-radius:16px}
+html.appmode .ph .row-card:not(.col){cursor:pointer}
+html.appmode .dm .act.primary:not([disabled]){position:relative;animation:amPulse 1.6s infinite}
+html.appmode .dm .act.primary:not([disabled])::after{content:"추천";position:absolute;top:-9px;left:14px;background:#E8492B;color:#fff;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px}
+html.appmode #dmNext.am-hot{animation:amPulse 1.4s infinite}
 </style>
 
 <header>
@@ -1546,7 +1568,11 @@ buildCharts();
   function open(o){dm.classList.toggle("open",o);dim.classList.toggle("on",o);if(!o)upd();}
   fab.onclick=function(){open(true)}; dim.onclick=function(){open(false)};
   dm.addEventListener("click",function(e){ if(e.target.closest("button.act:not([disabled]),#dmNext,#dmReset")) setTimeout(function(){open(false)},180); });
-  window.scrollTo(0,0); setTimeout(upd,400);var sh=document.getElementById("phSheet");if(sh)new MutationObserver(function(){fab.classList.toggle("hide",!!sh.children.length)}).observe(sh,{childList:true});
+  window.scrollTo(0,0); setTimeout(upd,400);var now=document.createElement("div");now.className="am-now";dm.insertBefore(now,dm.firstChild);
+  function hot(){var acts=document.querySelectorAll("#dmActs button.act:not([disabled])");var n=document.getElementById("dmNext");if(n)n.classList.toggle("am-hot",!acts.length&&!n.disabled);var k=document.getElementById("dmK"),t=document.getElementById("dmT");now.innerHTML="<small>"+(k?k.textContent:"")+"</small><b>"+(t?t.textContent:"")+"</b>";}
+  new MutationObserver(hot).observe(document.getElementById("dmActs"),{childList:true,subtree:true,attributes:true});hot();
+  document.getElementById("phBody").addEventListener("click",function(e){if(e.target.closest(".row-card:not(.col)"))open(true)});
+  var sh=document.getElementById("phSheet");if(sh)new MutationObserver(function(){fab.classList.toggle("hide",!!sh.children.length)}).observe(sh,{childList:true});
   var d=document.querySelector(".dm-more"); if(d) d.style.display="none";
 })();
 </script>
