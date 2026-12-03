@@ -314,6 +314,17 @@ p{margin:0}
 .script,.ruled{letter-spacing:.08em}
 .logo b{color:#fff!important}
 .logo b{filter:url(#mtmRough)}
+/* top banner nav */
+.hd{height:84px}.hd.solid{height:72px}
+.hd .in{grid-template-columns:auto 1fr;gap:40px;max-width:1360px}
+.hd .logo{justify-self:start}
+.hd .burger{display:none}
+.hd-r{gap:34px}
+.hd-r a.tn{position:relative;font-family:'EN','Pretendard',sans-serif;font-weight:700;font-size:19px;letter-spacing:.06em;color:#fff;padding:24px 0 22px;opacity:1}
+.hd-r a.tn::after{content:"";position:absolute;left:-4px;right:-4px;bottom:12px;height:3px;background:#D8262B;transform:scaleX(0);transition:transform .3s}
+.hd-r a.tn:hover::after,.hd-r a.tn.on::after{transform:scaleX(1)}
+@media (max-width:1180px){.hd-r a.tn{font-size:16px}.hd-r{gap:22px}}
+@media (max-width:1000px){.hd{height:64px}.hd.solid{height:60px}.hd .in{grid-template-columns:44px 1fr 44px;gap:8px}.hd .burger{display:block}.hd .logo{justify-self:center}.hd-r{display:none}}
 </style>
 </head>
 <body>
@@ -323,7 +334,7 @@ p{margin:0}
 <header class="hd" id="hd"><div class="in">
   <button class="burger" id="burger" aria-label="전체 메뉴 열기"><span></span><span></span><span></span></button>
   <a class="logo" href="#top" aria-label="MEAT THE MOMENT 홈"><b>MEAT THE MOMENT</b><small>HOLIDAY MEAT REWARDS</small></a>
-  <div class="hd-r"><a class="l" href="#benefit">혜택</a><a class="l" href="#holiday">기념일 고기</a><a class="pill" href="app.html">앱 체험</a></div>
+  <nav class="hd-r" aria-label="섹션 메뉴"><a class="tn" href="#benefit">BENEFIT</a><a class="tn" href="#holiday">HOLIDAY MENU</a><a class="tn" href="#stamp">STAMP CARD</a><a class="tn" href="#app">APP</a><a class="tn" href="#share">SHARE</a></nav>
 </div></header>
 
 <nav class="menu" id="menu" aria-label="전체 메뉴">
@@ -480,5 +491,8 @@ p{margin:0}
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(!pop.hidden)close();m.classList.remove('open')}});
 })();
 </script>
+<script>(function(){var ls=[].slice.call(document.querySelectorAll('.hd-r a.tn'));if(!ls.length||!('IntersectionObserver' in window))return;var m={};ls.forEach(function(a){m[a.getAttribute('href').slice(1)]=a});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){ls.forEach(function(a){a.classList.remove('on')});var a=m[e.target.id];if(a)a.classList.add('on')}})},{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section[id]').forEach(function(s){io.observe(s)})})();</script>
 </body>
 </html>
