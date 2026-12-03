@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MEAT THE MOMENT</title>
+<title>MEAT THE MOMENT · 캠페인 제안서</title>
 <style>
 @font-face{font-family:"Pretendard";font-weight:400;font-display:swap;src:url(fonts/Pretendard-Regular.woff2) format("woff2")}
 @font-face{font-family:"Pretendard";font-weight:600;font-display:swap;src:url(fonts/Pretendard-SemiBold.woff2) format("woff2")}
@@ -248,69 +248,232 @@ p{margin:0}
   .pop-top{height:250px}.pop-top .cond{font-size:50px}.pop-top .script{font-size:44px}
   .pop-bot .big{font-size:34px}.pop-bot .phone{width:140px}
 }
+/* ===== v5: B2B 제안서 ===== */
+.badge-top{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.06em;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:6px 14px;margin-bottom:18px;background:rgba(0,0,0,.25)}
+.dark2{background:var(--bg2)}
+.light{background:var(--cream);color:#1E1510}
+.light .st p{color:#7A6A5C}
+.note{font-size:12.5px;color:#8D7F72;margin-top:28px;line-height:1.7}
+.light .note{color:#8F7E6F}
+/* KPI */
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.k{border:1px solid var(--line);border-radius:6px;padding:30px 26px;background:rgba(255,255,255,.03)}
+.k .l{font-size:14.5px;color:var(--mute);font-weight:600}
+.k .v{display:block;font-family:var(--cond);font-size:80px;line-height:1;margin:14px 0 8px;color:#fff}
+.k .d{font-size:14px;color:#CDBEB0}
+.k.hl{background:var(--red);border-color:var(--red)}.k.hl .l,.k.hl .d{color:#FFE0D6}
+.one{margin-top:36px;text-align:center;font-size:20px;font-weight:700;line-height:1.6;color:#F1E6DA}
+.one em{font-style:normal;color:var(--gold)}
+/* 기회 */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid #E3D7C8;border-bottom:1px solid #E3D7C8}
+.stat{padding:40px 32px;border-left:1px solid #E3D7C8}
+.stat:first-child{border-left:0}
+.stat .v{font-family:var(--cond);font-size:96px;line-height:1;color:var(--red)}
+.stat p{font-size:16.5px;margin-top:10px;color:#4A3A2E}
+.stat b{color:#1E1510}
+.eq{display:grid;grid-template-columns:1fr auto 1fr auto 1.1fr;align-items:center;gap:18px;margin-top:56px}
+.eq .bx{background:#fff;border-radius:6px;padding:28px 24px;text-align:center}
+.eq .bx span{display:block;font-size:14.5px;color:#7A6A5C;font-weight:600}
+.eq .bx b{display:block;font-family:var(--cond);font-size:64px;line-height:1;margin-top:10px;color:#1E1510}
+.eq .bx.res{background:#1E1510;color:#fff}.eq .bx.res span{color:#CDBEB0}.eq .bx.res b{color:var(--gold)}
+.eq .op{font-family:var(--cond);font-size:48px;color:#B5A493}
+.callout{margin-top:28px;text-align:center;font-size:18px;font-weight:700;color:var(--red)}
+/* 판매 배수 */
+.why-g{display:grid;grid-template-columns:1.4fr 1fr;gap:64px;align-items:center}
+.bars{display:flex;flex-direction:column;gap:18px}
+.br{display:grid;grid-template-columns:200px 1fr;align-items:center;gap:18px}
+.br .lb{font-size:15.5px;font-weight:600;color:#E9DCCF}
+.br .tr{height:40px;position:relative}
+.br .tr i{position:absolute;left:0;top:0;bottom:0;width:calc(var(--v)*84%);background:linear-gradient(90deg,#B8401F,var(--red));border-radius:3px;transform-origin:left;transform:scaleX(0);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.rv.on .br .tr i{transform:scaleX(1)}
+.br .tr b{position:absolute;top:50%;transform:translateY(-50%);left:calc(var(--v)*84% + 14px);font-family:var(--cond);font-size:34px;font-weight:400;color:#fff}
+.br.w .tr i{background:#5A4A3E}.br.w .tr b{color:#B8A898}
+.why-side{display:flex;flex-direction:column;gap:18px}
+.ws{border-left:3px solid var(--red);padding:6px 0 6px 22px}
+.ws b{display:block;font-family:var(--cond);font-size:58px;line-height:1;color:var(--gold)}
+.ws p{color:#D3C4B6;font-size:15.5px;margin-top:6px}
+/* 해결 장치 표 */
+.ps{margin-top:72px;display:flex;flex-direction:column;gap:10px}
+.ps-h,.ps-r{display:grid;grid-template-columns:1.2fr 40px 1fr 1fr;gap:14px;align-items:stretch}
+.ps-h span{font-size:13px;font-weight:700;letter-spacing:.08em;color:#8F7E6F;padding:0 4px}
+.ps-r>div{background:#fff;border-radius:6px;padding:18px 20px;font-size:15px;line-height:1.55}
+.ps-r .s{background:#1E1510;color:#fff;font-weight:700}
+.ps-r .e{background:#FBE9DF;color:#8E2F1D;font-weight:600}
+.ps-r .ar{background:none;display:grid;place-items:center;color:var(--red);font-size:22px;padding:0}
+/* 매출 구조 */
+.lanes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.lane{border:1px solid var(--line);border-radius:6px;padding:30px 28px;background:rgba(255,255,255,.03);display:flex;flex-direction:column;gap:14px}
+.lane .tg{font-size:13px;font-weight:700;color:var(--gold);letter-spacing:.04em}
+.lane h3{font-size:22px;font-weight:800}
+.lane .ft2{font-size:15px;color:#CDBEB0;line-height:1.9}
+.lane .ft2 b{color:#fff;font-size:17px}
+.lane .pl{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline}
+.lane .pl span{font-size:13.5px;color:var(--mute)}
+.lane .pl b{font-family:var(--cond);font-size:50px;font-weight:400;color:#fff;line-height:1}
+.lane.nx{background:#2E2119}
+.sum{margin-top:18px;background:var(--red);border-radius:6px;padding:26px 30px;display:flex;justify-content:space-between;align-items:center}
+.sum span{font-size:17px;font-weight:700}
+.sum b{font-family:var(--cond);font-size:64px;font-weight:400;line-height:1}
+/* 비용과 수익 */
+.roi{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.led{background:#fff;border-radius:6px;padding:30px}
+.led h3{font-size:18px;font-weight:800;margin-bottom:12px}
+.led .li{display:flex;justify-content:space-between;gap:18px;padding:14px 0;border-bottom:1px dashed #E3D7C8;font-size:16px}
+.led .li small{display:block;font-size:13px;color:#8F7E6F;margin-top:3px}
+.led .li b{font-size:18px;white-space:nowrap}
+.led .tot{display:flex;justify-content:space-between;padding-top:16px;font-weight:800;font-size:18px}
+.led .tot b{font-family:var(--cond);font-size:44px;font-weight:400;color:var(--red);line-height:1}
+.ratio{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+.ratio>div{border-radius:6px;padding:28px;background:#fff}
+.ratio .l{font-size:14.5px;color:#7A6A5C;font-weight:600}
+.ratio .v{display:block;font-family:var(--cond);font-size:72px;line-height:1;margin-top:10px;color:#1E1510}
+.ratio .hl{background:#1E1510;color:#fff}.ratio .hl .l{color:#CDBEB0}.ratio .hl .v{color:var(--gold)}
+.ratio .net{background:var(--red)}.ratio .net .l{color:#FFE0D6}.ratio .net .v{color:#fff}
+.ratio .v.sm{font-family:var(--sans);font-size:24px;font-weight:800;line-height:1.35;margin-top:14px}
+/* 시뮬레이션 */
+.sim{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
+.hist{border:1px solid var(--line);border-radius:6px;padding:30px 30px 20px}
+.hist h4{font-size:16px;font-weight:700;margin-bottom:24px;color:#E9DCCF}
+.hc{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;height:260px;align-items:end}
+.hc div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.hc b{font-family:var(--cond);font-size:34px;font-weight:400;margin-bottom:6px}
+.hc i{width:100%;border-radius:3px 3px 0 0;background:#5A4A3E}
+.hc .a i{background:#8A6A4A}.hc .c i,.hc .d i{background:var(--red)}
+.hc .z b{color:var(--red)}
+.hx{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;text-align:center;font-size:14px;color:var(--mute);margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+.facts{display:flex;flex-direction:column;gap:16px}
+.fc{border-left:3px solid var(--gold);padding:4px 0 4px 22px}
+.fc b{display:block;font-size:24px;font-weight:800;color:#fff}
+.fc p{color:#CDBEB0;font-size:15.5px;margin-top:6px}
+/* 제안 패키지 */
+.pkg{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.pkg div{border:1px solid var(--line);border-radius:6px;padding:30px 26px;background:rgba(255,255,255,.03)}
+.pkg .n{font-family:var(--cond);font-size:40px;color:var(--red);line-height:1}
+.pkg b{display:block;font-size:19px;margin:12px 0 8px}
+.pkg p{font-size:14.5px;color:#CDBEB0}
+.cta2{text-align:center;margin-top:56px}
+.cta2 a{display:inline-flex;align-items:center;gap:10px;height:58px;padding:0 34px;border-radius:999px;background:var(--red);font-weight:700;font-size:17px}
+.cta2 a:hover{background:#fff;color:var(--bg)}
+.cta2 a.g{background:transparent;border:1px solid rgba(255,255,255,.4);margin-left:10px}
+/* 사회적 책임 */
+.csr{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:48px;text-align:left}
+.csr div{background:rgba(14,10,7,.55);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:6px;padding:24px 22px}
+.csr .n{font-family:var(--cond);font-size:32px;color:var(--gold);line-height:1}
+.csr b{display:block;font-size:17px;margin:10px 0 6px;line-height:1.35}
+.csr p{font-size:14px;color:#D3C4B6;margin:0;line-height:1.6}
+/* 팝업 B2B */
+.pop-bot .kp{display:flex;gap:18px;margin-top:6px}
+.pop-bot .kp div span{display:block;font-size:12px;color:#7A5A44;font-weight:700}
+.pop-bot .kp div b{display:block;font-family:var(--cond);font-size:44px;line-height:1;color:var(--red);font-weight:400}
+.pop-bot .kp div:last-child b{color:#1E1510}
+@media (max-width:860px){
+  .k .v{font-size:60px}.kpi{grid-template-columns:1fr 1fr;gap:10px}.k{padding:20px 16px}.k .d{font-size:12.5px}
+  .one{font-size:16px}
+  .stats{grid-template-columns:1fr}.stat{border-left:0;border-top:1px solid #E3D7C8;padding:26px 4px}.stat:first-child{border-top:0}.stat .v{font-size:72px}
+  .eq{grid-template-columns:1fr;gap:8px}.eq .op{text-align:center;font-size:36px;line-height:1}
+  .why-g,.sim{grid-template-columns:1fr;gap:40px}
+  .br{grid-template-columns:1fr;gap:6px}.br .tr{height:30px}.br .tr b{font-size:26px}
+  .ps-h{display:none}.ps-r{grid-template-columns:1fr;gap:6px}.ps-r .ar{display:none}.ps{gap:22px}
+  .lanes,.roi,.ratio,.pkg,.csr{grid-template-columns:1fr}
+  .sum{flex-direction:column;align-items:flex-start;gap:6px}.sum b{font-size:52px}
+  .hc{height:200px;gap:8px}.hx{gap:8px}
+  .cta2 a{height:52px;padding:0 24px;font-size:15px}.cta2 a.g{margin:10px 0 0}
+  .pop-bot .kp div b{font-size:36px}
+}
+
 </style>
 </head>
 <body>
-
 <header class="hd" id="hd"><div class="in">
   <button class="burger" id="burger" aria-label="전체 메뉴 열기"><span></span><span></span><span></span></button>
-  <a class="logo" href="#top" aria-label="MEAT THE MOMENT 홈"><b>MEAT THE MOMENT</b><small>HOLIDAY MEAT REWARDS</small></a>
-  <div class="hd-r"><a class="l" href="#benefit">혜택</a><a class="l" href="#holiday">기념일 고기</a><a class="pill" href="app.html">앱 체험</a></div>
+  <a class="logo" href="#top" aria-label="MEAT THE MOMENT 처음으로"><b>MEAT THE MOMENT</b><small>CAMPAIGN PROPOSAL</small></a>
+  <div class="hd-r"><a class="l" href="#summary">핵심 요약</a><a class="l" href="#roi">비용과 수익</a><a class="pill" href="#proposal">제안 보기</a></div>
 </div></header>
 
 <nav class="menu" id="menu" aria-label="전체 메뉴">
   <button class="x" id="menuX" aria-label="메뉴 닫기">×</button>
   <ul>
-    <li><a href="#benefit">BENEFIT<small>멤버십 혜택</small></a></li>
-    <li><a href="#holiday">HOLIDAY MENU<small>기념일 고기</small></a></li>
-    <li><a href="#stamp">STAMP CARD<small>스탬프 적립 방법</small></a></li>
-    <li><a href="#app">APP<small>앱 · 쿠폰함</small></a></li>
-    <li><a href="#share">SHARE<small>함께하는 기념일</small></a></li>
+    <li><a href="#summary">SUMMARY<small>핵심 요약</small></a></li>
+    <li><a href="#opportunity">OPPORTUNITY<small>기회 · 놓치고 있는 매출</small></a></li>
+    <li><a href="#solution">SOLUTION<small>왜 기념일인가 · 캠페인 설계</small></a></li>
+    <li><a href="#revenue">REVENUE<small>매출 구조 · 비용과 수익 · 시뮬레이션</small></a></li>
+    <li><a href="#app">APP DEMO<small>고객이 보게 될 화면</small></a></li>
+    <li><a href="#proposal">PROPOSAL<small>사회적 책임 · 제안</small></a></li>
   </ul>
 </nav>
 
-<section class="hero" id="top" aria-roledescription="carousel" aria-label="기념일 하이라이트">
+<section class="hero" id="top" aria-roledescription="carousel" aria-label="제안 하이라이트">
   <div class="slide on"><img class="bg" src="img/hero.jpg" alt="">
-    <div class="cap"><span class="script">Thanksgiving</span><br><span class="ruled">STAMP CARD START</span>
-      <p>칠면조 한 번에 스탬프 2칸.<br>올해 추수감사절이 내년 추수감사절로 이어집니다.</p>
-      <a class="go" href="#stamp">스탬프 카드 보기 →</a></div></div>
+    <div class="cap"><span class="badge-top">미국 중대형 슈퍼마켓 정육 담당 부서 대상</span><br><span class="script">Meat the Moment</span><br><span class="ruled">CAMPAIGN PROPOSAL</span>
+      <p>광고비 없이 기념일 고기 매출 +15%, 평소 고기 매출 +10%.<br>기념일 6번을 한 장의 스탬프 카드로 묶는 캠페인을 제안합니다.</p>
+      <a class="go" href="#summary">핵심 요약 보기 →</a></div></div>
   <div class="slide"><img class="bg" src="img/h_ham.jpg" alt="">
-    <div class="cap"><span class="script">Merry Christmas</span><br><span class="ruled">HOLIDAY HAM</span>
-      <p>성탄절 햄으로 도장 한 칸 더.<br>도장마다 고기 5% 쿠폰도 함께 드려요.</p>
-      <a class="go" href="#holiday">기념일 고기 보기 →</a></div></div>
+    <div class="cap"><span class="script">The Missed Sale</span><br><span class="ruled">ABOUT $6,300 A YEAR</span>
+      <p>기념일에 매장에 왔지만 테마 고기를 구매하지 않은 426가구.<br>계산대 앞까지 온 고객이라 광고비 없이도 되찾을 수 있는 매출입니다.</p>
+      <a class="go" href="#opportunity">기회 보기 →</a></div></div>
   <div class="slide"><img class="bg" src="img/h_steak.jpg" alt="">
-    <div class="cap"><span class="script">Game &amp; Love</span><br><span class="ruled">SUPER BOWL · VALENTINE</span>
-      <p>2월엔 윙·립, 또는 스테이크로 도장 적립.<br>4칸 모으면 다음 기념일 고기 20% 할인.</p>
-      <a class="go" href="#benefit">혜택 보기 →</a></div></div>
+    <div class="cap"><span class="script">Why Holidays</span><br><span class="ruled">UP TO 10.2X</span>
+      <p>기념일 WEEK엔 테마 고기가 평소보다 최대 10배 팔립니다.<br>한 번의 구매로 끝나지 않고 기념일마다 다시 오게 만듭니다.</p>
+      <a class="go" href="#solution">캠페인 설계 보기 →</a></div></div>
   <div class="slide"><img class="bg" src="img/h_bbq.jpg" alt="">
-    <div class="cap"><span class="script">Summer Grill</span><br><span class="ruled">INDEPENDENCE DAY</span>
-      <p>립·소시지·핫도그로 여름 도장까지.<br>카드는 다음 추수감사절까지 이어져요.</p>
-      <a class="go" href="#app">앱 둘러보기 →</a></div></div>
+    <div class="cap"><span class="script">Return</span><br><span class="ruled">+$3,018 AFTER COST</span>
+      <p>비용을 가장 크게 잡아도 비용 1달러당 증분 매출 $2.3.<br>비용은 고객이 쿠폰을 쓸 때만 발생합니다.</p>
+      <a class="go" href="#roi">비용과 수익 보기 →</a></div></div>
   <div class="arrows"><button class="pv" aria-label="이전">‹</button><button class="nx" aria-label="다음">›</button></div>
   <div class="dots"></div>
 </section>
 
-<section class="sec bene" id="benefit"><div class="in">
-  <div class="st rv"><span class="script">Moment</span><h2>BENEFIT</h2><p>기념일마다 쌓이는 MEAT THE MOMENT 멤버십 혜택</p></div>
-  <div class="bn-g">
-    <a class="bn rv" href="#stamp"><img src="img/hero.jpg" alt="" style="object-position:72% 50%"><span class="big">+2</span><h3>첫 구매 스탬프 2칸</h3><p>처음 산 기념일엔 보너스 도장까지</p></a>
-    <a class="bn rv" href="#stamp"><img src="img/counter.jpg" alt=""><span class="big">5<small>%</small></span><h3>도장마다 고기 쿠폰</h3><p>3주 안에 평소 장보기에 사용</p></a>
-    <a class="bn rv" href="#stamp"><img src="img/steak.jpg" alt=""><span class="big">20<small>%</small></span><h3>4칸 완성 보상</h3><p>다음 기념일 테마 고기 할인</p></a>
-    <a class="bn rv" href="#share"><img src="img/family.jpg" alt=""><span class="big">♥</span><h3>SHARE THE MOMENT</h3><p>할인 대신 이웃에게 기념일 고기를</p></a>
+<section class="sec" id="summary"><div class="in">
+  <div class="st rv"><span class="script">Summary</span><h2>KEY NUMBERS</h2><p>분석 데이터(약 2,500가구, 1년치 영수증) 기준</p></div>
+  <div class="kpi">
+    <div class="k hl rv"><span class="l">기념일 테마 고기 매출</span><span class="v">+15%</span><span class="d">$9,308 → $10,700</span></div>
+    <div class="k rv"><span class="l">평소 고기 매출 (가구당)</span><span class="v">+10%</span><span class="d">$190 → $209</span></div>
+    <div class="k rv"><span class="l">비용을 빼고 남는 매출</span><span class="v">+$3,018</span><span class="d">비용을 가장 크게 잡아도</span></div>
+    <div class="k rv"><span class="l">추가 광고비</span><span class="v">$0</span><span class="d">이미 매장에 오는 고객이 대상</span></div>
   </div>
+  <p class="one rv">기념일 6번을 한 장의 스탬프 카드로 묶어서, 한 번 테마 고기를 구매한 고객이<br><em>다음 기념일과 그 사이 평소 장보기에서도</em> 고기를 다시 구매하게 만듭니다.</p>
+  <div class="cta2 rv" style="margin-top:36px"><a href="#roi">계산 근거 보기 →</a></div>
 </div></section>
 
-<section class="sec menuSec" id="holiday"><div class="in">
-  <div class="st rv"><span class="script">Holiday</span><h2>MENU</h2><p>1년 여섯 번의 기념일, 그날의 고기</p></div>
-  <div class="feat rv">
-    <div class="ph"><img id="fImg" src="img/hero.jpg" alt=""></div>
-    <div class="tx"><span class="mo" id="fMo">NOVEMBER</span><span class="script" id="fSc">Thanksgiving</span><h3 id="fT">홀 로스트 칠면조</h3><p id="fD">1년 스탬프 카드가 시작되는 날. 첫 구매엔 보너스 도장까지 2칸이 한 번에 채워져요.</p><div class="chips" id="fC"><span class="r">스탬프 +2</span><span>사전 예약</span></div></div>
+<section class="sec light" id="opportunity"><div class="in">
+  <div class="st rv"><span class="script">Opportunity</span><h2>THE GAP</h2><p>매장엔 계속 오는데, 기념일 테마 고기는 4가구 중 3가구나 구매하지 않았습니다</p></div>
+  <div class="stats rv">
+    <div class="stat"><span class="v">77%</span><p>추수감사절에 칠면조를 구매한 204가구 중 <b>이듬해엔 칠면조를 구매하지 않은</b> 가구</p></div>
+    <div class="stat"><span class="v">100%</span><p>그 가구 <b>모두 이듬해에도</b> 이 매장에서 장을 봤습니다</p></div>
+    <div class="stat"><span class="v">78%</span><p>그중 대부분은 <b>추수감사절 WEEK에도</b> 매장에 왔습니다</p></div>
   </div>
-  <div class="thumbs rv" id="thumbs"></div>
+  <div class="eq rv">
+    <div class="bx"><span>기념일에 왔지만 테마 고기를<br>구매하지 않은 가구</span><b>426가구</b></div>
+    <span class="op">×</span>
+    <div class="bx"><span>1가구당 평균<br>테마 고기 구매액</span><b>$14.8</b></div>
+    <span class="op">=</span>
+    <div class="bx res"><span>매년 놓치는<br>테마 고기 매출</span><b>약 $6,300</b></div>
+  </div>
+  <p class="callout rv">계산대 앞까지 온 고객이라 광고비 없이도 되찾을 수 있는 매출입니다.</p>
+  <p class="note">* 1가구당 평균 = 테마 고기 구매액 $9,308 ÷ 구매 628가구. dunnhumby The Complete Journey 표본(2016.11.25~2017.11.15) 기준</p>
 </div></section>
 
-<section class="sec stamp" id="stamp"><div class="in">
-  <div class="st rv"><span class="script">How to</span><h2>STAMP CARD</h2><p>기념일 고기를 사면 도장이 쌓여요</p></div>
+<section class="sec dark2" id="solution"><div class="in">
+  <div class="st rv"><span class="script">Why Holidays</span><h2>HOLIDAY LIFT</h2><p>기념일 WEEK 테마 고기 판매 배수 (평소 = 1배)</p></div>
+  <div class="why-g">
+    <div class="bars rv" role="img" aria-label="부활절 햄 10.2배, 추수감사절 칠면조 7.7배, 성탄절 햄 4.3배, 독립기념일 1.5배, 슈퍼볼·밸런타인 1.1배">
+      <div class="br" style="--v:1"><span class="lb">부활절 햄</span><div class="tr"><i></i><b>10.2배</b></div></div>
+      <div class="br" style="--v:.7549"><span class="lb">추수감사절 칠면조</span><div class="tr"><i></i><b>7.7배</b></div></div>
+      <div class="br" style="--v:.4216"><span class="lb">성탄절 햄</span><div class="tr"><i></i><b>4.3배</b></div></div>
+      <div class="br w" style="--v:.1471"><span class="lb">독립기념일 립·소시지·핫도그</span><div class="tr"><i></i><b>1.5배</b></div></div>
+      <div class="br w" style="--v:.1078"><span class="lb">슈퍼볼·밸런타인 윙·립·소고기</span><div class="tr"><i></i><b>1.1배</b></div></div>
+    </div>
+    <div class="why-side">
+      <div class="ws rv"><b>11.93%</b><p>고기는 매출 비중이 큰데, 장보기 3번 중 2번은 고기를 구매하지 않습니다</p></div>
+      <div class="ws rv"><b>4~10배</b><p>부활절·추수감사절·성탄절엔 평소의 4~10배로 테마 고기를 구매합니다</p></div>
+      <div class="ws rv"><b>1.1배</b><p>슈퍼볼·밸런타인은 고기 구매가 적은 구간. 기념일에 고기를 사러 올 계기가 필요합니다</p></div>
+    </div>
+  </div>
+  <p class="note">데이터: dunnhumby The Complete Journey (약 2,500가구·2년치 영수증) · 분석 기간 2016.11.25~2017.11.15 · 판매 배수 = 기념일 WEEK 판매량 ÷ 앞뒤 3~5주 평균 (매장 전체 기준)</p>
+</div></section>
+
+<section class="sec light" id="design"><div class="in">
+  <div class="st rv"><span class="script">Campaign Design</span><h2>STAMP CALENDAR</h2><p>기념일과 일상 소비를 잇는 연결고리</p></div>
   <div class="sp-g">
     <div class="card rv" aria-label="스탬프 카드 예시">
       <div class="card-t"><b>MEAT THE MOMENT</b><span>2026–27 SEASON</span></div>
@@ -320,47 +483,128 @@ p{margin:0}
       <div class="card-f"><span><b>2</b> / 4칸</span><span>2칸 더 모으면 <b>20% 할인</b></span></div>
     </div>
     <ol class="steps">
-      <li class="rv"><span class="n">01</span><div><h3>기념일 고기 사면 도장 1칸</h3><p>기념일 직전 7일, 테마 고기를 사면 자동 적립. 첫 구매는 2칸.</p></div></li>
-      <li class="rv"><span class="n">02</span><div><h3>도장마다 고기 5% 쿠폰</h3><p>3주 안에 평소 장보기에서 사용하세요.</p></div></li>
-      <li class="rv"><span class="n">03</span><div><h3>4칸 완성, 20% 할인 또는 나눔</h3><p>다음 기념일 테마 고기 20% 할인, 또는 이웃에게 기념일 고기 선물.</p></div></li>
+      <li class="rv"><span class="n">01</span><div><h3>기념일 WEEK에 테마 고기 구매 → 스탬프</h3><p>기념일 직전 7일. 첫 구매엔 보너스 1칸을 더해 2칸.</p></div></li>
+      <li class="rv"><span class="n">02</span><div><h3>스탬프마다 고기 5% 쿠폰 (3주)</h3><p>다리 기간(기념일 WEEK를 뺀 평소 기간)의 고기 구매를 유도.</p></div></li>
+      <li class="rv"><span class="n">03</span><div><h3>4칸 완성 → 다음 기념일 테마 고기 20%</h3><p>또는 할인 대신 지역 소외 가구에 기념일 고기 기부. 카드는 다음 추수감사절이 지나면 소멸.</p></div></li>
     </ol>
   </div>
+  <div class="ps">
+    <div class="ps-h"><span>문제</span><span></span><span>해결 장치</span><span>기대 효과</span></div>
+    <div class="ps-r rv"><div>한 기념일에 테마 고기를 구매한 고객 대부분은 다음 기념일에 구매하지 않는다</div><div class="ar">→</div><div class="s">기념일 6번을 한 장의 스탬프 카드로 연결</div><div class="e">다음 기념일에 우리 매장에서 고기를 구매할 이유가 생긴다</div></div>
+    <div class="ps-r rv"><div>빈 카드로 시작하면 완성이 멀게 느껴져, 첫 구매 뒤 다음 기념일로 이어지지 않는다</div><div class="ar">→</div><div class="s">첫 구매 때 스탬프 2칸을 미리 채워 발급</div><div class="e">미리 채운 카드의 완성률 34%, 빈 카드는 19%</div></div>
+    <div class="ps-r rv"><div>평소 장보기 3번 중 2번은 고기 없이 끝나, 다음 기념일까지 고기 구매가 이어지지 않는다</div><div class="ar">→</div><div class="s">스탬프마다 3주 안에 쓰는 고기 5% 쿠폰</div><div class="e">기념일이 아닌 평소 장볼 때에도 고기 구매가 이어진다</div></div>
+    <div class="ps-r rv"><div>할인을 깊게 하더라도 재구매가 비례해서 늘지 않는다</div><div class="ar">→</div><div class="s">가장 큰 할인 쿠폰(20%)은 스탬프 카드를 완성한 뒤 발급</div><div class="e">캠페인 비용의 상한이 정해진다</div></div>
+  </div>
+  <p class="note">* 완성률: Nunes &amp; Drèze (2006), Journal of Consumer Research</p>
+</div></section>
+
+<section class="sec menuSec" id="holiday"><div class="in">
+  <div class="st rv"><span class="script">Theme Meat</span><h2>TARGET ITEMS</h2><p>기념일마다 스탬프가 적립되는 테마 고기</p></div>
+  <div class="feat rv">
+    <div class="ph"><img id="fImg" src="img/hero.jpg" alt=""></div>
+    <div class="tx"><span class="mo" id="fMo">NOVEMBER</span><span class="script" id="fSc">Thanksgiving</span><h3 id="fT">추수감사절 · 칠면조</h3><p id="fD"></p><div class="chips" id="fC"></div></div>
+  </div>
+  <div class="thumbs rv" id="thumbs"></div>
+</div></section>
+
+<section class="sec" id="revenue"><div class="in">
+  <div class="st rv"><span class="script">Revenue</span><h2>3 WAYS TO GROW</h2><p>한 장의 스탬프 카드가 3가지 경로의 매출을 만듭니다</p></div>
+  <div class="lanes">
+    <div class="lane rv"><span class="tg">경로 ① 기념일</span><h3>테마 고기 판매</h3><div class="ft2">구매 가구 <b>628 → 720가구</b><br>구매액 <b>$9,308 → $10,700</b></div><div class="pl"><span>1년 증분</span><b>+$1,392</b></div></div>
+    <div class="lane rv"><span class="tg">경로 ② 다리 기간</span><h3>평소 고기 판매</h3><div class="ft2">1가구당 <b>$190 → $209</b><br>카드 가입 204가구 기준</div><div class="pl"><span>1년 증분</span><b>+$3,876</b></div></div>
+    <div class="lane nx rv"><span class="tg">경로 ③ 이듬해</span><h3>다음 해 칠면조 재구매</h3><div class="ft2">테마 고기를 구매한 가구 <b>32.4%</b><br>구매하지 않은 가구 <b>18.4%</b></div><div class="pl"><span>재구매율 차이</span><b>+14.0%p</b></div></div>
+  </div>
+  <div class="sum rv"><span>경로 ①+② 1년 증분 매출</span><b>약 $5,268</b></div>
+  <p class="note">* 경로 ③은 이듬해 매출이라 1년 수익 계산에는 넣지 않았습니다. 경로 ②는 추수감사절 칠면조 고객 204가구가 카드에 가입한다고 가정했습니다.</p>
+</div></section>
+
+<section class="sec light" id="roi"><div class="in">
+  <div class="st rv"><span class="script">Cost &amp; Return</span><h2>ROI</h2><p>비용을 가장 크게 잡아도 매출이 2배 이상 남습니다</p></div>
+  <div class="roi">
+    <div class="led rv"><h3>들어오는 돈 (증분 매출)</h3>
+      <div class="li"><span>기념일 테마 고기</span><b>$1,392</b></div>
+      <div class="li"><span>다리 기간 고기</span><b>$3,876</b></div>
+      <div class="tot"><span>합계</span><b>$5,268</b></div></div>
+    <div class="led rv"><h3>나가는 돈 (캠페인 비용, 최대치)</h3>
+      <div class="li"><span>고기 5% 쿠폰<small>204가구 × $209 × 5%. 다리 기간 고기를 전부 쿠폰으로 샀다고 가정</small></span><b>$2,132</b></div>
+      <div class="li"><span>카드 완성 20% 할인<small>40가구 × $14.8 × 20%</small></span><b>$118</b></div>
+      <div class="tot"><span>합계</span><b>$2,250</b></div></div>
+  </div>
+  <div class="ratio">
+    <div class="hl rv"><span class="l">비용 1달러당 증분 매출</span><span class="v">$2.3</span></div>
+    <div class="net rv"><span class="l">증분 매출 − 캠페인 비용</span><span class="v">+$3,018</span></div>
+    <div class="rv"><span class="l">비용 발생 시점</span><span class="v sm">고객이 쿠폰을<br>쓸 때만</span></div>
+  </div>
+  <p class="note">* 5% 쿠폰은 스탬프 후 3주 안에만 쓸 수 있어 실제 비용은 이보다 작습니다. 카드 완성 40가구 = 작년 기준 완성 가능 16가구 + 목표 달성에 필요한 추가 24가구. 앱 개발·운영비는 제외한 수치입니다.</p>
+</div></section>
+
+<section class="sec dark2" id="simulation"><div class="in">
+  <div class="st rv"><span class="script">Simulation</span><h2>BACKTEST</h2><p>작년에 스탬프 카드가 있었다면?</p></div>
+  <div class="sim">
+    <figure class="hist rv" style="margin:0" role="img" aria-label="칠면조 이후 기념일 구매 횟수별 가구: 0번 136, 1번 52, 2번 12, 3번 4, 4번 0">
+      <h4>칠면조 이후 기념일 구매 횟수별 가구</h4>
+      <div class="hc"><div><b>136</b><i style="height:100%"></i></div><div class="a"><b>52</b><i style="height:38.2%"></i></div><div class="c"><b>12</b><i style="height:8.8%"></i></div><div class="d"><b>4</b><i style="height:2.9%"></i></div><div class="z"><b>0</b><i style="height:0"></i></div></div>
+      <div class="hx"><span>0번</span><span>1번</span><span>2번</span><span>3번</span><span>4번</span></div>
+    </figure>
+    <div class="facts">
+      <div class="fc rv"><b>4번 모두 구매한 가구 0곳</b><p>그래서 첫 구매에 2칸을 채워 줍니다. 이후 기념일 2번만 구매하면 스탬프 카드를 완성할 수 있습니다.</p></div>
+      <div class="fc rv"><b>16가구 (8%)</b><p>추수감사절 칠면조를 구매한 204가구 중 이후 기념일에 2번 이상 다시 온 가구. 카드가 있었다면 작년에 완성했을 가구입니다.</p></div>
+      <div class="fc rv"><b>+24가구</b><p>목표 달성에 더 필요한 가구. 기념일에 왔다 그냥 간 가구의 6%만 전환하면 됩니다.</p></div>
+    </div>
+  </div>
+  <p class="note">* dunnhumby The Complete Journey 데이터 중 칠면조 고객 204가구의 실제 영수증(2016.11.25~2017.11.15)에 스탬프 규칙을 적용해 계산한 시뮬레이션</p>
 </div></section>
 
 <section class="sec app" id="app"><div class="in">
   <div class="app-g">
     <div class="rv">
-      <span class="script">Mobile App</span>
-      <h2>도장도 쿠폰도,<br>앱 하나로</h2>
-      <p class="lead">스탬프 카드, 기념일 고기 사전 예약, 쿠폰함, 기념일 알림까지.<br>계산대에서 바코드만 보여 주세요.</p>
-      <div class="qrbox"><img src="img/qr_app.png" alt="앱 체험 QR 코드"><div><b>휴대폰으로 체험하기</b><span>QR을 찍으면 앱 화면을 직접 눌러 볼 수 있어요</span><br><a href="app.html">바로 열기 →</a></div></div>
+      <span class="script">App Demo</span>
+      <h2>고객에게는<br>이렇게 보입니다</h2>
+      <p class="lead">귀사 고객이 쓰게 될 MEAT THE MOMENT 앱. 스탬프 카드, 기념일 고기 사전 예약, 쿠폰함, 기념일 알림까지 한 화면에서 관리합니다.</p>
+      <div class="qrbox"><img src="img/qr_app.png" alt="앱 데모 QR 코드"><div><b>휴대폰으로 체험하기</b><span>QR을 찍으면 고객용 앱 화면을 직접 눌러 볼 수 있어요</span><br><a href="app.html">바로 열기 →</a></div></div>
     </div>
     <div class="phones rv" aria-hidden="true"><img class="p1" src="img/app1.png" alt=""><img class="p2" src="img/app2.png" alt=""><img class="p3" src="img/app3.png" alt=""></div>
   </div>
 </div></section>
 
-<section class="share" id="share"><img class="bg" src="img/family.jpg" alt=""><div class="in rv">
-  <span class="script">Share the Moment</span><br><span class="ruled ko">모두가 행복한 기념일</span>
-  <p>카드를 완성하면 20% 할인 대신<br>지역 소외 가구에 기념일 고기를 선물할 수 있어요.</p>
-  <div class="vals"><div><b>사전 예약으로 낭비 없이</b><span>필요한 만큼만 준비해요</span></div><div><b>1~2인 가구도 함께</b><span>작은 포장 고기 · 집밥 레시피</span></div><div><b>내 정보는 안전하게</b><span>동의한 범위에서만, 언제든 삭제</span></div></div>
+<section class="share" id="value"><img class="bg" src="img/family.jpg" alt=""><div class="in rv">
+  <span class="script">Share the Moment</span><br><span class="ruled ko">사회적 책임</span>
+  <p>나누고, 아끼고, 지키는 기념일 캠페인</p>
+  <div class="csr">
+    <div><span class="n">01</span><b>MEAT THE MOMENT, SHARE THE MOMENT</b><p>카드를 완성한 고객이 20% 할인 대신 지역 소외 가구에 기념일 고기 기부를 고를 수 있다.</p></div>
+    <div><span class="n">02</span><b>음식물 낭비 줄이기</b><p>기념일 고기를 사전 예약으로 받아 수요를 예측하고, 불필요한 음식물 낭비를 막는다.</p></div>
+    <div><span class="n">03</span><b>누구나 참여하는 가족 식사</b><p>기념일 사이엔 평일 집밥 레시피와 작은 포장 고기를 제안해 1~2인 가구도 쉽게 참여한다.</p></div>
+    <div><span class="n">04</span><b>개인정보 지키기</b><p>구매 기록은 가입 때 동의한 범위 안에서만 쓰고, 원하면 언제든지 가입 철회와 개인정보 삭제를 요구할 수 있다.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="proposal"><div class="in">
+  <div class="st rv"><span class="script">Proposal</span><h2>WHAT WE DELIVER</h2><p>다음 기념일부터 매장에서 캠페인을 시작해보세요!</p></div>
+  <div class="pkg">
+    <div class="rv"><span class="n">01</span><b>스탬프 규칙 설계</b><p>기념일별 테마 고기 품목, 적립 조건, 보상 운영안</p></div>
+    <div class="rv"><span class="n">02</span><b>고객용 앱</b><p>스탬프 · 사전 예약 · 쿠폰함 · 알림 화면 일체</p></div>
+    <div class="rv"><span class="n">03</span><b>2월 재구매 전략</b><p>슈퍼볼·밸런타인 세트 상품과 레시피 콘텐츠</p></div>
+    <div class="rv"><span class="n">04</span><b>성과 리포트</b><p>기념일마다 연결률·쿠폰 사용률 보고, 1년 정산</p></div>
+  </div>
+  <div class="cta2 rv"><a href="#summary">핵심 숫자 다시 보기 →</a><a class="g" href="app.html">고객 앱 데모</a></div>
 </div></section>
 
 <footer class="ft"><div class="in">
-  <a class="logo" href="#top"><b>MEAT THE MOMENT</b><small>HOLIDAY MEAT REWARDS</small></a>
-  <nav><a href="#benefit">혜택</a><a href="#holiday">기념일 고기</a><a href="#stamp">스탬프 카드</a><a href="#app">앱</a><a href="#share">함께하는 기념일</a></nav>
-  <p>TEAM 칠면조 · 조은찬 · 최서연 | 고객관계마케팅 (담당교수 윤호정)<br>수업 과제용 예시 사이트이며 실제 서비스가 아닙니다 · 사진은 AI로 만든 예시입니다</p>
+  <a class="logo" href="#top"><b>MEAT THE MOMENT</b><small>CAMPAIGN PROPOSAL</small></a>
+  <nav><a href="#summary">핵심 요약</a><a href="#opportunity">기회</a><a href="#solution">왜 기념일인가</a><a href="#design">캠페인 설계</a><a href="#revenue">매출 구조</a><a href="#roi">비용과 수익</a><a href="#simulation">시뮬레이션</a><a href="#app">앱 데모</a><a href="#proposal">제안</a></nav>
+  <p>TEAM 칠면조 · 조은찬 · 최서연 | 고객관계마케팅 (담당교수 윤호정)<br>데이터: dunnhumby The Complete Journey (약 2,500가구 · 2년치 영수증) · 사진은 AI로 만든 예시입니다</p>
 </div></footer>
 
-<div class="pop" id="pop" role="dialog" aria-modal="true" aria-label="이벤트 안내" hidden>
+<div class="pop" id="pop" role="dialog" aria-modal="true" aria-label="제안 요약" hidden>
   <div class="pop-c">
     <div class="pop-art">
-      <div class="pop-top"><img src="img/hero.jpg" alt=""><div class="k">이번 추수감사절, 카드 한 장으로 1년을</div><div class="cond">MEAT THE MOMENT</div><div class="script">Stamp Card</div></div>
+      <div class="pop-top"><img src="img/hero.jpg" alt=""><div class="k">미국 중대형 슈퍼마켓 정육 담당 부서께</div><div class="cond">MEAT THE MOMENT</div><div class="script">Proposal</div></div>
       <div class="pop-bot">
-        <div class="lb">첫 구매 이벤트</div>
-        <div class="big">스탬프 2칸<br>즉시 적립</div>
+        <div class="lb">기념일 고기 매출 증대 캠페인</div>
+        <div class="kp"><div><span>1년 증분 매출</span><b>$5,268</b></div><div><span>비용 빼고 남는 매출</span><b>+$3,018</b></div></div>
         <div class="hr"></div>
-        <p>추수감사절 칠면조를 사면 보너스 도장까지 한 번에. 앱에서 바로 확인하세요.</p>
-        <div class="qr"><img src="img/qr_app.png" alt="앱 체험 QR 코드"><span>앱 체험하기</span></div>
+        <p>광고비 $0. 이미 매장에 오는 고객이 다음 기념일에도 고기를 사게 만듭니다.</p>
+        <div class="qr"><img src="img/qr_app.png" alt="고객 앱 데모 QR 코드"><span>고객 앱 데모</span></div>
         <img class="phone" src="img/app2.png" alt="">
       </div>
     </div>
@@ -388,11 +632,11 @@ p{margin:0}
   go(0);
   /* 기념일 고기 */
   var M=[
-   {img:'img/hero.jpg',mo:'NOVEMBER',sc:'Thanksgiving',t:'홀 로스트 칠면조',d:'1년 스탬프 카드가 시작되는 날. 첫 구매엔 보너스 도장까지 2칸이 한 번에 채워져요.',c:['스탬프 +2','사전 예약'],n:'추수감사절'},
-   {img:'img/h_ham.jpg',mo:'DECEMBER',sc:'Christmas',t:'허니 글레이즈드 햄',d:'성탄절 WEEK에 햄을 사면 도장 1칸. 도장마다 고기 5% 쿠폰이 함께 와요.',c:['스탬프 +1','사전 예약'],n:'성탄절'},
-   {img:'img/h_steak.jpg',mo:'FEBRUARY',sc:'Game & Love',t:'윙 · 립 · 스테이크',d:'슈퍼볼엔 윙·립, 밸런타인엔 소고기. 둘 중 하나로 2월 도장을 받아요.',c:['스탬프 +1','세트 · 레시피'],n:'슈퍼볼·밸런타인'},
-   {img:'img/easter.jpg',mo:'APRIL',sc:'Easter',t:'파인애플 이스터 햄',d:'봄 가족 식탁을 위한 부활절 햄. 도장 1칸과 5% 쿠폰을 함께 드려요.',c:['스탬프 +1','사전 예약'],n:'부활절'},
-   {img:'img/h_bbq.jpg',mo:'JULY',sc:'Summer Grill',t:'립 · 소시지 · 핫도그',d:'독립기념일 바비큐로 여름 도장까지. 카드는 다음 추수감사절까지 이어져요.',c:['스탬프 +1','바비큐'],n:'독립기념일'}];
+   {img:'img/hero.jpg',mo:'NOVEMBER',sc:'Thanksgiving',t:'추수감사절 · 칠면조',d:'1년 카드가 시작되는 기념일. 첫 구매 고객에게 스탬프 2칸을 한 번에 채워 발급합니다.',c:['판매 배수 7.7배','첫 구매 +2칸'],n:'추수감사절'},
+   {img:'img/h_ham.jpg',mo:'DECEMBER',sc:'Christmas',t:'성탄절 · 햄',d:'성탄절 WEEK에 햄을 구매하면 스탬프 1칸과 고기 5% 쿠폰(3주)이 발급됩니다.',c:['판매 배수 4.3배','스탬프 +1'],n:'성탄절'},
+   {img:'img/h_steak.jpg',mo:'FEBRUARY',sc:'Game & Love',t:'슈퍼볼·밸런타인 · 윙·립·소고기',d:'고기 구매가 적은 구간. 세트 상품과 레시피로 기념일에 고기를 사러 올 계기를 만듭니다.',c:['판매 배수 1.1배','2월 재구매 전략'],n:'슈퍼볼·밸런타인'},
+   {img:'img/easter.jpg',mo:'APRIL',sc:'Easter',t:'부활절 · 햄',d:'판매 배수가 가장 큰 기념일. 스탬프 1칸과 고기 5% 쿠폰이 발급됩니다.',c:['판매 배수 10.2배','스탬프 +1'],n:'부활절'},
+   {img:'img/h_bbq.jpg',mo:'JULY',sc:'Summer Grill',t:'독립기념일 · 립·소시지·핫도그',d:'여름 바비큐 시즌. 카드는 다음 추수감사절이 지나면 소멸됩니다.',c:['판매 배수 1.5배','스탬프 +1'],n:'독립기념일'}];
   var th=document.getElementById('thumbs');
   M.forEach(function(o,i){var b=document.createElement('button');b.innerHTML='<img src="'+o.img+'" alt=""><span>'+o.n+'</span>';b.onclick=function(){show(i)};th.appendChild(b)});
   function show(i){var o=M[i];document.getElementById('fImg').src=o.img;fMo.textContent=o.mo;fSc.textContent=o.sc;fT.textContent=o.t;fD.textContent=o.d;
