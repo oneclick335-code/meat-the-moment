@@ -361,6 +361,43 @@ details.src p{margin-top:10px;line-height:1.7}
  .lead{font-size:17px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}.big span em{transform:none}}
+
+/* full-page screens (12-06) */
+.scr{min-height:100vh;display:flex;flex-direction:column;justify-content:center;position:relative}
+.sec.scr{padding:110px 0 70px}
+.val.scr{padding:110px 0 70px}
+.has-mq{padding-bottom:0!important}.has-mq>.in{flex:1;display:flex;flex-direction:column;justify-content:center;width:100%}
+.has-mq .mq{margin-top:50px}
+.scr>.in{width:100%}
+.head{margin-bottom:48px}
+.why{margin-top:0}
+.sticky{align-items:center}
+.sticky .vis{position:relative;top:0;height:auto}
+.steps{display:grid;gap:10px}
+.steps .st{min-height:0;display:block;text-align:left;width:100%;padding:22px 26px;border-radius:20px;border:1px solid transparent;opacity:.45;transition:opacity .4s,background .4s,border-color .4s;position:relative;overflow:hidden}
+.steps .st:hover{opacity:.8}
+.steps .st.on{opacity:1;background:var(--soft);border-color:var(--line)}
+.steps .st h3{font-size:clamp(20px,2vw,26px);margin:8px 0 6px}
+.steps .st p{font-size:16px}
+.steps .st .pg2{position:absolute;left:0;bottom:0;height:3px;background:var(--red);width:0}
+.steps .st.on .pg2{animation:stp 3.2s linear forwards}
+@keyframes stp{to{width:100%}}
+.meats{margin-top:40px}
+.cta{margin-top:0}
+.fp-next{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:5;font-family:var(--en);font-size:12px;letter-spacing:.24em;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:6px;opacity:.8}
+.dk .fp-next,.val .fp-next{color:#B8A898}
+.fp-next::after{content:"";width:10px;height:10px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);animation:bob 1.6s infinite}
+@keyframes bob{50%{transform:translateY(4px) rotate(45deg)}}
+html.fp-on{scroll-behavior:auto}
+@media (max-width:1000px){.sec.scr,.val.scr{padding:90px 0 56px;min-height:auto}.scr{min-height:auto}.hero.scr{min-height:100svh}.steps .st{opacity:1}.fp-next{display:none}
+ html{scroll-snap-type:y proximity}.scr{scroll-snap-align:start}}
+.has-mq .fp-next{display:none}
+#solution .head{margin-bottom:26px}#solution .h2{margin:12px 0 10px}
+#solution .steps .st{padding:18px 24px}#solution .steps .st h3{font-size:clamp(19px,1.8vw,23px)}#solution .steps .st p{font-size:15px}
+#solution .scard{padding:30px}#solution .dots{margin:26px 0 10px}
+@media (min-width:1001px) and (max-height:820px){.hero{padding:90px 0 80px}.big{font-size:min(8.6vw,12.5vh);margin:16px 0 20px}.hero p.sub{font-size:17px}.hero .btns{margin-top:24px}
+ .sec.scr,.val.scr{padding:96px 0 50px}.head{margin-bottom:32px}.h2{font-size:clamp(28px,3.6vw,44px)}.kpi .v{font-size:clamp(46px,5vw,68px);margin:14px 0 10px}.kpi{padding:26px 24px 24px 0}
+ .card{padding:30px}.card .n{font-size:clamp(70px,8vw,120px)}.pg .stack .n{font-size:clamp(48px,5vw,70px)}.mc{flex-basis:290px}}
 </style>
 </head>
 <body>
@@ -386,7 +423,7 @@ details.src p{margin-top:10px;line-height:1.7}
 </nav>
 
 <main>
-<section class="hero" id="top" aria-label="제안 소개">
+<section class="hero scr" id="top" data-ch="top" aria-label="제안 소개">
   <div class="sl on"><img src="img/hero.webp" alt=""></div>
   <div class="sl"><img src="img/h_ham.webp" alt="" loading="lazy"></div>
   <div class="sl"><img src="img/h_steak.webp" alt="" loading="lazy"></div>
@@ -403,7 +440,7 @@ details.src p{margin-top:10px;line-height:1.7}
   </div></div>
 </section>
 
-<section class="sec" id="overview"><div class="in">
+<section class="sec scr has-mq" id="overview" data-ch="overview"><div class="in">
   <div class="head rv"><div class="lab"><b>01</b>Overview</div><h2 class="h2">추가 광고비 없이<br>이미 매장에 오는 고객으로 매출을 늘립니다</h2><p class="lead">약 2,500가구의 1년치 영수증으로 계산한, 달성 가능한 성과입니다</p></div>
   <div class="kpis">
     <div class="kpi hl rv"><span class="l">기념일 테마 고기 매출</span><span class="v" data-to="15" data-pre="+" data-suf="%">+15%</span><span class="d"><b>$9,308 → $10,700</b></span></div>
@@ -412,14 +449,13 @@ details.src p{margin-top:10px;line-height:1.7}
     <div class="kpi rv d3"><span class="l">비용 $1당 매출 (매출 기준)</span><span class="v" data-to="2.3" data-pre="$" data-dec="1">$2.3</span><span class="d">비용을 가장 크게 잡은 경우입니다</span></div>
   </div>
   <div class="pill-row rv"><span>추가 광고비 <b>$0</b></span><span>대상 = 이미 매장에 오는 고객</span><span>기념일 6번 · 카드 한 장</span><span>데이터 = dunnhumby The Complete Journey</span></div>
-</div></section>
-
+</div>
 <div class="mq" aria-hidden="true"><div class="tr">
   <span>THANKSGIVING TURKEY</span><span>CHRISTMAS HAM</span><span>SUPER BOWL WINGS</span><span>VALENTINE'S STEAK</span><span>EASTER HAM</span><span>JULY 4TH RIBS</span>
   <span>THANKSGIVING TURKEY</span><span>CHRISTMAS HAM</span><span>SUPER BOWL WINGS</span><span>VALENTINE'S STEAK</span><span>EASTER HAM</span><span>JULY 4TH RIBS</span>
-</div></div>
+</div></div></section>
 
-<section class="sec soft" id="problem"><div class="in">
+<section class="sec soft scr" id="problem" data-ch="problem"><div class="in">
   <div class="head rv"><div class="lab"><b>02</b>Problem</div><h2 class="h2">지금 놓치고 있는 매출</h2><p class="lead">매장에는 계속 오지만, 칠면조를 산 4가구 중 3가구는 이듬해에 다시 사지 않았습니다</p></div>
   <div class="pg">
     <div class="card dark rv"><span class="n" data-to="77" data-suf="%">77<small>%</small></span><p>추수감사절에 칠면조를 산 204가구 중<br>이듬해에 칠면조를 사지 않은 가구의 비율입니다</p></div>
@@ -428,6 +464,10 @@ details.src p{margin-top:10px;line-height:1.7}
       <div class="card rv d2"><span class="n" data-to="78" data-suf="%">78<small>%</small></span><p>이 가구 중 추수감사절 WEEK에도 매장에 온 비율입니다</p></div>
     </div>
   </div>
+</div></section>
+
+<section class="sec soft scr" id="problem2" data-ch="problem"><div class="in">
+  <div class="head rv"><div class="lab"><b>02</b>Problem</div><h2 class="h2">1년에 약 $6,300을 놓치고 있습니다</h2></div>
   <div class="eq">
     <div class="c rv"><span>기념일에 왔지만 테마 고기를 사지 않은 가구</span><b data-to="426">426</b></div>
     <div class="op rv d1">×</div>
@@ -437,7 +477,9 @@ details.src p{margin-top:10px;line-height:1.7}
   </div>
   <p class="callout rv">이 426가구 중 <b>5가구에 1가구</b>만 사도 기념일 테마 고기 매출이 15% 늘어납니다</p>
   <details class="src rv"><summary>계산 근거</summary><p>1가구당 평균은 테마 고기 구매액 $9,308을 구매 628가구로 나눈 값입니다. 15%는 구매가 628가구에서 720가구로 92가구(426가구의 약 22%) 늘어나는 경우입니다. 추가 광고비는 $0입니다. 데이터는 dunnhumby The Complete Journey 표본(2016.11.25~2017.11.15)입니다</p></details>
+</div></section>
 
+<section class="sec soft scr" id="problem3" data-ch="problem"><div class="in">
   <div class="why">
     <div class="rv"><div class="lab">Why Holidays</div><h3>기념일 WEEK엔 테마 고기가<br>최대 10.2배 팔립니다</h3><p>부활절·추수감사절·성탄절에는 테마 고기가 평소보다 4.3~10.2배 팔립니다. 하지만 한 번 사고 끝나면 이 매출은 1년에 한 번뿐입니다</p>
       <details class="src"><summary>판매 배수 계산법</summary><p>기념일 WEEK 판매량을 앞뒤 3~5주 평균 판매량으로 나눈 값입니다(매장 전체 기준). 데이터는 dunnhumby The Complete Journey(약 2,500가구, 2016.11.25~2017.11.15)입니다</p></details></div>
@@ -451,9 +493,9 @@ details.src p{margin-top:10px;line-height:1.7}
   </div>
 </div></section>
 
-<section class="sec" id="solution"><div class="in">
+<section class="sec scr" id="solution" data-ch="solution"><div class="in">
   <div class="head rv"><div class="lab"><b>03</b>Solution</div><h2 class="h2">기념일 스탬프 카드</h2><p class="lead">기념일 구매가 다음 기념일과 평소 장보기로 이어지게 합니다</p></div>
-  <div class="sticky">
+  <div class="sticky" id="sol">
     <div class="vis"><div class="scard" id="scard">
       <div class="t">MEAT THE MOMENT<em>2026–27 SEASON</em></div>
       <div class="dots" id="sdots"><i>1</i><i>2</i><i>3</i><i class="g">4</i><i>5</i><i>6</i></div>
@@ -462,20 +504,25 @@ details.src p{margin-top:10px;line-height:1.7}
       <div class="ticket" id="sticket"><b>5%</b><span>고기 쿠폰 · 3주 동안 사용 · 평소 장보기에도</span></div>
     </div></div>
     <div class="steps">
-      <div class="st" data-s="1"><span class="no">STEP 01</span><h3>기념일 WEEK에 테마 고기를 사면<br>스탬프를 찍습니다</h3><p>기념일 직전 7일 동안 찍습니다. 첫 구매에는 보너스 1칸을 더해 2칸을 찍습니다</p></div>
-      <div class="st" data-s="2"><span class="no">STEP 02</span><h3>스탬프마다 고기 5% 쿠폰을 드립니다</h3><p>쿠폰은 3주 동안 쓸 수 있어, 기념일 사이 평소 장보기에서도 고기를 사게 됩니다</p></div>
-      <div class="st" data-s="3"><span class="no">STEP 03</span><h3>4칸을 채우면 다음 기념일<br>테마 고기를 20% 할인합니다</h3><p>할인은 1회, 다른 쿠폰과 중복되지 않습니다. 할인 대신 지역 소외 가구에 기념일 고기를 기부할 수도 있습니다. 카드는 다음 추수감사절이 지나면 끝납니다</p></div>
+      <button type="button" class="st" data-s="1"><span class="no">STEP 01</span><h3>기념일 WEEK에 테마 고기를 사면<br>스탬프를 찍습니다</h3><p>기념일 직전 7일 동안 찍습니다. 첫 구매에는 보너스 1칸을 더해 2칸을 찍습니다</p></button>
+      <button type="button" class="st" data-s="2"><span class="no">STEP 02</span><h3>스탬프마다 고기 5% 쿠폰을 드립니다</h3><p>쿠폰은 3주 동안 쓸 수 있어, 기념일 사이 평소 장보기에서도 고기를 사게 됩니다</p></button>
+      <button type="button" class="st" data-s="3"><span class="no">STEP 03</span><h3>4칸을 채우면 다음 기념일<br>테마 고기를 20% 할인합니다</h3><p>할인은 1회, 다른 쿠폰과 중복되지 않습니다. 할인 대신 지역 소외 가구에 기념일 고기를 기부할 수도 있습니다. 카드는 다음 추수감사절이 지나면 끝납니다</p></button>
     </div>
   </div>
+</div></section>
 
+<section class="sec scr" id="solution2" data-ch="solution"><div class="in">
+  <div class="head rv"><div class="lab"><b>03</b>Solution</div><h2 class="h2">문제마다 해결 장치를 하나씩 넣었습니다</h2></div>
   <div class="ps">
     <div class="c rv"><span class="k">PROBLEM → SOLUTION</span><p class="p">한 번 사면 다음 기념일엔 사지 않습니다</p><p class="s">기념일 6번을 카드 한 장으로 잇습니다</p><p class="e">다음 기념일 연결률 9.2% → 13%</p></div>
     <div class="c rv d1"><span class="k">PROBLEM → SOLUTION</span><p class="p">빈 카드는 완성이 멀게 느껴집니다</p><p class="s">첫 구매에 2칸을 미리 채웁니다</p><p class="e">연구 사례: 완성률 약 2배 (19% → 34%)<small>Nunes &amp; Drèze (2006), 세차장 적립 카드 실험</small></p></div>
     <div class="c rv d2"><span class="k">PROBLEM → SOLUTION</span><p class="p">평소 장보기 3번 중 2번은 고기를 사지 않습니다</p><p class="s">스탬프마다 3주 동안 쓰는 고기 5% 쿠폰을 드립니다</p><p class="e">평소 고기 구매 +10% ($190 → $209)</p></div>
     <div class="c rv d3"><span class="k">PROBLEM → SOLUTION</span><p class="p">할인을 키워도 재구매는 그만큼 늘지 않습니다</p><p class="s">20% 할인은 카드를 채운 고객에게만 드립니다</p><p class="e">비용 상한 고정 (최대 $2,250)</p></div>
   </div>
+</div></section>
 
-  <div class="head row rv" style="margin:110px 0 0"><div><div class="lab">Theme Meat</div><h3 class="h2" style="font-size:clamp(28px,3vw,40px)">기념일별 테마 고기</h3><p class="lead">기념일마다 이 고기를 사면 스탬프를 찍습니다</p></div>
+<section class="sec soft scr" id="solution3" data-ch="solution"><div class="in">
+  <div class="head row rv" style="margin:0"><div><div class="lab">Theme Meat</div><h3 class="h2" style="font-size:clamp(28px,3vw,40px)">기념일별 테마 고기</h3><p class="lead">기념일마다 이 고기를 사면 스탬프를 찍습니다</p></div>
     <div class="mnav-btns"><button type="button" id="mPrev" aria-label="이전 기념일">‹</button><button type="button" id="mNext" aria-label="다음 기념일">›</button></div></div>
   <div class="meats" id="meats">
     <article class="mc"><img src="img/hero.webp" alt="" loading="lazy"><span class="bd">판매 배수 7.7배</span><div class="tx"><span class="mo">NOVEMBER · THANKSGIVING</span><h4>추수감사절 · 칠면조</h4><p>1년 카드가 시작되는 기념일입니다. 첫 구매 고객에게는 스탬프 2칸을 한 번에 찍어 드립니다</p></div></article>
@@ -486,7 +533,7 @@ details.src p{margin-top:10px;line-height:1.7}
   </div>
 </div></section>
 
-<section class="sec dk" id="result"><div class="in">
+<section class="sec dk scr" id="result" data-ch="result"><div class="in">
   <div class="head row rv"><div><div class="lab"><b>04</b>Result</div><h2 class="h2">매출과 비용을 한 화면씩</h2><p class="lead">궁금한 항목만 골라 보세요</p></div>
     <div class="tabs" role="tablist" aria-label="결과 항목">
       <button role="tab" aria-selected="true" aria-controls="p1" id="t1">매출 구조</button><button role="tab" aria-selected="false" aria-controls="p2" id="t2" tabindex="-1">비용과 수익</button><button role="tab" aria-selected="false" aria-controls="p3" id="t3" tabindex="-1">시뮬레이션</button><button role="tab" aria-selected="false" aria-controls="p4" id="t4" tabindex="-1">성과 대시보드</button>
@@ -545,7 +592,7 @@ details.src p{margin-top:10px;line-height:1.7}
   </div>
 </div></section>
 
-<section class="val" id="value"><img class="bg" id="vbg" src="img/family.webp" alt="" loading="lazy"><div class="in">
+<section class="val scr" id="value" data-ch="value"><img class="bg" id="vbg" src="img/family.webp" alt="" loading="lazy"><div class="in">
   <div class="head rv"><div class="lab"><b>05</b>Responsibility</div><h2 class="h2">나누고, 아끼고, 지키는 캠페인입니다</h2></div>
   <div class="csr">
     <div class="rv"><span class="n">01 SHARE</span><b>MEAT THE MOMENT,<br>SHARE THE MOMENT</b><p>카드를 채운 고객은 20% 할인 대신 지역 소외 가구에 기념일 고기를 기부할 수 있습니다</p></div>
@@ -555,7 +602,7 @@ details.src p{margin-top:10px;line-height:1.7}
   </div>
 </div></section>
 
-<section class="sec" id="proposal"><div class="in">
+<section class="sec scr" id="proposal" data-ch="proposal"><div class="in">
   <div class="head rv"><div class="lab"><b>06</b>Proposal</div><h2 class="h2">다음 기념일부터 바로 시작할 수 있습니다</h2></div>
   <div class="tl" id="tl">
     <div class="rv"><span class="n">01</span><b>스탬프 규칙 설계</b><p>기념일별 테마 고기, 적립 조건, 보상 방식을 정합니다</p></div>
@@ -563,6 +610,9 @@ details.src p{margin-top:10px;line-height:1.7}
     <div class="rv d2"><span class="n">03</span><b>2월 재구매 전략</b><p>고기가 적게 팔리는 2월에 슈퍼볼·밸런타인 세트와 레시피를 준비합니다</p></div>
     <div class="rv d3"><span class="n">04</span><b>성과 리포트</b><p>기념일마다 연결률과 쿠폰 사용률을 보고하고, 1년 뒤 정산합니다</p></div>
   </div>
+</div></section>
+
+<section class="sec scr" id="appdemo" data-ch="proposal"><div class="in">
   <div class="cta rv" id="app">
     <div class="tx"><div class="lab">App Demo</div><h3>고객에게는<br>이렇게 보입니다</h3><p>스탬프 카드, 쿠폰함, 사전 예약을 직접 눌러 볼 수 있습니다</p>
       <div class="btns"><a class="btn r" href="app.html">고객 앱 데모 <span class="ar">→</span></a><a class="btn o" href="customer.html">고객용 웹사이트 데모</a></div>
@@ -593,10 +643,10 @@ var mn=$('#mnav');$('#burger').onclick=function(){mn.classList.add('open')};$('#
 $$('a',mn).forEach(function(a){a.addEventListener('click',function(){mn.classList.remove('open')})});
 /* active section */
 var ids=['overview','problem','solution','result','value','proposal'],side=$('#side');
-var so=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var id=e.target.id;
+var so=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var id=e.target.getAttribute('data-ch');
  $$('.nav a,.side a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+id)});
  side.classList.toggle('dk',id==='result'||id==='value')})},{rootMargin:'-45% 0px -50% 0px'});
-ids.forEach(function(i){so.observe(document.getElementById(i))});
+$$('.scr').forEach(function(x){so.observe(x)});
 /* hero slider */
 var sl=$$('.hero .sl'),cur=0,t,paused=RM,hp=$('#hpause');
 function go(n){cur=(n+sl.length)%sl.length;sl.forEach(function(s,i){s.classList.toggle('on',i===cur)});
@@ -617,14 +667,46 @@ $$('.rv,#bars,#tl').forEach(function(el){ro.observe(el)});
 var sd=$$('#sdots i'),fill=$('#sfill'),msg=$('#smsg'),tk=$('#sticket');
 var S={0:[0,'0 / 4칸','기념일에 테마 고기를 사면 시작',0],1:[2,'2 / 4칸','첫 구매 보너스까지 2칸',0],2:[3,'3 / 4칸','성탄절 햄으로 1칸 더',1],3:[4,'4 / 4칸 완성','다음 기념일 테마 고기 20% 할인',1]};
 function setS(n){var s=S[n];sd.forEach(function(d,i){d.classList.toggle('f',i<s[0])});fill.innerHTML='<b>'+s[1]+'</b>';msg.textContent=s[2];tk.classList.toggle('on',!!s[3])}
-var sto=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){$$('.steps .st').forEach(function(x){x.classList.remove('on')});e.target.classList.add('on');setS(+e.target.dataset.s)}})},{rootMargin:'-45% 0px -45% 0px'});
-$$('.steps .st').forEach(function(s){sto.observe(s)});setS(0);
+var steps=$$('.steps .st'),si=0,stT=null,solOn=false;steps.forEach(function(b){var g=document.createElement('i');g.className='pg2';b.appendChild(g)});
+function pick(n,user){si=n;steps.forEach(function(x,i){x.classList.toggle('on',i===n);x.setAttribute('aria-pressed',i===n)});setS(n+1);clearTimeout(stT);if(solOn&&!RM&&!user)stT=setTimeout(function(){pick((si+1)%3)},3200)}
+steps.forEach(function(b,i){b.onclick=function(){pick(i,true)}});
+new IntersectionObserver(function(es){es.forEach(function(e){solOn=e.isIntersecting;if(solOn)pick(0);else clearTimeout(stT)})},{threshold:.5}).observe($('#sol'));
+setS(0);
 /* theme meat scroller */
 var ms=$('#meats');function mv(d){ms.scrollBy({left:d*(ms.querySelector('.mc').offsetWidth+20),behavior:'smooth'})}
 $('#mPrev').onclick=function(){mv(-1)};$('#mNext').onclick=function(){mv(1)};
 var dn=false,sx=0,sl0=0;ms.addEventListener('mousedown',function(e){dn=true;sx=e.pageX;sl0=ms.scrollLeft;ms.style.scrollSnapType='none'});
 addEventListener('mouseup',function(){if(dn){dn=false;ms.style.scrollSnapType=''}});
 ms.addEventListener('mousemove',function(e){if(dn){e.preventDefault();ms.scrollLeft=sl0-(e.pageX-sx)}});
+
+/* full-page wheel snapping (desktop) */
+(function(){
+ var mq=matchMedia('(min-width:1001px) and (pointer:fine)');if(RM)return;
+ var scr=$$('.scr'),busy=false,lastT=0,ft=document.querySelector('.ft');
+ scr.slice(1).forEach(function(x){var n=document.createElement('span');n.className='fp-next';n.setAttribute('aria-hidden','true');n.textContent='NEXT';x.appendChild(n)});
+ function tops(){return scr.map(function(x){return x.offsetTop})}
+ function cur(){var y=scrollY+innerHeight*0.35,t=tops(),k=0;t.forEach(function(v,i){if(v<=y)k=i});return k}
+ function anim(to){to=Math.max(0,Math.min(to,document.documentElement.scrollHeight-innerHeight));var from=scrollY,d=to-from,t0=null,D=Math.min(900,Math.max(450,Math.abs(d)*0.9));if(Math.abs(d)<2){busy=false;return}
+  busy=true;document.documentElement.classList.add('fp-on');
+  function st(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/D,1),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;scrollTo(0,from+d*e);if(p<1)requestAnimationFrame(st);else setTimeout(function(){busy=false},120)}
+  requestAnimationFrame(st)}
+ function move(dir){var i=cur(),el=scr[i],top=el.offsetTop,bot=top+el.offsetHeight,vb=scrollY+innerHeight,maxY=document.documentElement.scrollHeight-innerHeight;
+  if(dir>0){
+   if(vb<bot-90){anim(Math.min(scrollY+innerHeight*0.8,bot-innerHeight));return}
+   if(i<scr.length-1){anim(scr[i+1].offsetTop);return}
+   anim(maxY);return}
+  if(scrollY>maxY-4&&scrollY>bot-innerHeight+4){anim(bot-innerHeight>top?bot-innerHeight:top);return}
+  if(scrollY>top+4){anim(Math.max(top,scrollY-innerHeight*0.8));return}
+  if(i>0){var p=scr[i-1];anim(p.offsetTop+Math.max(0,p.offsetHeight-innerHeight))}}
+ addEventListener('wheel',function(e){if(!mq.matches||e.ctrlKey)return;
+  var h=e.target.closest&&e.target.closest('.meats');if(h&&Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+  e.preventDefault();if(busy)return;var now=Date.now();if(Math.abs(e.deltaY)<6)return;if(now-lastT<650){lastT=now;return}lastT=now;move(e.deltaY>0?1:-1)},{passive:false});
+ addEventListener('keydown',function(e){if(!mq.matches)return;var t=e.target;if(t.closest&&t.closest('input,textarea,select,[role=tab],[contenteditable]'))return;
+  var k=e.key,dn=k==='PageDown'||(k===' '&&!e.shiftKey)||k==='ArrowDown',up=k==='PageUp'||(k===' '&&e.shiftKey)||k==='ArrowUp';
+  if(k==='Home'){e.preventDefault();anim(0);return}if(k==='End'){e.preventDefault();anim(1e9);return}
+  if(dn||up){if(t.tagName==='BUTTON'&&k===' ')return;e.preventDefault();if(!busy)move(dn?1:-1)}});
+ document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a||!mq.matches)return;var id=a.getAttribute('href').slice(1),el=id&&document.getElementById(id==='app'?'appdemo':id);if(!el)return;e.preventDefault();anim(id==='top'?0:el.offsetTop);history.replaceState(null,'','#'+id)});
+})();
 /* tabs */
 var tabs=$$('[role=tab]');
 function sel(b){tabs.forEach(function(x){var on=x===b;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;var p=document.getElementById(x.getAttribute('aria-controls'));p.hidden=!on;p.classList.toggle('on',on)})}
