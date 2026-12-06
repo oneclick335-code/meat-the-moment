@@ -1,6 +1,15 @@
 <!doctype html><html lang="ko"><head>
 <script>if(location.hash!=="#full")document.documentElement.classList.add("appmode");</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Meat the Moment</title>
+<meta name="description" content="MEAT THE MOMENT 기념일 스탬프 카드 고객 앱 데모">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MEAT THE MOMENT · 앱 데모">
+<meta property="og:description" content="MEAT THE MOMENT 기념일 스탬프 카드 고객 앱 데모">
+<meta property="og:image" content="https://oneclick335-code.github.io/meat-the-moment/img/hero.jpg">
+<meta property="og:url" content="https://oneclick335-code.github.io/meat-the-moment/app.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#151010">
+
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -816,7 +825,7 @@ html.appmode #dmNext.am-hot{animation:amPulse 1.4s infinite}
       <p>dunnhumby. The Complete Journey (데이터셋 및 사용자 가이드).</p>
       <p>칠면조 조 내부 자료: 과제수행계획서 ②, Plan A 칠면조 미끼상품, 기념일 연결 마케팅, 명절 5개 공략과 여름 캠핑 시즌.</p>
     </div>
-    <p style="margin-top:18px">TEAM 칠면조 · 오유미 23010023 · 조은찬 23010139 · 최서연 22010003 · 고객관계마케팅 팀 프로젝트</p>
+    <p style="margin-top:18px">TEAM 칠면조 · 고객관계마케팅 팀 프로젝트</p>
   </div>
 </footer>
 
@@ -1160,7 +1169,7 @@ buildCharts();
 
   let S;
   function init(){
-    S = {i:0, stamps:[], coupons:[], notis:[], noti:true, personal:true, joined:false, done:false,
+    S = {i:0, stamps:[], coupons:[], notis:[], noti:false, personal:false, joined:false, done:false,
          acted:false, saved:0, preorders:{}, tab:"card", log:[], reward:null, rewardPicked:false, left:false, seq:0, popIdx:-1};
   }
   const step = () => STEPS[S.i];
@@ -1302,8 +1311,8 @@ buildCharts();
         <div><b>다음 추수감사절까지</b><span>평소 장보기에는 도장이 찍히지 않아요</span></div>
       </div>
       <div class="sh-consent">
-        <label><input type="checkbox" id="cNoti" checked><span><b>[선택]</b> 기념일·쿠폰 알림 받기</span></label>
-        <label><input type="checkbox" id="cPers" checked><span><b>[선택]</b> 구매 기록으로 맞춤 집밥 쿠폰 받기</span></label>
+        <label><input type="checkbox" id="cNoti"><span><b>[선택]</b> 기념일·쿠폰 알림 받기</span></label>
+        <label><input type="checkbox" id="cPers"><span><b>[선택]</b> 구매 기록으로 맞춤 집밥 쿠폰 받기</span></label>
         <p>동의하지 않아도 도장과 쿠폰은 똑같이 받아요. 설정에서 언제든 바꿀 수 있어요.</p>
       </div>
       <button class="cta-btn" type="button" id="cOk">확인했어요</button>`);
@@ -1547,7 +1556,7 @@ buildCharts();
 
   init(); render();
   function presetCoupon(){
-    init(); S.noti=true;
+    init(); S.noti=true; S.personal=true; // 예시: 알림·맞춤 쿠폰에 동의한 고객
     buyTheme(null); sheet(""); next(); next(); buyTheme(null); next(); next(); buyTheme(null);
     sheet(""); S.coupons.push({id:"c"+(++S.seq), type:"big", target:"es", issued:S.i, label:"테마 고기 20% 할인", sub:"부활절 WEEK · 햄"});
     log(`20% 할인 → <b>부활절</b> 햄으로 선택`); next();
