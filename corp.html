@@ -65,13 +65,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .side.dk a{color:rgba(255,255,255,.55)}.side.dk a.on{color:var(--gold)}
 
 /* hero */
-.hero{position:relative;height:100vh;min-height:640px;max-height:1100px;color:#fff;overflow:hidden;background:var(--dark)}
+.hero{position:relative;min-height:100vh;color:#fff;overflow:hidden;background:var(--dark);display:flex;align-items:center;padding:110px 0 120px}
 .hero .sl{position:absolute;inset:0;opacity:0;transition:opacity 1.2s}
 .hero .sl.on{opacity:1}
 .hero .sl img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 7s linear}
 .hero .sl.on img{transform:scale(1)}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,9,6,.88) 0%,rgba(14,9,6,.55) 48%,rgba(14,9,6,.2) 100%),linear-gradient(0deg,rgba(14,9,6,.7),transparent 40%)}
-.hero .cap{position:absolute;z-index:2;left:0;right:0;top:50%;transform:translateY(-46%)}
+.hero .cap{position:relative;z-index:2;width:100%}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:700;letter-spacing:.02em;color:#F1E3D3}
 .eyebrow::before{content:"";width:28px;height:2px;background:var(--red)}
 .big{font-family:var(--en);font-weight:700;font-size:clamp(52px,8.6vw,124px);line-height:.92;letter-spacing:-.005em;margin:22px 0 28px;text-transform:uppercase}
@@ -86,8 +86,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .btn.r{background:var(--red);color:#fff}.btn.r:hover{background:var(--red2)}
 .btn.o{border:1px solid rgba(255,255,255,.5);color:#fff}.btn.o:hover{background:#fff;color:var(--dark)}
 .btn .ar{transition:transform .25s}.btn:hover .ar{transform:translateX(4px)}
-.hero-bot{position:absolute;z-index:3;left:0;right:0;bottom:36px}
-.hero-bot .in{display:flex;align-items:center;gap:18px;max-width:1360px}
+.hero-bot{position:absolute;z-index:3;left:0;right:0;bottom:32px;pointer-events:none}.hero-bot button,.hero-bot a{pointer-events:auto}
+.hero-bot .in{display:flex;align-items:center;justify-content:flex-end;gap:18px;max-width:1360px}
 .cnt{font-family:var(--en);font-weight:700;font-size:15px;letter-spacing:.08em;display:flex;align-items:center;gap:12px}
 .cnt .bar{width:120px;height:2px;background:rgba(255,255,255,.25);position:relative;overflow:hidden}
 .cnt .bar i{position:absolute;inset:0;background:#fff;transform-origin:left;transform:scaleX(0)}
@@ -95,7 +95,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @keyframes fill{to{transform:scaleX(1)}}
 .hbtn{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.4);color:#fff;font-size:13px;display:grid;place-items:center}
 .hbtn:hover{background:#fff;color:var(--dark)}
-.scroll{margin-left:auto;font-family:var(--en);font-size:13px;letter-spacing:.24em;display:flex;align-items:center;gap:10px;color:#D9CBBE}
+.scroll{margin-right:auto;order:-1;font-family:var(--en);font-size:13px;letter-spacing:.24em;display:flex;align-items:center;gap:10px;color:#D9CBBE}
 .scroll i{width:1px;height:42px;background:rgba(255,255,255,.3);position:relative;overflow:hidden}
 .scroll i::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:#fff;animation:drop 1.8s infinite}
 @keyframes drop{to{top:100%}}
@@ -339,7 +339,7 @@ details.src p{margin-top:10px;line-height:1.7}
  .cta .tx{padding:44px 30px}
 }
 @media (max-width:640px){
- .hero .cap{transform:translateY(-52%)}
+ .hero{padding:96px 0 100px}
  .hero p.sub{font-size:16px}
  .hero .btns{flex-direction:column;align-items:flex-start}
  .btn{height:50px;font-size:15px}
@@ -398,8 +398,7 @@ details.src p{margin-top:10px;line-height:1.7}
     <div class="btns"><a class="btn r" href="#overview">핵심 성과 보기 <span class="ar">→</span></a><a class="btn o" href="app.html">고객 앱 데모</a></div>
   </div></div>
   <div class="hero-bot"><div class="in">
-    <div class="cnt"><span id="hc">01</span><span class="bar"><i id="hbar"></i></span><span>04</span></div>
-    <button class="hbtn" id="hpause" type="button" aria-label="슬라이드 자동 넘김 멈추기" aria-pressed="false">❚❚</button>
+    <button class="hbtn" id="hpause" type="button" aria-label="배경 사진 자동 넘김 멈추기" aria-pressed="false" title="배경 사진 넘김 멈추기">❚❚</button>
     <span class="scroll">SCROLL <i></i></span>
   </div></div>
 </section>
@@ -599,10 +598,10 @@ var so=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isInte
  side.classList.toggle('dk',id==='result'||id==='value')})},{rootMargin:'-45% 0px -50% 0px'});
 ids.forEach(function(i){so.observe(document.getElementById(i))});
 /* hero slider */
-var sl=$$('.hero .sl'),cur=0,t,paused=RM,hb=$('#hbar'),hc=$('#hc'),hp=$('#hpause');
-function go(n){cur=(n+sl.length)%sl.length;sl.forEach(function(s,i){s.classList.toggle('on',i===cur)});hc.textContent='0'+(cur+1);
- hb.classList.remove('run');void hb.offsetWidth;clearTimeout(t);if(!paused){hb.classList.add('run');t=setTimeout(function(){go(cur+1)},6000)}}
-hp.onclick=function(){paused=!paused;hp.textContent=paused?'▶':'❚❚';hp.setAttribute('aria-pressed',paused);hp.setAttribute('aria-label',paused?'슬라이드 자동 넘김 다시 시작':'슬라이드 자동 넘김 멈추기');go(cur)};
+var sl=$$('.hero .sl'),cur=0,t,paused=RM,hp=$('#hpause');
+function go(n){cur=(n+sl.length)%sl.length;sl.forEach(function(s,i){s.classList.toggle('on',i===cur)});
+ clearTimeout(t);if(!paused){t=setTimeout(function(){go(cur+1)},6000)}}
+hp.onclick=function(){paused=!paused;hp.textContent=paused?'▶':'❚❚';hp.setAttribute('aria-pressed',paused);hp.setAttribute('aria-label',paused?'배경 사진 자동 넘김 다시 시작':'배경 사진 자동 넘김 멈추기');go(cur)};
 go(0);
 /* reveal + counters */
 function count(el){var to=parseFloat(el.dataset.to),dec=+(el.dataset.dec||0),pre=el.dataset.pre||'',suf=el.dataset.suf||'',small=el.querySelector('small'),d=1400,t0=null;
