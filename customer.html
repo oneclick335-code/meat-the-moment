@@ -325,6 +325,60 @@ p{margin:0}
 .hd-r a.tn:hover::after,.hd-r a.tn.on::after{transform:scaleX(1)}
 @media (max-width:1180px){.hd-r a.tn{font-size:16px}.hd-r{gap:22px}}
 @media (max-width:1000px){.hd{height:64px}.hd.solid{height:60px}.hd .in{grid-template-columns:44px 1fr 44px;gap:8px}.hd .burger{display:block}.hd .logo{justify-self:center}.hd-r{display:none}}
+/* sign-up (demo) */
+.hd .in{grid-template-columns:auto 1fr auto}
+.join-b{justify-self:end;margin-left:30px;border:1.5px solid #fff;border-radius:999px;padding:9px 20px;font-weight:700;font-size:14.5px;color:#fff;white-space:nowrap;transition:background .2s,color .2s}
+.join-b:hover{background:#fff;color:#1E1510}
+@media (max-width:1000px){.hd .in{grid-template-columns:44px 1fr auto}.join-b{margin-left:0;padding:6px 12px;font-size:12.5px}}
+.jn{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(10,7,5,.72);backdrop-filter:blur(4px);opacity:0;transition:opacity .3s}
+.jn[hidden]{display:none}.jn.on{opacity:1}
+.jn-c{position:relative;width:min(460px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:#fff;color:#1E1510;border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.5);transform:translateY(30px);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.jn.on .jn-c{transform:none}
+.jn-h{position:relative;background:#1E1510;color:#fff;padding:26px 26px 22px;overflow:hidden}
+.jn-h::after{content:"";position:absolute;right:-60px;top:-80px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(226,81,58,.55),transparent 65%)}
+.jn-h small{font-family:'EN',sans-serif;font-weight:700;letter-spacing:.2em;color:var(--gold);font-size:13px}
+.jn-h h3{font-size:24px;font-weight:800;margin-top:6px;line-height:1.35;position:relative;z-index:1}
+.jn-h p{font-size:14px;color:#D9CCBF;margin-top:8px;position:relative;z-index:1}
+.jn-x{all:unset;cursor:pointer;position:absolute;right:16px;top:12px;z-index:2;font-size:28px;line-height:1;color:#fff;opacity:.8}
+.jn-b{padding:22px 26px 26px}
+.jn-f{display:block;margin-bottom:14px}
+.jn-f>span{display:block;font-size:13.5px;font-weight:700;margin-bottom:6px;color:#3A2C22}
+.jn-f>span i{font-style:normal;color:var(--red)}
+.jn input[type=text],.jn input[type=tel],.jn input[type=email],.jn select{width:100%;height:48px;border:1.5px solid #E3DAD0;border-radius:12px;padding:0 14px;font:inherit;font-size:15px;color:#1E1510;background:#FBF8F4;outline:none;transition:border-color .2s}
+.jn input:focus,.jn select:focus{border-color:var(--red);background:#fff}
+.jn-row{display:flex;gap:8px}.jn-row input{flex:1}
+.jn-row button{flex:none;height:48px;padding:0 14px;border:0;border-radius:12px;background:#1E1510;color:#fff;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.jn-row button:disabled{background:#BDB2A7;cursor:default}
+.jn-hint{font-size:12.5px;color:#2E8B57;margin-top:6px;display:none}.jn-hint.on{display:block}
+.jn-chips{display:flex;flex-wrap:wrap;gap:8px}
+.jn-chips label{cursor:pointer}.jn-chips input{display:none}
+.jn-chips span{display:inline-block;border:1.5px solid #E3DAD0;border-radius:999px;padding:8px 13px;font-size:13.5px;font-weight:600;color:#5A4A3E;transition:.2s}
+.jn-chips input:checked+span{background:var(--red);border-color:var(--red);color:#fff}
+.jn-agree{border:1.5px solid #EFE7DD;border-radius:14px;padding:6px 14px;margin:18px 0 6px}
+.jn-agree label{display:flex;align-items:center;gap:10px;padding:9px 0;font-size:14px;cursor:pointer}
+.jn-agree label.all{font-weight:800;border-bottom:1px solid #EFE7DD;padding-bottom:12px;margin-bottom:3px}
+.jn-agree input{width:19px;height:19px;accent-color:var(--red);flex:none}
+.jn-agree em{font-style:normal;font-size:12px;font-weight:700;color:var(--red);margin-right:2px}
+.jn-agree em.opt{color:#9A8D80}
+.jn-agree small{display:block;font-size:12px;color:#8A7C70;margin-top:2px}
+.jn-go{width:100%;height:54px;border:0;border-radius:14px;background:var(--red);color:#fff;font:inherit;font-weight:800;font-size:16.5px;margin-top:14px;cursor:pointer;transition:opacity .2s}
+.jn-go:disabled{opacity:.4;cursor:default}
+.jn-note{text-align:center;font-size:12px;color:#9A8D80;margin-top:12px}
+.jn-err{font-size:12.5px;color:var(--red);margin-top:6px;display:none}.jn-err.on{display:block}
+.jn-done{display:none;text-align:center;padding:34px 26px 30px}
+.jn.ok .jn-form{display:none}.jn.ok .jn-done{display:block}
+.jn-done .ck{width:76px;height:76px;border-radius:50%;background:var(--red);display:grid;place-items:center;margin:0 auto;animation:jnPop .6s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes jnPop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+.jn-done h3{font-size:23px;font-weight:800;margin-top:18px}
+.jn-done p{font-size:14.5px;color:#6A5A4E;margin-top:8px;line-height:1.65}
+.jn-card{margin:20px 0 4px;background:linear-gradient(140deg,#3D2A1F,#171009 75%);border-radius:16px;padding:18px;color:#fff;text-align:left}
+.jn-card b{font-family:'EN',sans-serif;letter-spacing:.14em;font-size:14px}
+.jn-card .jn-dots{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:14px}
+.jn-card .jn-dots i{aspect-ratio:1;border-radius:50%;border:1.5px dashed rgba(255,255,255,.35);display:grid;place-items:center;font-style:normal;font-size:12px;color:#B3A69A}
+.jn-card .jn-dots i.g{border:1.5px solid var(--gold);color:var(--gold)}
+.jn-card small{display:block;font-size:12.5px;color:#CDBFB2;margin-top:12px}
+.jn-done .jn-go{display:block;line-height:54px;text-decoration:none}
+.jn-done .sub{display:block;margin-top:12px;font-size:14px;font-weight:700;color:#6A5A4E;cursor:pointer;background:none;border:0;width:100%;font-family:inherit}
 </style>
 </head>
 <body>
@@ -334,7 +388,7 @@ p{margin:0}
 <header class="hd" id="hd"><div class="in">
   <button class="burger" id="burger" aria-label="전체 메뉴 열기"><span></span><span></span><span></span></button>
   <a class="logo" href="#top" aria-label="MEAT THE MOMENT 홈"><b>MEAT THE MOMENT</b><small>HOLIDAY MEAT REWARDS</small></a>
-  <nav class="hd-r" aria-label="섹션 메뉴"><a class="tn" href="#benefit">BENEFIT</a><a class="tn" href="#holiday">HOLIDAY MENU</a><a class="tn" href="#stamp">STAMP CARD</a><a class="tn" href="#app">APP</a><a class="tn" href="#share">SHARE</a></nav>
+  <nav class="hd-r" aria-label="섹션 메뉴"><a class="tn" href="#benefit">BENEFIT</a><a class="tn" href="#holiday">HOLIDAY MENU</a><a class="tn" href="#stamp">STAMP CARD</a><a class="tn" href="#app">APP</a><a class="tn" href="#share">SHARE</a></nav><a class="join-b" href="#join">회원가입</a>
 </div></header>
 
 <nav class="menu" id="menu" aria-label="전체 메뉴">
@@ -345,6 +399,7 @@ p{margin:0}
     <li><a href="#stamp">STAMP CARD<small>스탬프 적립 방법</small></a></li>
     <li><a href="#app">APP<small>앱 · 쿠폰함</small></a></li>
     <li><a href="#share">SHARE<small>함께하는 기념일</small></a></li>
+    <li><a href="#join">JOIN<small>회원가입</small></a></li>
   </ul>
 </nav>
 
@@ -422,6 +477,7 @@ p{margin:0}
   <span class="script">Share the Moment</span><br><span class="ruled ko">모두가 행복한 기념일</span>
   <p>카드를 완성하면 20% 할인 대신<br>지역 소외 가구에 기념일 고기를 선물할 수 있어요.</p>
   <div class="vals"><div><b>사전 예약으로 낭비 없이</b><span>필요한 만큼만 준비해요</span></div><div><b>1~2인 가구도 함께</b><span>작은 포장 고기 · 집밥 레시피</span></div><div><b>내 정보는 안전하게</b><span>동의한 범위에서만, 언제든 삭제</span></div></div>
+  <a class="go" href="#join" style="margin-top:30px">회원가입하고 스탬프 카드 받기 →</a>
 </div></section>
 
 <footer class="ft"><div class="in">
@@ -494,5 +550,57 @@ p{margin:0}
 <script>(function(){var ls=[].slice.call(document.querySelectorAll('.hd-r a.tn'));if(!ls.length||!('IntersectionObserver' in window))return;var m={};ls.forEach(function(a){m[a.getAttribute('href').slice(1)]=a});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){ls.forEach(function(a){a.classList.remove('on')});var a=m[e.target.id];if(a)a.classList.add('on')}})},{rootMargin:'-45% 0px -50% 0px'});
 document.querySelectorAll('section[id]').forEach(function(s){io.observe(s)})})();</script>
+
+<div class="jn" id="jn" role="dialog" aria-modal="true" aria-label="회원가입" hidden>
+ <div class="jn-c">
+  <div class="jn-form">
+   <div class="jn-h"><button class="jn-x" type="button" data-jx aria-label="닫기">×</button><small>JOIN MEAT THE MOMENT</small><h3>회원가입하고<br>기념일 스탬프 카드 받기</h3><p>기념일에 테마 고기를 사면 도장이 쌓여요</p></div>
+   <form class="jn-b" id="jnForm" novalidate>
+    <label class="jn-f"><span>이름 <i>*</i></span><input type="text" id="jnName" placeholder="김미트" autocomplete="off"></label>
+    <div class="jn-f"><span>휴대폰 번호 <i>*</i></span><div class="jn-row"><input type="tel" id="jnTel" placeholder="010-1234-5678" inputmode="numeric" autocomplete="off"><button type="button" id="jnSend" disabled>인증번호 받기</button></div>
+     <div class="jn-row" id="jnCodeRow" style="margin-top:8px;display:none"><input type="text" id="jnCode" placeholder="인증번호 6자리 (데모: 아무 숫자)" inputmode="numeric" maxlength="6" autocomplete="off"><button type="button" id="jnVerify">확인</button></div>
+     <div class="jn-hint" id="jnHint">✓ 인증되었어요</div></div>
+    <label class="jn-f"><span>자주 가는 매장</span><select id="jnStore"><option>가까운 매장을 골라 주세요</option><option>Maple Street점</option><option>Riverside점</option><option>Oak Plaza점</option></select></label>
+    <div class="jn-f"><span>챙기는 기념일 (여러 개 선택)</span><div class="jn-chips">
+     <label><input type="checkbox" checked><span>추수감사절</span></label><label><input type="checkbox"><span>성탄절</span></label><label><input type="checkbox"><span>슈퍼볼·밸런타인</span></label><label><input type="checkbox"><span>부활절</span></label><label><input type="checkbox"><span>독립기념일</span></label></div></div>
+    <div class="jn-agree">
+     <label class="all"><input type="checkbox" id="jnAll">전체 동의</label>
+     <label><input type="checkbox" class="jnReq"><div><em>필수</em>이용약관 동의</div></label>
+     <label><input type="checkbox" class="jnReq"><div><em>필수</em>구매 기록 이용 동의<small>스탬프 적립과 쿠폰 발급에만 써요. 언제든 탈퇴하고 삭제를 요청할 수 있어요</small></div></label>
+     <label><input type="checkbox" class="jnOpt"><div><em class="opt">선택</em>기념일 알림 받기<small>기념일 WEEK와 쿠폰 마감을 미리 알려 드려요</small></div></label>
+    </div>
+    <div class="jn-err" id="jnErr">이름, 휴대폰 인증, 필수 동의를 확인해 주세요</div>
+    <button class="jn-go" id="jnGo" type="submit">가입하기</button>
+    <p class="jn-note">데모 화면이라 입력한 정보는 저장되지 않아요</p>
+   </form>
+  </div>
+  <div class="jn-done">
+   <div class="ck"><svg width="38" height="38" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+   <h3><span id="jnWho">김미트</span> 님, 가입을 환영해요</h3>
+   <p>스탬프 카드가 만들어졌어요<br>첫 기념일에 테마 고기를 사면 도장 2칸이 한 번에 찍혀요</p>
+   <div class="jn-card"><b>MEAT THE MOMENT</b><div class="jn-dots"><i>1</i><i>2</i><i>3</i><i class="g">4</i><i>5</i><i>6</i></div><small>4칸을 모으면 다음 기념일 테마 고기 20% 할인</small></div>
+   <a class="jn-go" href="app.html">앱에서 스탬프 카드 보기</a>
+   <button class="sub" type="button" data-jx>홈으로 돌아가기</button>
+  </div>
+ </div>
+</div>
+<script>(function(){
+var jn=document.getElementById('jn'),f=document.getElementById('jnForm'),$=function(i){return document.getElementById(i)},ok=false;
+function open(){jn.classList.remove('ok');jn.hidden=false;requestAnimationFrame(function(){jn.classList.add('on')});document.body.style.overflow='hidden'}
+function close(){jn.classList.remove('on');setTimeout(function(){jn.hidden=true},300);document.body.style.overflow='';if(location.hash==='#join')history.replaceState(null,'',location.pathname+location.search)}
+document.addEventListener('click',function(e){var a=e.target.closest('a[href="#join"]');if(a){e.preventDefault();var m=document.getElementById('menu');if(m)m.classList.remove('open');open()}if(e.target.closest('[data-jx]'))close()});
+jn.addEventListener('click',function(e){if(e.target===jn)close()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!jn.hidden)close()});
+if(location.hash==='#join')setTimeout(open,300);
+var tel=$('jnTel');tel.addEventListener('input',function(){var d=tel.value.replace(/\D/g,'').slice(0,11);tel.value=d.length>7?d.replace(/(\d{3})(\d{4})(\d+)/,'$1-$2-$3'):d.length>3?d.replace(/(\d{3})(\d+)/,'$1-$2'):d;$('jnSend').disabled=d.length<10});
+$('jnSend').onclick=function(){$('jnCodeRow').style.display='flex';this.textContent='다시 받기';$('jnCode').focus()};
+$('jnVerify').onclick=function(){if($('jnCode').value.length>=4){ok=true;$('jnHint').classList.add('on');$('jnCodeRow').style.display='none';$('jnSend').disabled=true;$('jnSend').textContent='인증 완료'}};
+var all=$('jnAll'),cbs=[].slice.call(f.querySelectorAll('.jnReq,.jnOpt'));
+all.onchange=function(){cbs.forEach(function(c){c.checked=all.checked})};
+cbs.forEach(function(c){c.onchange=function(){all.checked=cbs.every(function(x){return x.checked})}});
+f.onsubmit=function(e){e.preventDefault();var req=[].every.call(f.querySelectorAll('.jnReq'),function(c){return c.checked});
+ if(!$('jnName').value.trim()||!ok||!req){$('jnErr').classList.add('on');return}
+ $('jnErr').classList.remove('on');$('jnWho').textContent=$('jnName').value.trim();jn.classList.add('ok');jn.querySelector('.jn-c').scrollTop=0};
+})();</script>
 </body>
 </html>
